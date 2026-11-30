@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexMind · Inicio</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <div class="content">
+      <section class="banner">
+        <h1>Guías de estudio y consulta académica para Contador Público</h1>
+        <p>Repositorio de la Facultad de Contaduría y Administración de la UACH con guías por parcial, programas oficiales y evaluación docente en un solo lugar.</p>
+        <a class="btn btn-light" href="materia.html">Ver materias</a>
+      </section>
+
+      <section class="home-sec">
+        <div class="sec-title"><h2>Qué incluye</h2></div>
+        <div class="info-grid">
+          <a class="card info" href="materia.html">
+            <h3>Materias por semestre</h3>
+            <p>Las 58 materias del plan 2024 organizadas por semestre, con filtro por nombre o clave. Cada materia con contenido tiene su propia portada.</p>
+          </a>
+          <div class="card info">
+            <h3>Guías interactivas por parcial</h3>
+            <p>Tarjetas de repaso, simuladores de examen, mapas visuales, ejercicios prácticos y visor de diapositivas, según la materia.</p>
+          </div>
+          <a class="card info" href="evaluacion.html">
+            <h3>Evaluación docente oficial</h3>
+            <p>Reportes oficiales de los periodos de 2025 indexados por docente, con promedio y número de encuestas, y acceso directo al PDF.</p>
+          </a>
+          <a class="card info" href="carrera.html">
+            <h3>Carrera y programas</h3>
+            <p>Datos del plan de estudios, mapa curricular oficial y programa oficial de cada materia disponible.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-sec">
+        <div class="sec-title"><h2>Cómo se usa</h2></div>
+        <ol class="card steps">
+          <li><span><strong>Ubica tu materia.</strong> Usa las tarjetas de Materia, el árbol de la carrera o el buscador (Ctrl + K, o la tecla /).</span></li>
+          <li><span><strong>Abre su portada.</strong> Ahí están el temario de evaluación por parcial y el programa oficial.</span></li>
+          <li><span><strong>Estudia la guía.</strong> Se abre dentro del sitio o en una pestaña nueva.</span></li>
+          <li><span><strong>Consulta la evaluación docente</strong> cuando necesites conocer el promedio de un profesor por periodo.</span></li>
+        </ol>
+      </section>
+
+      <section class="home-sec">
+        <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas</a></div>
+        <div class="grid" id="lista"></div>
+      </section>
+
+      <section class="home-sec">
+        <div class="sec-title"><h2>Estado del contenido</h2></div>
+        <div class="card panel">
+          <ul class="plist">
+            <li><span>Materias con guías</span><span id="e-mat"></span></li>
+            <li><span>Guías de parcial publicadas</span><span id="e-gui"></span></li>
+            <li><span>Periodos de evaluación docente</span><span id="e-per"></span></li>
+            <li><span>Carreras con contenido</span><span id="e-car"></span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
