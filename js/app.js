@@ -155,18 +155,18 @@
     side.innerHTML =
       '<div class="side-head">' +
         '<a class="brand" href="index.html" aria-label="LexMind, inicio"><img class="brand-iso" src="assets/img/isotipo.svg" alt=""><img class="brand-logo on-dark" src="assets/img/logo.svg" alt="LexMind"><img class="brand-logo on-light" src="assets/img/logo-dark.svg" alt="LexMind"></a>' +
-        '<button type="button" class="icon-btn side-x" id="menu-close" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       "</div>" +
       '<div class="side-scroll"><div class="sec-label">Principal</div>' +
       '<nav class="nav" aria-label="Principal">' + navItem("home", "index.html", "Inicio") + "</nav>" +
       '<div class="sec-label">Consulta</div><nav class="nav" aria-label="Consulta">' +
-      navItem("carrera", "carrera.html", "Carrera") +
-      navItem("materia", "materia.html", "Materia") +
       navItem("horarios", "horarios.html", "Horarios de reingreso") +
-      navItem("evaluacion", "evaluacion.html", "Evaluación docente") + "</nav>" +
+      navItem("evaluacion", "evaluacion.html", "Evaluación docente") +
+      navItem("carrera", "carrera.html", "Carrera") +
+      navItem("materia", "materia.html", "Materias") + "</nav>" +
       ((page === "materia" || page === "programa") ? '<div class="tree" aria-label="Árbol de la carrera">' + arbol() + "</div>" : "") +
       '</div><div class="side-foot"><nav class="nav" aria-label="Proyecto">' + navItem("acerca", "acerca.html", "Acerca de") + "</nav>" +
-      '<button type="button" class="theme-btn" id="theme"></button></div>';
+      '<button type="button" class="theme-btn" id="theme"></button></div>' +
+      '<div class="side-resizer" id="side-resizer" role="separator" aria-orientation="vertical" aria-label="Ajustar ancho del menú lateral" aria-valuemin="200" aria-valuemax="480" aria-valuenow="248" tabindex="0" title="Arrastra para ajustar el ancho (doble clic para restablecer)"></div>';
     etiquetaTema();
     $("#theme").addEventListener("click", cambiarTema);
     var tree = $(".tree", side);
@@ -196,12 +196,79 @@
       if (mb) mb.setAttribute("aria-expanded", "true");
     };
     sideBg.addEventListener("click", cerrarMenu);
-    var xBtn = $("#menu-close");
-    if (xBtn) xBtn.addEventListener("click", cerrarMenu);
     side.addEventListener("click", function (e) {
       if (e.target.closest("a")) cerrarMenu();
     });
+    /* Gestos táctiles para cerrar el menú en móvil al deslizar hacia la izquierda */
+    var swX = null;
+    side.addEventListener("touchstart", function (e) {
+      if (side.classList.contains("open") && e.touches.length === 1) swX = e.touches[0].clientX;
+    }, { passive: true });
+    side.addEventListener("touchend", function (e) {
+      if (swX !== null && e.changedTouches.length === 1 && swX - e.changedTouches[0].clientX > 60) cerrarMenu();
+      swX = null;
+    }, { passive: true });
     window.__lexMenu = { open: abrirMenu, close: cerrarMenu };
+
+    /* Redimensionamiento arrastrable de la barra lateral en escritorio */
+    var resizer = $("#side-resizer", side);
+    if (resizer) {
+      var SIDE_DEF = 248, SIDE_MIN = 200;
+      var maxSideW = function () {
+        return Math.max(SIDE_MIN, Math.min(480, Math.floor(window.innerWidth * 0.45)));
+      };
+      var clampSideW = function (w) {
+        return Math.round(Math.max(SIDE_MIN, Math.min(maxSideW(), w)));
+      };
+      var aplicarAncho = function (w, guardar) {
+        var nw = clampSideW(w);
+        root.style.setProperty("--side-w", nw + "px");
+        resizer.setAttribute("aria-valuenow", String(nw));
+        resizer.setAttribute("aria-valuemax", String(maxSideW()));
+        if (guardar) ls.set("lx-side-w", String(nw));
+      };
+      var guardadoW = parseInt(ls.get("lx-side-w"), 10);
+      if (guardadoW && !isNaN(guardadoW)) aplicarAncho(guardadoW, false);
+
+      var arrastrando = false;
+      resizer.addEventListener("pointerdown", function (e) {
+        if (window.matchMedia("(max-width:860px)").matches) return;
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        arrastrando = true;
+        document.body.classList.add("resizing");
+        resizer.classList.add("active");
+        if (resizer.setPointerCapture) resizer.setPointerCapture(e.pointerId);
+      });
+      resizer.addEventListener("pointermove", function (e) {
+        if (!arrastrando) return;
+        aplicarAncho(e.clientX, false);
+      });
+      var terminarArrastre = function (e) {
+        if (!arrastrando) return;
+        arrastrando = false;
+        document.body.classList.remove("resizing");
+        resizer.classList.remove("active");
+        if (e && resizer.releasePointerCapture && resizer.hasPointerCapture && resizer.hasPointerCapture(e.pointerId)) {
+          resizer.releasePointerCapture(e.pointerId);
+        }
+        var actual = parseInt(getComputedStyle(root).getPropertyValue("--side-w"), 10) || side.getBoundingClientRect().width;
+        aplicarAncho(actual, true);
+      };
+      resizer.addEventListener("pointerup", terminarArrastre);
+      resizer.addEventListener("pointercancel", terminarArrastre);
+      resizer.addEventListener("dblclick", function () { aplicarAncho(SIDE_DEF, true); });
+      resizer.addEventListener("keydown", function (e) {
+        var curW = parseInt(getComputedStyle(root).getPropertyValue("--side-w"), 10) || SIDE_DEF;
+        if (e.key === "ArrowLeft") { e.preventDefault(); aplicarAncho(curW - 16, true); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); aplicarAncho(curW + 16, true); }
+        else if (e.key === "Home") { e.preventDefault(); aplicarAncho(SIDE_DEF, true); }
+      });
+      window.addEventListener("resize", function () {
+        var g = parseInt(ls.get("lx-side-w"), 10);
+        if (g && !isNaN(g)) aplicarAncho(g, false);
+      });
+    }
   }
 
   /* ---------- Barra superior: cambia según la sección ---------- */
@@ -262,13 +329,32 @@
 
     var top = document.createElement("header");
     top.className = "top";
-    top.innerHTML = '<div class="top-t"><h1>' + esc(cab.t) + "</h1>" + (cab.s ? "<p>" + esc(cab.s) + "</p>" : "") + "</div>" +
+    top.innerHTML =
+      '<div class="top-l">' +
+        '<button type="button" class="icon-btn top-back" id="nav-back" aria-label="Volver a la página anterior" title="Volver atrás">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>' +
+        "</button>" +
+        '<div class="top-t"><h1>' + esc(cab.t) + "</h1>" + (cab.s ? "<p>" + esc(cab.s) + "</p>" : "") + "</div>" +
+      "</div>" +
       '<div class="top-a">' + (cab.chip ? '<span class="pill' + (cab.chip === "Sin guías aún" ? " n" : "") + '">' + esc(cab.chip) + "</span>" : "") + (cab.acc || "") +
       '<button type="button" class="sbtn" id="pal-open"><svg class="sbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sbtn-t">Buscar</span><kbd>Ctrl K</kbd></button></div>';
     main.insertBefore(top, main.firstChild);
     main.insertBefore(mob, top);
     var mOpen = $("#menu-open");
     if (mOpen && window.__lexMenu) mOpen.addEventListener("click", window.__lexMenu.open);
+    var navBack = $("#nav-back");
+    if (navBack) {
+      navBack.addEventListener("click", function () {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+        if (page === "programa" && cur) { location.href = urlMateria(cur); return; }
+        if (page === "materia" && curG) { location.href = urlMateria(cur); return; }
+        if (page === "materia" && cur) { location.href = "materia.html"; return; }
+        if (page !== "home") { location.href = "index.html"; }
+      });
+    }
   }
 
   /* ---------- Buscador global ---------- */
@@ -294,10 +380,10 @@
     if (items) return items;
     items = [
       { t: "Inicio", s: "Página", u: "index.html" },
-      { t: "Carrera", s: "Página", u: "carrera.html" },
-      { t: "Materia", s: "Página", u: "materia.html" },
       { t: "Horarios de reingreso", s: "Página · Oferta académica y grupos FCA", u: "horarios.html" },
       { t: "Evaluación docente", s: "Página", u: "evaluacion.html" },
+      { t: "Carrera", s: "Página", u: "carrera.html" },
+      { t: "Materias", s: "Página", u: "materia.html" },
       { t: "Acerca de", s: "Página", u: "acerca.html" },
       { t: "Cambiar tema (claro u oscuro)", s: "Acción", fn: cambiarTema }
     ];

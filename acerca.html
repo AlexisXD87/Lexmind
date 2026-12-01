@@ -6,44 +6,125 @@
 <title>LexMind · Acerca de</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
+<script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;var w=parseInt(localStorage.getItem("lx-side-w"),10);if(w>=200&&w<=480)document.documentElement.style.setProperty("--side-w",w+"px")}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body data-page="acerca">
 <div class="app">
   <aside class="side" id="side"></aside>
   <div class="main">
-    <div class="content">
-      <section class="card uni prose">
-        <div class="ub">
-          <h2>Quiénes somos</h2>
-          <p>Proyecto estudiantil independiente que reúne guías de estudio interactivas para la Facultad de Contaduría y Administración de la Universidad Autónoma de Chihuahua. Los logotipos pertenecen a sus respectivos titulares.</p>
+    <div class="content acerca-page">
+      <section class="banner acerca-hero">
+        <span class="glass">Proyecto estudiantil independiente · FCA UACH</span>
+        <h2>Quiénes somos</h2>
+        <p>LexMind es un proyecto estudiantil independiente, gratuito y sin fines de lucro dedicado a organizar información académica pública y ofrecer guías de estudio interactivas de apoyo para estudiantes de la Facultad de Contaduría y Administración (FCA) de la Universidad Autónoma de Chihuahua (UACH).</p>
+      </section>
+
+      <section class="acerca-mv">
+        <article class="card acerca-card">
+          <div class="acerca-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+            </span>
+            <h2>Misión</h2>
+          </div>
+          <p>Facilitar el acceso ordenado a la información pública del mapa curricular y complementar el aprendizaje con guías interactivas gratuitas, sustituyendo la lectura pasiva por herramientas de práctica.</p>
+        </article>
+
+        <article class="card acerca-card">
+          <div class="acerca-head">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <h2>Visión</h2>
+          </div>
+          <p>Consolidar una plataforma abierta, modular y transparente que ayude a la comunidad estudiantil a consultar planes, materias, horarios y recursos de apoyo desde un solo lugar.</p>
+        </article>
+      </section>
+
+      <section class="card acerca-sec">
+        <div class="sec-title"><h2>Valores</h2></div>
+        <div class="acerca-vals">
+          <div class="val-item">
+            <strong>Acceso abierto</strong>
+            <p>Sin pagos, suscripciones, anuncios ni registro obligatorio.</p>
+          </div>
+          <div class="val-item">
+            <strong>Estudio activo</strong>
+            <p>Aprender practicando con ejercicios y repaso estructurado.</p>
+          </div>
+          <div class="val-item">
+            <strong>Transparencia</strong>
+            <p>Enlaces directos a las fuentes oficiales y respeto total a la autoría.</p>
+          </div>
+          <div class="val-item">
+            <strong>Claridad</strong>
+            <p>Interfaces limpias, rápidas y directas al contenido.</p>
+          </div>
         </div>
-        <div class="ub">
-          <h2>Misión</h2>
-          <p>Centralizar y distribuir guías de estudio interactivas, gratuitas y de fácil acceso para estudiantes de la FCA UACH, sustituyendo la lectura pasiva por herramientas de práctica.</p>
+      </section>
+
+      <section class="card acerca-sec" id="aviso-legal">
+        <div class="acerca-head">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
+          </span>
+          <h2>Aviso legal y protección de propiedad intelectual</h2>
         </div>
-        <div class="ub">
-          <h2>Visión</h2>
-          <p>Consolidar el mapa curricular completo de Contador Público en un repositorio abierto, modular y sostenible, donde cualquier parcial pueda consultarse desde un solo lugar.</p>
+        <div class="legal-box">
+          <p><strong>LexMind no almacena ni aloja documentos oficiales de terceros.</strong> Esta plataforma únicamente ordena, clasifica y enlaza información de carácter público ya disponible en internet con fines estrictamente académicos e informativos.</p>
         </div>
-        <div class="ub">
-          <h2>Valores</h2>
-          <ul>
-            <li><strong>Acceso abierto.</strong> Sin pagos, anuncios ni registro obligatorio.</li>
-            <li><strong>Estudio activo.</strong> Aprender practicando.</li>
-            <li><strong>Rigor académico.</strong> Alineado al mapa curricular vigente.</li>
-            <li><strong>Claridad.</strong> Interfaces directas al contenido.</li>
-          </ul>
+        <div class="legal-grid">
+          <article class="legal-item">
+            <h3>Sin afiliación institucional</h3>
+            <p>LexMind es una iniciativa estudiantil independiente y no tiene relación oficial, patrocinio, respaldo ni representación legal de la Universidad Autónoma de Chihuahua (UACH), la Facultad de Contaduría y Administración (FCA) ni de ninguna otra institución pública o privada.</p>
+          </article>
+          <article class="legal-item">
+            <h3>No almacenamiento de documentos</h3>
+            <p>Ningún archivo PDF oficial (cartas descriptivas, mapas curriculares, horarios de reingreso, reportes de evaluación docente o legislación federal) se encuentra alojado, almacenado ni redistribuido en los servidores o repositorios de LexMind. Todos los enlaces externos redirigen directamente a los servidores públicos originales (como <code>uach.mx</code>, <code>cdn.uach.mx</code>, <code>transparencia.uach.mx</code> y <code>diputados.gob.mx</code>).</p>
+          </article>
+          <article class="legal-item">
+            <h3>Solo organización de información pública</h3>
+            <p>El sitio actúa exclusivamente como un directorio e índice estructurado que facilita la consulta y búsqueda de datos públicos y de libre acceso publicados por las propias fuentes institucionales, además de incluir material didáctico original de elaboración estudiantil.</p>
+          </article>
+          <article class="legal-item">
+            <h3>Derechos de autor y marcas</h3>
+            <p>Los nombres institucionales, programas académicos, documentos enlazados, referencias bibliográficas y logotipos pertenecen exclusivamente a sus respectivos autores y titulares de derechos. Su mención o vinculación es meramente informativa y referencial, sin ánimo de lucro ni apropiación.</p>
+          </article>
+          <article class="legal-item">
+            <h3>Vigencia y deslinde de responsabilidad</h3>
+            <p>La información académica oficial puede modificarse en cualquier momento por disposición universitaria. LexMind no garantiza la disponibilidad permanente ni la vigencia absoluta de sitios o documentos externos y no sustituye los canales oficiales; verifica siempre fechas, horarios y requisitos en los portales de la UACH.</p>
+          </article>
+          <article class="legal-item">
+            <h3>Privacidad y uso del sitio</h3>
+            <p>LexMind no solicita registro, no recopila datos personales ni utiliza cookies de rastreo publicitario. Las preferencias locales de interfaz (como el tema claro/oscuro o el ancho de la barra lateral) se guardan únicamente en el navegador del usuario.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card acerca-sec" id="contacto">
+        <div class="acerca-head">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </span>
+          <h2>Contacto, quejas y solicitudes de retiro</h2>
+        </div>
+        <p class="acerca-lead">Respetamos plenamente los derechos de autor, la privacidad y las disposiciones institucionales. Si eres titular de derechos, docente, representante institucional o usuario y deseas presentar una queja, reportar un error, solicitar una corrección o pedir el retiro inmediato de cualquier enlace o referencia, comunícate directamente por correo electrónico y tu solicitud será atendida a la brevedad.</p>
+        <div class="contact-box">
+          <div>
+            <strong>Correo oficial de atención, quejas y aclaraciones</strong>
+            <p>Indica la sección o enlace correspondiente para agilizar la revisión o el retiro.</p>
+          </div>
+          <a class="btn btn-primary btn-sm contact-mail" href="mailto:mercalexapp@gmail.com">mercalexapp@gmail.com</a>
         </div>
       </section>
     </div>
   </div>
 </div>
-<script src="js/data.js?v=5"></script>
-<script src="js/perfiles.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/perfiles.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
