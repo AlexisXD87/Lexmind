@@ -31,12 +31,90 @@ window.LEX = {
 
   /* Pregrado de la FCA (catálogo con IDs conocidos del Plan 2024). Solo Contador Público tiene plan y guías cargados. */
   carreras: [
-    { id: "fca-cp-2024", nombre: "Contador Público", faculty: "fca", planYear: 2024, uachCareerId: "1325", activa: true },
-    { id: "fca-lae-2024", nombre: "Licenciatura en Administración de Empresas", faculty: "fca", planYear: 2024, uachCareerId: "1326" },
-    { nombre: "Licenciatura en Administración Financiera", faculty: "fca", planYear: 2024 },
-    { nombre: "Licenciatura en Administración y Gestión Pública", faculty: "fca", planYear: 2024 },
-    { id: "fca-in-2024", nombre: "Licenciatura en Inteligencia de Negocios", faculty: "fca", planYear: 2024, uachCareerId: "1322" },
-    { id: "fca-ni-2024", nombre: "Licenciatura en Negocios Internacionales", faculty: "fca", planYear: 2024, uachCareerId: "1351" }
+    {
+      id: "fca-cp-2024",
+      nombre: "Contador Público",
+      faculty: "fca",
+      grado: "Licenciatura",
+      planYear: 2024,
+      plan: "Mapa curricular 2024",
+      semestres: 9,
+      modalidad: "Presencial y virtual",
+      creditos: 341,
+      materias: 58,
+      uachCareerId: "1325",
+      curriculumMapUrl: "https://uach.mx/assets/media/publications/2024/9/8130_licenciatura-como-contador-publico/fca-cp-2024.pdf",
+      descripcion: "Forma profesionistas en contabilidad financiera, auditoría, impuestos, costos y control interno para la toma de decisiones en organizaciones públicas y privadas.",
+      activa: true
+    },
+    {
+      id: "fca-lae-2024",
+      nombre: "Licenciatura en Administración de Empresas",
+      faculty: "fca",
+      grado: "Licenciatura",
+      planYear: 2024,
+      plan: "Plan 2024",
+      semestres: 9,
+      modalidad: "Presencial y virtual",
+      creditos: 341,
+      materias: null,
+      uachCareerId: "1326",
+      descripcion: "Enfocada en la dirección estratégica, gestión del talento humano, mercadotecnia, operaciones y emprendimiento para impulsar el crecimiento organizacional."
+    },
+    {
+      id: "fca-laf-2024",
+      nombre: "Licenciatura en Administración Financiera",
+      faculty: "fca",
+      grado: "Licenciatura",
+      planYear: 2024,
+      plan: "Plan 2024",
+      semestres: 9,
+      modalidad: "Presencial",
+      creditos: null,
+      materias: null,
+      descripcion: "Orientada al análisis de inversiones, mercados financieros, planeación financiera corporativa, evaluación de proyectos y gestión de riesgos económicos."
+    },
+    {
+      id: "fca-lagp-2024",
+      nombre: "Licenciatura en Administración y Gestión Pública",
+      faculty: "fca",
+      grado: "Licenciatura",
+      planYear: 2024,
+      plan: "Plan 2024",
+      semestres: 9,
+      modalidad: "Presencial",
+      creditos: null,
+      materias: null,
+      descripcion: "Prepara especialistas en políticas públicas, presupuesto gubernamental, transparencia, rendición de cuentas y administración de instituciones del sector público."
+    },
+    {
+      id: "fca-in-2024",
+      nombre: "Licenciatura en Inteligencia de Negocios",
+      faculty: "fca",
+      grado: "Licenciatura",
+      planYear: 2024,
+      plan: "Plan 2024",
+      semestres: 9,
+      modalidad: "Presencial",
+      creditos: null,
+      materias: null,
+      uachCareerId: "1322",
+      descripcion: "Integra análisis de datos, bases de datos, visualización, transformación digital e inteligencia artificial aplicada a la estrategia y toma de decisiones empresariales."
+    },
+    {
+      id: "fca-ni-2024",
+      nombre: "Licenciatura en Negocios Internacionales",
+      faculty: "fca",
+      grado: "Licenciatura",
+      planYear: 2024,
+      plan: "Plan 2024",
+      semestres: 9,
+      modalidad: "Presencial",
+      creditos: null,
+      materias: null,
+      uachCareerId: "1351",
+      descripcion: "Enfocada en comercio exterior, logística internacional, marco aduanero, finanzas globales y negociación para operar empresas en mercados multiculturales."
+    }
   ],
 
   /* Evaluación docente oficial (enlaces directos a Transparencia UACH) */
