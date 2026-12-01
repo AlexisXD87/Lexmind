@@ -92,13 +92,19 @@
   var params = new URLSearchParams(location.search);
   var cur = porClave(params.get("id")) || porSlug(params.get("m"));
   var curG = cur && cur.guias.filter(function (g) { return g.carpeta === params.get("g"); })[0];
+  if (page === "materia" && curG) document.body.classList.add("is-guide");
 
   /* ---------- Tema claro / oscuro ---------- */
   var root = document.documentElement;
   var tema = function () { return root.dataset.theme === "dark" ? "dark" : "light"; };
   var etiquetaTema = function () {
     var b = $("#theme");
-    if (b) b.textContent = tema() === "dark" ? "Modo claro" : "Modo oscuro";
+    if (!b) return;
+    var esOscuro = tema() === "dark";
+    var ico = esOscuro
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    b.innerHTML = ico + "<span>" + (esOscuro ? "Modo claro" : "Modo oscuro") + "</span>";
   };
   var cambiarTema = function () {
     root.classList.add("tt");
@@ -336,7 +342,7 @@
         "</button>" +
         '<div class="top-t"><h1>' + esc(cab.t) + "</h1>" + (cab.s ? "<p>" + esc(cab.s) + "</p>" : "") + "</div>" +
       "</div>" +
-      '<div class="top-a">' + (cab.chip ? '<span class="pill' + (cab.chip === "Sin guías aún" ? " n" : "") + '">' + esc(cab.chip) + "</span>" : "") + (cab.acc || "") +
+      '<div class="top-a' + (cab.chip || cab.acc ? " has-mob" : "") + '">' + (cab.chip ? '<span class="pill' + (cab.chip === "Sin guías aún" ? " n" : "") + '">' + esc(cab.chip) + "</span>" : "") + (cab.acc || "") +
       '<button type="button" class="sbtn" id="pal-open"><svg class="sbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sbtn-t">Buscar</span><kbd>Ctrl K</kbd></button></div>';
     main.insertBefore(top, main.firstChild);
     main.insertBefore(mob, top);
@@ -858,7 +864,7 @@
     } else if (curG) {
       document.title = cur.nombre + " · " + curG.nombre + " · LexMind";
       var src = cur.ruta + curG.carpeta + "/index.html";
-      v.innerHTML = '<section class="card viewer"><div class="frame sk"><iframe class="ld" src="' + src + '" title="' + esc(cur.nombre + " · " + curG.nombre) + '"></iframe></div></section>';
+      v.innerHTML = '<section class="viewer"><div class="frame sk"><iframe class="ld" src="' + src + '" title="' + esc(cur.nombre + " · " + curG.nombre) + '"></iframe></div></section>';
     } else {
       document.title = cur.nombre + " · LexMind";
       var nU = cur.unidades.length, g1 = cur.guias[0];

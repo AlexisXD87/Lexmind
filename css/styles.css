@@ -71,19 +71,25 @@ button{font:inherit;cursor:pointer;color:inherit}
 .side-resizer:focus-visible{outline:none}
 body.resizing,body.resizing *{cursor:col-resize !important;user-select:none;-webkit-user-select:none}
 body.resizing iframe{pointer-events:none}
-.sec-label{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);padding:16px 12px 6px}
+.sec-label{
+  font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text);opacity:.72;padding:14px 8px 6px 2px;
+}
+.side-scroll nav + .sec-label{margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{
   position:relative;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;
   color:var(--text2);font-weight:600;transition:background-color .15s,color .15s,padding-left .15s;
 }
+.side-scroll .nav a{margin-left:12px;padding:9px 12px}
 .nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav a:hover{background:var(--mute);color:var(--text)}
 .nav a.on{background:var(--tint);color:var(--accent)}
 .nav a.on::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.side-scroll .nav a.on::before{left:-26px}
 .side-foot{padding:10px 0 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .theme-btn{
-  display:flex;align-items:center;justify-content:center;gap:9px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;gap:9px;height:44px;border-radius:12px;
   border:1px solid var(--line);background:var(--mute);font-weight:700;font-size:.9rem;
   transition:border-color .15s,transform .1s;
 }
@@ -307,7 +313,17 @@ a.gcard:hover,.mini:hover,a.info:hover,.cr.on-cr:hover{border-color:var(--accent
 .stars .on{color:var(--star)}
 .viewer{padding:0;overflow:hidden}
 .frame{position:relative;min-height:480px}
-.frame iframe{display:block;width:100%;height:78vh;min-height:480px;border:0;background:#fff}
+.frame iframe{display:block;width:100%;height:78vh;min-height:480px;border:0;background:var(--bg)}
+
+body.is-guide .app{height:100dvh;min-height:100dvh;overflow:hidden}
+body.is-guide .main{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.is-guide .mob-bar,body.is-guide .top{flex:none}
+body.is-guide .content{flex:1;min-height:0;max-width:none;width:100%;padding:0}
+body.is-guide .content.shown{display:flex;flex-direction:column}
+body.is-guide .content.skel-page{padding:24px}
+body.is-guide .viewer{flex:1;min-height:0;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;display:flex;flex-direction:column}
+body.is-guide .frame{flex:1;min-height:0;display:flex}
+body.is-guide .frame iframe{flex:1;width:100%;height:100%;min-height:0;border:0;background:var(--bg)}
 
 /* Evaluación docente */
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -401,16 +417,11 @@ a.gcard:hover,.mini:hover,a.info:hover,.cr.on-cr:hover{border-color:var(--accent
 @media (max-width:1100px){.charts{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr)}
-  .side{position:static;height:auto;padding:0 12px}
-  .brand{height:56px;margin:0 -12px 4px;padding-left:16px}
-  .side-scroll{overflow:visible}
-  .tree{max-height:50vh;overflow-y:auto}
-  .side-foot{flex-direction:row}
-  .side-foot .nav{flex:1}
-  .theme-btn{flex:1}
   .nav a.on::before{display:none}
-  .top{position:static;flex-direction:column;align-items:stretch;padding:14px 16px;gap:10px}
+  .top{position:static;flex-direction:column;align-items:stretch;min-height:0;padding:12px 16px;gap:8px}
+  .top-l{flex:0 0 auto;width:100%}
   .top-a{flex-wrap:wrap}
+  .top-a:not(.has-mob){display:none}
   .sbtn{flex:1}
   .content{padding:16px 16px 40px}
   .banner{padding:22px 20px}
@@ -418,7 +429,6 @@ a.gcard:hover,.mini:hover,a.info:hover,.cr.on-cr:hover{border-color:var(--accent
   .kv dt{border-bottom:0;padding-bottom:0}
   .drow{flex-direction:column;align-items:flex-start;gap:8px}
   .dv{flex-wrap:wrap}
-  .frame iframe{height:68vh}
 }
 
 /* =====================================================================
@@ -918,10 +928,12 @@ body.menu-open{overflow:hidden}
 @media (max-width:860px){
   .mob-bar{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    position:sticky;top:0;z-index:20;height:58px;padding:0 14px;
+    position:sticky;top:0;z-index:20;height:60px;padding:0 14px;
     background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
+  .mob-bar .icon-btn{width:44px;height:44px;border-radius:12px}
+  .mob-bar .icon-btn svg{width:22px;height:22px}
   .mob-brand{display:flex;align-items:center;gap:8px}
   .mob-brand .brand-iso{height:30px;width:30px;border-radius:8px;padding:3px;background:radial-gradient(circle at 30% 20%,#1c1b3d,#0b0b1c)}
   .mob-brand .brand-logo{height:19px;width:auto}
@@ -941,12 +953,18 @@ body.menu-open{overflow:hidden}
   .side-head{margin:0 -14px 6px}
   .side-head .brand{height:58px !important;margin:0 !important;padding-left:16px !important}
   .side-resizer{display:none}
-  .side-foot{flex-direction:column !important}
+  .side .nav a{min-height:44px;padding:11px 14px;font-size:.96rem}
+  .side-scroll .nav a{margin-left:12px;padding:11px 14px}
+  .side .tree summary{min-height:40px;padding:9px 10px;font-size:.92rem}
+  .side .tree a,.side .tree .item{padding:8px 10px;font-size:.9rem}
+  .side-foot{flex-direction:column !important;gap:10px;padding:12px 0 18px}
+  .side-foot .nav{flex:none;width:100%}
+  .theme-btn{flex:none;width:100%;height:48px;min-height:48px;font-size:.96rem;border-radius:12px}
   .tree{max-height:none !important}
-  .top{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+  .top{padding:10px 16px;border-bottom:1px solid var(--line)}
   .top .sbtn{display:none}
-  .top-t h1{font-size:1.28rem}
-  .top-t p{font-size:.86rem}
+  .top-t h1{font-size:1.22rem}
+  .top-t p{font-size:.84rem}
 }
 
 /* Página de información completa (programa.html) */
