@@ -400,7 +400,7 @@
       el.setAttribute("data-i", "");
       el.style.setProperty("--i", Math.min(idx++, 14));
     };
-    var grupos = ".grid, .info-grid, .mini-grid, .kpis, .charts, .two, .cr-grid, .ed-list, .ed-split, .prog-meta, .dlist";
+    var grupos = ".grid, .info-grid, .mini-grid, .kpis, .kpi-strip, .charts, .charts-strip, .two, .cr-grid, .ed-list, .list-card, .split-panel, .prog-meta, .dlist";
     var topNodes = Array.prototype.slice.call(content.children);
     if (topNodes.length === 1 && topNodes[0].classList.contains("pv")) {
       topNodes = Array.prototype.slice.call(topNodes[0].children);
@@ -442,7 +442,7 @@
   var tabLabel = function (n) { return typeof n === "number" ? ["1ro.", "2do.", "3ro.", "4to.", "5to.", "6to.", "7mo.", "8vo.", "9no."][n - 1] : n; };
   var semTitulo = function (n) { return typeof n === "number" ? ORD[n - 1] + " semestre" : "Materias optativas"; };
 
-  /* Render visual del cronograma (16 semanas) con palomitas — usado en materia.html y programa.html */
+  /* Render visual del cronograma (16 semanas) en tabla con palomitas */
   var renderCronograma = function (rows) {
     if (!rows || !rows.length) {
       return '<p class="muted">El cronograma de esta materia aún no está disponible.</p>';
@@ -451,12 +451,6 @@
       return Array.isArray(r) ? { tema: r[0], semanas: r[1] || [] } : { tema: r.tema, semanas: r.semanas || [] };
     });
     var haySemanas = normRows.some(function (r) { return r.semanas.length > 0; });
-    if (!haySemanas) {
-      return '<p class="muted crono-note" style="margin-top:0;margin-bottom:10px">El programa oficial de esta materia no marca semanas específicas; los objetos se abordan de forma secuencial durante las 16 semanas.</p>' +
-        '<ol class="crono-seq">' + normRows.map(function (r) {
-          return "<li>" + esc(r.tema) + "</li>";
-        }).join("") + "</ol>";
-    }
     var ths = "";
     for (var w = 1; w <= 16; w++) ths += '<th scope="col" title="Semana ' + w + '">' + w + "</th>";
     var body = normRows.map(function (r) {
@@ -479,7 +473,8 @@
         (rango ? '<small class="crono-rng">' + rango + "</small>" : "") + "</th>" + tds + "</tr>";
     }).join("");
     return '<div class="crono-wrap"><table class="crono"><thead><tr><th scope="col" class="crono-t">Objeto de estudio / Actividad</th>' +
-      ths + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+      ths + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+      (!haySemanas ? '<p class="muted crono-note">El programa oficial de la UACH no marca semanas específicas en su cuadrícula para esta materia.</p>' : "");
   };
 
   /* ---------- Inicio ---------- */
@@ -534,32 +529,34 @@
     var hv = $("#horarios-vista"), cH = D.carrera;
     if (hv) {
       hv.innerHTML =
-        '<section class="ed-sec first">' +
+        '<section class="home-sec">' +
           '<div class="ed-head">' +
             '<div><h2>Horarios de reingreso y oferta académica</h2>' +
             '<p class="ed-sub">Grupos, materias, horarios, salones y docentes disponibles para el periodo vigente en la FCA UACH.</p></div>' +
             '<a class="btn btn-primary btn-sm" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Ir a horarios de reingreso</a>' +
           "</div>" +
-          '<div class="ed-split">' +
-            '<article class="ed-col">' +
-              '<span class="tag ok">Enlace principal · Recomendado</span>' +
-              "<h3>Página oficial de reingreso (FCA)</h3>" +
-              "<p>La facultad publica y actualiza aquí los horarios de todas las modalidades (presencial y virtual) al inicio de cada semestre.</p>" +
-              '<div class="row"><a class="lnk" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal de reingreso →</a></div>' +
-            "</article>" +
-            (cH.currentSchedulePdfUrl
-              ? '<article class="ed-col">' +
-                  '<span class="tag mute">Acceso directo · Semestral</span>' +
-                  "<h3>PDF vigente: " + esc(cH.currentScheduleLabel || "Semestre en curso") + "</h3>" +
-                  "<p>Documento con grupos, salones y profesores en modalidad presencial. Cambia cada semestre; si deja de abrir, usa el portal principal.</p>" +
-                  '<div class="row"><a class="lnk" href="' + esc(cH.currentSchedulePdfUrl) + '" target="_blank" rel="noopener noreferrer">Abrir PDF de grupos →</a></div>' +
-                "</article>"
-              : "") +
+          '<div class="card uni-panel">' +
+            '<div class="split-panel">' +
+              '<article class="split-col">' +
+                '<span class="tag ok">Enlace principal · Recomendado</span>' +
+                "<h3>Página oficial de reingreso (FCA)</h3>" +
+                "<p>La facultad publica y actualiza aquí los horarios de todas las modalidades (presencial y virtual) al inicio de cada semestre.</p>" +
+                '<div class="row"><a class="btn btn-primary btn-sm" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal de reingreso</a></div>' +
+              "</article>" +
+              (cH.currentSchedulePdfUrl
+                ? '<article class="split-col">' +
+                    '<span class="tag mute">Acceso directo · Semestral</span>' +
+                    "<h3>PDF vigente: " + esc(cH.currentScheduleLabel || "Semestre en curso") + "</h3>" +
+                    "<p>Documento con grupos, salones y profesores en modalidad presencial. Cambia cada semestre; si deja de abrir, usa el portal principal.</p>" +
+                    '<div class="row"><a class="btn btn-sm" href="' + esc(cH.currentSchedulePdfUrl) + '" target="_blank" rel="noopener noreferrer">Abrir PDF de grupos</a></div>' +
+                  "</article>"
+                : "") +
+            "</div>" +
           "</div>" +
         "</section>" +
-        '<section class="ed-sec">' +
+        '<section class="home-sec">' +
           '<div class="sec-title"><h2>Herramientas útiles para armar tu horario</h2></div>' +
-          '<div class="ed-list">' +
+          '<div class="card list-card">' +
             '<a class="ed-row" href="evaluacion.html">' +
               "<div><h3>Evaluación docente</h3><p>Busca por nombre o clave a los profesores que aparecen en el horario para conocer su promedio y encuestas.</p></div>" +
               '<span class="ed-go" aria-hidden="true">→</span>' +
@@ -633,7 +630,7 @@
         "<h2>" + esc(cur.nombre) + '</h2><div class="hbtns">' + heroBtns + "</div></div>" +
         "</section>";
 
-      h += '<section class="ed-block uni">' +
+      h += '<section class="card block uni warm dq">' +
         '<div class="ub"><h2>Descripción</h2>' +
         (cur.descripcion ? "<p>" + esc(cur.descripcion) + "</p>" : '<p class="muted">La descripción de esta materia se agregará cuando se publique su programa oficial.</p>') + "</div>" +
         '<div class="ub"><h2>Competencias</h2>' +
@@ -648,12 +645,12 @@
           : '<p class="muted">Los objetos de estudio se agregarán cuando se publique el programa de esta materia.</p>') + "</div>" +
         "</section>";
 
-      h += '<section class="ed-sec" id="temario"><div class="sec-title"><h2>Guías de estudio</h2></div>' +
+      h += '<section class="home-sec" id="temario" style="margin-top:22px"><div class="sec-title"><h2>Guías de estudio</h2></div>' +
         (cur.guias.length
-          ? '<div class="ed-list">' + cur.guias.map(function (g) {
+          ? '<div class="card list-card">' + cur.guias.map(function (g) {
               return '<a class="ed-row" href="' + urlMateria(cur, g) + '"><div><h3>' + esc(g.nombre) + '</h3><p>Guía interactiva de estudio</p></div><span class="ed-go" aria-hidden="true">Abrir →</span></a>';
             }).join("") + "</div>"
-          : '<p class="muted">Esta materia todavía no tiene guías interactivas publicadas.</p>') + "</section>";
+          : '<div class="card muted">Esta materia todavía no tiene guías interactivas publicadas.</div>') + "</section>";
 
       h += "</div>";
       v.innerHTML = h;
@@ -731,32 +728,30 @@
         '<a href="#site-footer">Fuentes y enlaces</a>' +
         "</nav>";
 
-      /* Ficha técnica */
-      out += '<section class="ed-block" id="p-ficha"><h2>Ficha técnica</h2><div class="prog-meta">' +
-        fichaRows.map(function (r) {
-          return '<div class="pm-item"><small>' + esc(r[0]) + "</small><strong>" + esc(r[1]) + "</strong></div>";
-        }).join("") +
-        "</div></section>";
+      /* Card unificada 1: Ficha técnica + Descripción + Competencias */
+      out += '<section class="card block uni warm dq">' +
+        '<div class="ub" id="p-ficha"><h2>Ficha técnica</h2><div class="prog-meta">' +
+          fichaRows.map(function (r) {
+            return '<div class="pm-item"><small>' + esc(r[0]) + "</small><strong>" + esc(r[1]) + "</strong></div>";
+          }).join("") +
+        "</div></div>" +
+        '<div class="ub" id="p-desc"><h2>Descripción completa del curso</h2>' +
+          (P.descripcion && P.descripcion.length
+            ? P.descripcion.map(function (par) { return '<p class="prog-p">' + esc(par) + "</p>"; }).join("")
+            : '<p class="muted">Sin descripción registrada.</p>') +
+        "</div>" +
+        '<div class="ub" id="p-comp"><h2>Competencias</h2>' +
+          (P.competencias && P.competencias.length
+            ? '<ul class="comp">' + P.competencias.map(function (c) {
+                return "<li>" + (c.codigo ? '<span class="code">' + esc(c.codigo) + "</span>" : "") +
+                  "<div><strong>" + esc(c.titulo) + "</strong>" + (c.descripcion ? "<span>" + esc(c.descripcion) + "</span>" : "") + "</div></li>";
+              }).join("") + "</ul>"
+            : '<p class="muted">Sin competencias registradas.</p>') +
+        "</div>" +
+      "</section>";
 
-      /* Descripción completa */
-      out += '<section class="ed-block" id="p-desc"><h2>Descripción completa del curso</h2>' +
-        (P.descripcion && P.descripcion.length
-          ? P.descripcion.map(function (par) { return '<p class="prog-p">' + esc(par) + "</p>"; }).join("")
-          : '<p class="muted">Sin descripción registrada.</p>') +
-        "</section>";
-
-      /* Competencias completas */
-      out += '<section class="ed-block" id="p-comp"><h2>Competencias</h2>' +
-        (P.competencias && P.competencias.length
-          ? '<ul class="comp">' + P.competencias.map(function (c) {
-              return "<li>" + (c.codigo ? '<span class="code">' + esc(c.codigo) + "</span>" : "") +
-                "<div><strong>" + esc(c.titulo) + "</strong>" + (c.descripcion ? "<span>" + esc(c.descripcion) + "</span>" : "") + "</div></li>";
-            }).join("") + "</ul>"
-          : '<p class="muted">Sin competencias registradas.</p>') +
-        "</section>";
-
-      /* Objetos de estudio detallados */
-      out += '<section class="ed-block prog-sec" id="p-objetos"><div class="sec-title"><h2>Objetos de estudio detallados</h2><span class="count">' + plural(P.objetos.length, "objeto", "objetos") + "</span></div>";
+      /* Card unificada 2: Objetos de estudio detallados */
+      out += '<section class="card block" id="p-objetos"><div class="sec-title"><h2>Objetos de estudio detallados</h2><span class="count">' + plural(P.objetos.length, "objeto", "objetos") + "</span></div>";
       if (P.objetos && P.objetos.length) {
         out += P.objetos.map(function (o, idx) {
           var subCards = [
@@ -785,16 +780,17 @@
       }
       out += "</section>";
 
-      /* Cronograma completo */
-      out += '<section class="ed-block" id="p-crono"><h2>Cronograma del avance programático</h2>' +
-        renderCronograma(P.cronograma) + "</section>";
-
-      /* Evaluación */
-      out += '<section class="ed-block" id="p-eval"><h2>Evaluación de los aprendizajes</h2>' +
-        (P.evaluacion && P.evaluacion.length
-          ? '<ul class="det-list">' + P.evaluacion.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>"
-          : '<p class="muted">Sin criterios de evaluación registrados.</p>') +
-        "</section>";
+      /* Card unificada 3: Cronograma + Evaluación */
+      out += '<section class="card block uni">' +
+        '<div class="ub" id="p-crono"><h2>Cronograma del avance programático</h2>' +
+          renderCronograma(P.cronograma) +
+        "</div>" +
+        '<div class="ub" id="p-eval"><h2>Evaluación de los aprendizajes</h2>' +
+          (P.evaluacion && P.evaluacion.length
+            ? '<ul class="det-list">' + P.evaluacion.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>"
+            : '<p class="muted">Sin criterios de evaluación registrados.</p>') +
+        "</div>" +
+      "</section>";
 
       out += "</div>";
       pv.innerHTML = out;
@@ -812,9 +808,9 @@
 
     $("#fuente").textContent = E.fuente + ". Unidad académica: " + E.unidad + ".";
     $("#periodos").innerHTML = E.periodos.map(function (p) {
-      return '<article class="ed-col"><small class="ed-kicker">Ciclo ' + esc(p.ciclo) + "</small><h3>" + esc(p.nombre) + "</h3>" +
+      return '<article class="split-col"><small class="ed-kicker">Ciclo ' + esc(p.ciclo) + "</small><h3>" + esc(p.nombre) + "</h3>" +
         "<p>Impreso el " + esc(p.impresion) + '. <span id="n-' + p.id + '" class="cnt-sk sk">&nbsp;</span></p>' +
-        '<div class="row"><a class="lnk" href="' + esc(p.pdf) + '" target="_blank" rel="noopener noreferrer">Abrir PDF oficial →</a></div></article>';
+        '<div class="row"><a class="btn btn-primary btn-sm" href="' + esc(p.pdf) + '" target="_blank" rel="noopener noreferrer">Abrir PDF oficial</a></div></article>';
     }).join("");
 
     $("#chips").innerHTML = [["todos", "Todos los periodos"]].concat(E.periodos.map(function (p) { return [p.id, p.nombre]; })).map(function (c) {

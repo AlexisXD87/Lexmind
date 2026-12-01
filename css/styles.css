@@ -718,71 +718,72 @@ a.card:hover,.card.hov:hover{box-shadow:0 12px 28px rgba(75,63,191,.16);border-c
 .mf-copy{font-size:.76rem;color:var(--text3);margin-top:2px}
 
 /* =====================================================================
-   Diseño natural editorial (menos recargado de cards)
+   Cards unificadas y espaciado limpio
    ===================================================================== */
-.ed-sec{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
-.ed-sec.first{padding-top:0;margin-top:0;border-top:0}
-.home-lead{margin-bottom:8px}
-.ed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.ed-head h2{font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.22;letter-spacing:-.02em;max-width:26ch}
-.ed-sub{color:var(--text2);font-size:.94rem;margin-top:6px;max-width:60ch}
+.ed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ed-head h2{font-size:clamp(1.35rem,2.4vw,1.72rem);line-height:1.22;letter-spacing:-.02em;max-width:30ch}
+.ed-sub{color:var(--text2);font-size:.92rem;margin-top:6px;max-width:62ch}
 
-/* KPIs y gráficas abiertas (sin cajas pesadas) */
-.kpis{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:26px;
+/* Card unificada para KPIs + gráficas o paneles divididos */
+.card.uni-panel{padding:0;overflow:hidden}
+.panel-note{padding:16px 22px 0;font-size:.88rem}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpi-strip .kpi{
+  position:relative;padding:22px 22px 18px;background:transparent;border:0;border-radius:0;
 }
-.kpi{position:relative;padding:18px 20px 16px;background:transparent;border:0;border-radius:0}
-.kpi + .kpi{border-left:1px solid var(--line)}
-.kpi::before{height:3px;width:36px;left:20px;right:auto;border-radius:2px;background:var(--k,var(--accent))}
-.kpi b{font-size:2rem}
-.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;padding:6px 0 8px}
+.kpi-strip .kpi + .kpi{border-left:1px solid var(--line)}
+.kpi-strip .kpi::before{
+  content:"";position:absolute;left:22px;right:auto;top:0;width:42px;height:4px;
+  border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--k,var(--accent)),var(--g3));
+}
+.kpi-strip .kpi b{font-size:2rem}
+.charts-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;padding:22px}
 .chart-col{min-width:0}
 .chart-col h3{font-size:1rem;margin-bottom:2px}
 .chart-col .sub{color:var(--text2);font-size:.86rem;margin-bottom:16px}
-@media (max-width:960px){
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kpi:nth-child(3){border-left:0;border-top:1px solid var(--line)}
-  .kpi:nth-child(4){border-top:1px solid var(--line)}
+@media (max-width:1040px){
+  .charts-strip{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-strip .kpi:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  .kpi-strip .kpi:nth-child(4){border-top:1px solid var(--line)}
 }
 @media (max-width:520px){
-  .kpis{grid-template-columns:1fr}
-  .kpi + .kpi{border-left:0;border-top:1px solid var(--line)}
+  .kpi-strip{grid-template-columns:1fr}
+  .kpi-strip .kpi + .kpi{border-left:0;border-top:1px solid var(--line)}
 }
 
-/* Listas editoriales limpias */
-.ed-list{border-top:1px solid var(--line)}
+/* Panel dividido en 2 columnas dentro de una misma card */
+.split-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.split-col{padding:22px;display:flex;flex-direction:column;gap:8px}
+.split-col + .split-col{border-left:1px solid var(--line)}
+.split-col h3{font-size:1.05rem;line-height:1.35}
+.split-col p{color:var(--text2);font-size:.92rem;flex:1}
+.split-col .tag{align-self:flex-start}
+.split-col .row{margin-top:12px}
+.ed-kicker{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+@media (max-width:680px){
+  .split-col + .split-col{border-left:0;border-top:1px solid var(--line)}
+}
+
+/* Card unificada de lista (Qué incluye, Carreras, Herramientas, Guías) */
+.card.list-card{padding:4px 0;overflow:hidden}
 .ed-row{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:15px 6px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px 22px;border-bottom:1px solid var(--line);
   transition:background-color .15s,padding-left .15s;
 }
-a.ed-row:hover{background:color-mix(in srgb,var(--accent) 6%,transparent);padding-left:12px}
+.ed-row:last-child{border-bottom:0}
+a.ed-row:hover{background:color-mix(in srgb,var(--accent) 7%,transparent);padding-left:26px}
 a.ed-row:hover h3,a.ed-row:hover strong{color:var(--accent)}
 .ed-row h3{font-size:1rem;font-weight:700;line-height:1.35;transition:color .15s}
-.ed-row p{color:var(--text2);font-size:.9rem;margin-top:2px;max-width:68ch}
+.ed-row p{color:var(--text2);font-size:.9rem;margin-top:3px;max-width:68ch}
 .ed-row.mute-cr strong{color:var(--text2);font-weight:600}
 .ed-go{color:var(--accent);font-weight:700;font-size:.9rem;white-space:nowrap;flex:none}
 
-/* Columnas divididas por línea fina */
-.ed-split{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 32px;
-  padding-top:4px;
-}
-.ed-col{padding-top:14px;border-top:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.ed-col h3{font-size:1.05rem;line-height:1.35}
-.ed-col p{color:var(--text2);font-size:.92rem}
-.ed-col .tag{align-self:flex-start}
-.ed-kicker{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
-
-/* Bloques editoriales en materia.html y programa.html */
-.ed-block{padding:24px 0;border-top:1px solid var(--line)}
-.ed-block:first-of-type{border-top:0;padding-top:8px}
-.pv .ed-block h2{
-  font-family:"Playfair Display",Georgia,"Times New Roman",serif;
-  font-size:1.3rem;font-weight:700;display:flex;align-items:center;margin-bottom:14px;
-}
-.pv .ed-block h2::after{content:"";flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,var(--ar,var(--accent)),transparent);opacity:.45}
+/* Objetos dentro de card unificada en programa.html */
 .obj-item{padding:20px 0;border-top:1px solid var(--line)}
 .obj-item:first-of-type{border-top:0;padding-top:6px}
 

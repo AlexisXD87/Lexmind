@@ -9,14 +9,14 @@
 <script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body data-page="home">
 <div class="app">
   <aside class="side" id="side"></aside>
   <div class="main">
     <div class="content">
-      <section class="home-sec home-lead">
+      <section class="home-sec">
         <div class="ed-head">
           <div>
             <h2>Guías de estudio y consulta académica para Contador Público</h2>
@@ -24,24 +24,26 @@
           </div>
           <a class="btn btn-primary btn-sm" href="materia.html">Explorar materias</a>
         </div>
-        <div class="kpis" id="kpis"></div>
-        <div class="charts">
-          <div class="chart-col">
-            <h3>Cobertura de guías</h3>
-            <p class="sub">Materias del plan 2024 con guías publicadas</p>
-            <div class="cov" id="cov"></div>
-          </div>
-          <div class="chart-col">
-            <h3>Materias por semestre</h3>
-            <p class="sub">Número de materias; en color, las que ya tienen guías</p>
-            <div class="bars" id="bars"></div>
+        <div class="card uni-panel">
+          <div class="kpi-strip" id="kpis"></div>
+          <div class="charts-strip">
+            <div class="chart-col">
+              <h3>Cobertura de guías</h3>
+              <p class="sub">Materias del plan 2024 con guías publicadas</p>
+              <div class="cov" id="cov"></div>
+            </div>
+            <div class="chart-col">
+              <h3>Materias por semestre</h3>
+              <p class="sub">Número de materias; en color, las que ya tienen guías</p>
+              <div class="bars" id="bars"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="home-sec ed-sec">
+      <section class="home-sec">
         <div class="sec-title"><h2>Qué incluye</h2></div>
-        <div class="ed-list">
+        <div class="card list-card">
           <a class="ed-row" href="materia.html">
             <div>
               <h3>Materias por semestre</h3>
@@ -79,15 +81,15 @@
         </div>
       </section>
 
-      <section class="home-sec ed-sec">
+      <section class="home-sec">
         <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas →</a></div>
         <div class="grid" id="lista"></div>
       </section>
     </div>
   </div>
 </div>
-<script src="js/data.js"></script>
-<script src="js/perfiles.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/perfiles.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -9,26 +9,26 @@
 <script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body data-page="carrera">
 <div class="app">
   <aside class="side" id="side"></aside>
   <div class="main">
     <div class="content">
-      <section class="ed-sec first">
+      <section class="home-sec">
         <div class="sec-title"><h2>Programas de pregrado</h2></div>
-        <div class="ed-list cr-list" id="carreras"></div>
+        <div class="card list-card" id="carreras"></div>
       </section>
-      <section class="ed-sec">
+      <section class="card">
         <div class="sec-title"><h2>Contador Público</h2><a href="materia.html">Ver materias por semestre →</a></div>
         <dl class="kv" id="ficha"></dl>
       </section>
     </div>
   </div>
 </div>
-<script src="js/data.js"></script>
-<script src="js/perfiles.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/perfiles.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
