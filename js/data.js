@@ -1,6 +1,9 @@
 /* Datos del sitio. Fuente del plan: uach.mx · Plan de Estudios Contador Público (2024).
    Para activar una materia o agregar un parcial, edita solo el bloque "activas". */
 window.LEX = {
+  /* Milisegundos que se muestra el esqueleto al abrir cada apartado (0 para quitarlo) */
+  demora: 700,
+
   carrera: {
     nombre: "Contador Público",
     grado: "Licenciatura",
@@ -8,7 +11,7 @@ window.LEX = {
     semestres: 9,
     creditos: 341,
     materias: 58,
-    pdf: "assets/fca-cp-2024.pdf"
+    pdf: "assets/mapa-curricular/fca-cp-2024.pdf"
   },
 
   /* Pregrado de la FCA. Solo Contador Público tiene plan y guías cargados. */
@@ -84,6 +87,68 @@ window.LEX = {
     ]}
   ],
 
+  /* Estructura de carpetas: guias/<sem>/<slug>/programa/<CLAVE>.pdf (pdf:false = aun sin programa) */
+  estructura: {
+    "CD-24": { sem: "semestre-1", slug: "cultura-digital", pdf: true },
+    "EAC103": { sem: "semestre-1", slug: "contabilidad-i", pdf: true },
+    "EAC104": { sem: "semestre-1", slug: "administracion", pdf: true },
+    "EAC105": { sem: "semestre-1", slug: "matematicas", pdf: true },
+    "EAC203": { sem: "semestre-1", slug: "introduccion-al-derecho", pdf: true },
+    "I101": { sem: "semestre-1", slug: "ingles-i", pdf: true },
+    "IPP-24": { sem: "semestre-1", slug: "identidades-personal-y-profesional", pdf: true },
+    "CP216": { sem: "semestre-2", slug: "derecho-laboral", pdf: true },
+    "EAC204": { sem: "semestre-2", slug: "economia", pdf: true },
+    "EAC205": { sem: "semestre-2", slug: "herramientas-digitales-para-el-manejo-de-datos", pdf: true },
+    "EAC213": { sem: "semestre-2", slug: "contabilidad-ii", pdf: true },
+    "ERS-24": { sem: "semestre-2", slug: "ecologizacion-y-responsabilidad-social", pdf: true },
+    "I201": { sem: "semestre-2", slug: "ingles-ii", pdf: true },
+    "IIG-24": { sem: "semestre-2", slug: "interculturalidades-inclusion-y-genero", pdf: true },
+    "EAC301": { sem: "semestre-3", slug: "mercadotecnia", pdf: true },
+    "EAC305": { sem: "semestre-3", slug: "logica-computacional", pdf: true },
+    "EAC312": { sem: "semestre-3", slug: "estadistica", pdf: true },
+    "EAC313": { sem: "semestre-3", slug: "derecho-mercantil", pdf: true },
+    "EAC314": { sem: "semestre-3", slug: "matematicas-financieras", pdf: true },
+    "EAC316": { sem: "semestre-3", slug: "principios-de-costos-y-produccion", pdf: true },
+    "I301": { sem: "semestre-3", slug: "ingles-3", pdf: true },
+    "CP404": { sem: "semestre-4", slug: "seguridad-social", pdf: true },
+    "CP413": { sem: "semestre-4", slug: "gestion-avanzada-de-costos", pdf: true },
+    "CP415": { sem: "semestre-4", slug: "automatizacion-y-sistemas-contables-i", pdf: true },
+    "EAC411": { sem: "semestre-4", slug: "innovacion-y-emprendimiento", pdf: true },
+    "EAC412": { sem: "semestre-4", slug: "administracion-de-operaciones", pdf: true },
+    "EAC414": { sem: "semestre-4", slug: "desarrollo-de-habilidades-gerenciales", pdf: true },
+    "I401": { sem: "semestre-4", slug: "ingles-iv", pdf: true },
+    "CP501": { sem: "semestre-5", slug: "normas-de-informacion-financiera-i", pdf: true },
+    "CP502": { sem: "semestre-5", slug: "gestion-financiera", pdf: true },
+    "CP503": { sem: "semestre-5", slug: "derecho-fiscal", pdf: true },
+    "CP504": { sem: "semestre-5", slug: "nomina-integral", pdf: true },
+    "CP515": { sem: "semestre-5", slug: "automatizacion-y-sistemas-contables-ii", pdf: true },
+    "EAC517": { sem: "semestre-5", slug: "lengua-extranjera-i", pdf: true },
+    "CP604": { sem: "semestre-6", slug: "diseno-y-evaluacion-de-control-interno", pdf: true },
+    "CP611": { sem: "semestre-6", slug: "normas-de-informacion-financiera-ii", pdf: true },
+    "CP612": { sem: "semestre-6", slug: "analisis-e-interpretacion-de-estados-financieros", pdf: true },
+    "CP613": { sem: "semestre-6", slug: "isr-personas-morales", pdf: true },
+    "CP615": { sem: "semestre-6", slug: "planeacion-presupuestal", pdf: true },
+    "EAC617": { sem: "semestre-6", slug: "lengua-extranjera-ii", pdf: true },
+    "CP702": { sem: "semestre-7", slug: "contabilidad-gubernamental", pdf: true },
+    "CP711": { sem: "semestre-7", slug: "normas-de-informacion-financiera-iii", pdf: true },
+    "CP713": { sem: "semestre-7", slug: "isr-personas-fisicas", pdf: true },
+    "CP714": { sem: "semestre-7", slug: "fundamentos-de-auditoria", pdf: true },
+    "CP715": { sem: "semestre-7", slug: "contabilidad-de-sociedades", pdf: true },
+    "EAC717": { sem: "semestre-7", slug: "lengua-extranjera-iii", pdf: true },
+    "CP813": { sem: "semestre-8", slug: "impuestos-indirectos-y-tributacion-especializada", pdf: true },
+    "CP814": { sem: "semestre-8", slug: "auditoria-intermedia", pdf: true },
+    "EAC802": { sem: "semestre-8", slug: "redaccion-y-herramientas-de-investigacion", pdf: true },
+    "EAC811": { sem: "semestre-8", slug: "desarrollo-y-creacion-de-empresas", pdf: true },
+    "CP903": { sem: "semestre-9", slug: "comercio-exterior", pdf: true },
+    "CP907": { sem: "semestre-9", slug: "practicas-profesionales", pdf: true },
+    "CP914": { sem: "semestre-9", slug: "auditoria-avanzada", pdf: true },
+    "CPO808": { sem: "optativas", slug: "costos-para-la-toma-de-decisiones", pdf: false },
+    "CPO902": { sem: "optativas", slug: "planeacion-fiscal-integral", pdf: false },
+    "CPO903": { sem: "optativas", slug: "auditoria-gubernamental", pdf: false },
+    "CPO904": { sem: "optativas", slug: "sistemas-erp", pdf: false },
+    "CPO906": { sem: "optativas", slug: "normas-internacionales-de-informacion-financiera", pdf: false }
+  },
+
   /* Materias con guías publicadas (clave → datos) */
   activas: {
     EAC313: { slug: "derecho-mercantil", ruta: "guias/semestre-3/derecho-mercantil/",
@@ -94,6 +159,11 @@ window.LEX = {
                 { t: "B5. Innovación y Emprendimiento Social", d: "Construye de forma colaborativa proyectos innovadores de emprendimiento social, considerando los avances científicos y tecnológicos." }
               ],
               unidades: ["Aspectos generales del derecho mercantil", "La empresa y los auxiliares mercantiles", "Generalidades y constitución de las sociedades mercantiles", "Sociedades mercantiles", "Sociedad anónima", "Fusión y disolución de sociedades mercantiles", "Contratos y obligaciones mercantiles", "Títulos de crédito: letra de cambio, pagaré y cheque", "El sistema financiero mexicano y la función bancaria", "Operaciones bancarias pasivas: el depósito bancario", "Operaciones de crédito bancarias activas: apertura de crédito, habilitación o avío y refaccionario", "Operaciones de crédito bancarias activas: crédito documentario y descuento", "Operaciones de crédito de doble efecto: cuenta corriente y reporto", "Servicios bancarios: el fideicomiso"],
+              area: "derecho",
+              recursos: [
+                { t: "Código de Comercio", u: "http://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf" },
+                { t: "Ley General de Sociedades Mercantiles", u: "http://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf" }
+              ],
               foto: { id: "photo-1767972159871-b9f5d320be2b", autor: "Sasun Bughdaryan" } },
     I301:   { slug: "ingles-3", ruta: "guias/semestre-3/ingles-3/",
               guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }], programa: "programa/I301.pdf",
@@ -103,6 +173,7 @@ window.LEX = {
                 { t: "Transformación Digital", d: "Herramientas y habilidades digitales y éticas, colaboración digital, pensamiento crítico, creatividad e innovación digital y autodesarrollo profesional." }
               ],
               unidades: ["Unidad A: adjetivos comparativos y superlativos, as… as, futuro con will y going to", "Unidad B: pasado simple, verbos modales, voz pasiva, used to y would, presente perfecto, condicionales cero y primero"],
+              area: "idiomas",
               foto: { id: "photo-1543109740-4bdb38fda756", autor: "Ivan Shilov" } },
     EAC414: { slug: "desarrollo-de-habilidades-gerenciales", ruta: "guias/semestre-4/desarrollo-de-habilidades-gerenciales/",
               guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }], programa: "programa/EAC414.pdf",
@@ -113,6 +184,7 @@ window.LEX = {
                 { t: "B1. Excelencia y Desarrollo Humano" }
               ],
               unidades: ["Recursos humanos y habilidades personales", "Comunicación efectiva", "Liderazgo", "Toma de decisiones", "Manejo de conflictos y negociación", "Trabajo en equipo y colaboración", "Gestión del cambio positivo"],
+              area: "gerencial",
               foto: { id: "photo-1517048676732-d65bc937f952", autor: "Dylan Gillis" } }
   }
 };

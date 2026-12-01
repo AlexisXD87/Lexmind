@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written Test – Comprehensive Exam Simulator · Prof. Cruz Raúl García Coronado</title>
+<style>
+:root{--ink:#14248f;--red:#e0144c;--hand:"Ink Free","Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Calibri,"Helvetica Neue",Helvetica,sans-serif;color:#000;min-height:100vh;
+  background-color:#4b2f1c;
+  background-image:
+    repeating-linear-gradient(92deg,rgba(0,0,0,.10) 0 2px,transparent 2px 23px),
+    repeating-linear-gradient(88deg,rgba(255,220,170,.05) 0 1px,transparent 1px 11px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 60px,rgba(255,255,255,.03) 60px 140px,rgba(0,0,0,.06) 140px 230px),
+    linear-gradient(180deg,#5a3820,#3e2716);
+  background-attachment:fixed;}
+/* ---------- TOOLBAR ---------- */
+.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:rgba(22,22,26,.95);border-bottom:1px solid #000;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.toolbar button{font:600 13px/1.15 "Segoe UI",Arial,sans-serif;color:#fff;background:#3a3f4b;border:1px solid #586072;border-radius:8px;padding:9px 12px;cursor:pointer;transition:.15s}
+.toolbar button:hover{background:#4c5363;transform:translateY(-1px)}
+.toolbar .primary{background:#7b1fa2;border-color:#ab47bc}
+.toolbar .success{background:#c2185b;border-color:#ec407a}
+.toolbar .ghost{background:transparent}
+.toolbar .on{outline:2px solid #ffd54f}
+.toolbar label{color:#eee;font:13px "Segoe UI",Arial;display:flex;align-items:center;gap:6px}
+.toolbar select{font:13px "Segoe UI",Arial;padding:7px 8px;border-radius:7px;background:#2b2f38;color:#fff;border:1px solid #586072;max-width:330px}
+.badge{font:12px "Segoe UI",Arial;color:#ddd;background:#2a2d35;border:1px solid #444;border-radius:999px;padding:5px 10px}
+/* ---------- PAGES ---------- */
+main{padding:28px 10px 60px}
+.page{width:8.5in;min-height:11in;margin:0 auto 34px;background:#fff;position:relative;padding:.62in .72in .8in .82in;
+  box-shadow:0 2px 4px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55);font-size:10.5pt;line-height:1.5}
+.page.compact{min-height:0}
+.page.hidden,.sec.hidden{display:none}
+.run-head{position:absolute;top:.3in;left:.82in;right:.72in;display:flex;justify-content:space-between;font-size:8pt;color:#666;border-bottom:1px solid #ccc}
+.page-footer{position:absolute;left:.82in;right:.72in;bottom:.35in;display:flex;justify-content:space-between;font-size:8pt;color:#555;border-top:1px solid #bbb;padding-top:3px}
+.page.compact .page-footer{position:static;margin-top:24px}
+/* ---------- HEADER ---------- */
+.inst-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inst-text{flex:1;text-align:center}
+.inst-text .t1{font-weight:bold;font-size:13.5pt;margin-bottom:5px}
+.inst-text .t2{font-size:10pt;margin:4px 0}
+.fill{border-bottom:1px solid #000;padding:0 5px;font-weight:bold}
+.dbl{border:none;border-top:4px double #000;margin:8px 0 4px}
+.grade-top{position:absolute;top:.06in;right:.5in;font-family:var(--hand);color:var(--red);font-size:25px;font-weight:bold;transform:rotate(-3deg);display:none;text-align:right;line-height:1.05;z-index:3}
+.grade-top small{display:block;font-size:12.5px;font-weight:normal}
+body.graded-on .grade-top{display:block}
+/* ---------- SECTIONS ---------- */
+.sec{margin:12px 0 4px}
+.sec-h{font-weight:bold;position:relative;margin:0 0 6px}
+.sub-h{font-weight:bold;margin:8px 0 4px}
+.instr{margin:4px 0}
+.example{margin:2px 0 6px 22px}
+.sec-score{position:absolute;right:-.66in;top:-12px;width:52px;height:52px;border:2.5px solid var(--red);border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--hand);color:var(--red);font-weight:bold;font-size:15px;transform:rotate(-8deg);background:rgba(255,255,255,.75);z-index:2}
+body.graded-on .sec-score{display:flex}
+.mode-tag{display:inline-block;font:bold 8.5pt Arial;border:1px solid #000;padding:1px 6px;margin:0 0 4px}
+.item{position:relative;margin:3px 0}
+.n{display:inline-block;min-width:20px}
+.row2{display:grid;grid-template-columns:47% 53%;column-gap:12px;align-items:end}
+.row2 .a{display:flex;gap:6px;align-items:baseline}
+.lead{font-weight:normal;white-space:nowrap}
+.line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.line>.txt{flex:1}
+.line>.fb,.line>.key{flex-basis:100%}
+.vb{font-weight:bold;white-space:nowrap}
+input.blank{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #000;border-radius:0;padding:0 4px;height:1.45em;outline:none;text-align:center;min-width:30px}
+input.full,input.grow{text-align:left}
+input.full{width:100%}
+input.grow{flex:1}
+.open input.full{margin-left:22px;width:calc(100% - 22px)}
+input.blank:focus{background:#fff8d6}
+input.blank.bad,.cblank.bad{border-bottom:2px solid var(--red)}
+.mark{position:absolute;left:-.46in;top:-.3em;font-family:var(--hand);font-weight:bold;color:var(--red);font-size:23px;display:none;line-height:1}
+.ded{position:absolute;left:-.48in;top:1.15em;font-family:var(--hand);color:var(--red);font-size:11.5px;display:none;font-weight:bold}
+.item.graded>.mark{display:block}
+.item.graded.wrong>.ded{display:block}
+.fb{grid-column:1/-1;display:none;font-family:var(--hand);color:var(--red);font-size:13.5px;line-height:1.3;margin:1px 0 4px 22px}
+.item.graded.wrong>.fb{display:block}
+.fb .ans{font-weight:bold}
+.fb .ans:before{content:"✎ "}
+.fb .rule{font-size:12.5px}
+.key{grid-column:1/-1;display:none;font-size:9pt;color:#0a7a4d;margin:0 0 3px 22px;font-style:italic}
+body.show-key .key{display:block}
+/* choices */
+.cblank{display:inline-block;border-bottom:1px solid #000;text-align:center;color:var(--ink);padding:0 4px;min-height:1.3em;vertical-align:bottom;line-height:1.3}
+.opts{white-space:nowrap}
+.opt{font:inherit;background:none;border:2px solid transparent;border-radius:50%;padding:0 5px;cursor:pointer;color:#000;line-height:1.25}
+.opt:hover{border-color:#c9d1ff}
+.opt.sel{border-color:var(--ink);color:var(--ink)}
+.opts-line{margin:1px 0 3px 26px}
+.wordbank{text-align:center;font-weight:bold;border:1px solid #000;padding:4px;margin:2px auto 8px;width:72%;letter-spacing:.4px}
+.reading{border:1px solid #000;padding:7px 10px;margin:4px 0 6px;text-align:justify;background:#fcfcfc}
+/* tables */
+table.chart{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:10pt}
+.chart th,.chart td{border:1px solid #000;padding:2px 6px;height:25px;text-align:center;position:relative;vertical-align:middle}
+.chart th{background:#efefef}
+.chart td.inf{text-align:left;font-weight:bold}
+.chart tr.example td{font-style:italic;background:#f7f7f7}
+.chart td.cell input{width:100%;border:0;text-align:center}
+.cell .cn{position:absolute;left:3px;top:1px;font-size:7.5pt;color:#555}
+.chart td.cell .mark{left:auto;right:1px;top:-5px;font-size:17px}
+.chart td.cell .ded{display:none!important}
+.chart td.cell .fb{margin:0;font-size:11.5px;text-align:center}
+.chart td.cell .key{margin:0;text-align:center}
+.vt td,.vt th{height:27px}
+.sec-notes{display:none;font-family:var(--hand);color:var(--red);font-size:13px;border:1.5px dashed var(--red);border-radius:6px;padding:6px 10px;margin:6px 0;line-height:1.35}
+.sec-notes.on{display:block}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(140px);background:#222;color:#fff;padding:12px 18px;border-radius:10px;font:14px "Segoe UI",Arial;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+@media (max-width:860px){.page{width:100%;min-height:auto;padding:40px 18px 60px 46px}.sec-score{right:-12px}.row2{grid-template-columns:1fr}}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:none!important}
+  main{padding:0}
+  .toolbar,#toast{display:none!important}
+  .page{box-shadow:none;margin:0;width:8.5in;min-height:10.95in;break-after:page;page-break-after:always}
+  .page:last-of-type{break-after:auto;page-break-after:auto}
+  input.blank:focus{background:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button id="btnGen" class="primary" type="button">🎲 Generar Examen Aleatorio</button>
+  <button id="btnVerbs" type="button">🔁 Alternar Tabla de Verbos (20 Fijos del Profe vs. 60 Aleatorios)</button>
+  <button id="btnGrade" class="success" type="button">✅ Calificar Examen</button>
+  <button id="btnKey" type="button">👀 Mostrar / Ocultar Respuestas Correctas</button>
+  <button id="btnPrint" type="button">🖨️ Imprimir / Guardar en PDF</button>
+  <label>📚 Modo Estudio: <select id="filter"></select></label>
+  <button id="btnClear" class="ghost" type="button">🧽 Borrar respuestas</button>
+  <span class="badge" id="badgeExam"></span>
+  <span class="badge" id="badgeVerbs"></span>
+</div>
+
+<main id="exam">
+  <section class="page" data-page="1">
+    <div id="grade" class="grade-top"></div>
+    <div class="inst-head">
+      <div class="crest">
+        <svg viewBox="0 0 100 120" width="74" height="88" aria-label="Escudo escolar">
+          <path d="M50 4 L94 18 V58 C94 88 72 106 50 116 C28 106 6 88 6 58 V18 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+          <path d="M50 12 L86 23 V58 C86 83 68 98 50 107 C32 98 14 83 14 58 V23 Z" fill="none" stroke="#000" stroke-width="1.2"/>
+          <line x1="14" y1="54" x2="86" y2="54" stroke="#000" stroke-width="1.2"/>
+          <polygon points="50,22 53.5,31.5 63.5,31.5 55.5,37.5 58.5,47 50,41.5 41.5,47 44.5,37.5 36.5,31.5 46.5,31.5" fill="#000"/>
+          <path d="M26 68 Q38 62 50 68 Q62 62 74 68 V86 Q62 80 50 86 Q38 80 26 86 Z" fill="none" stroke="#000" stroke-width="2"/>
+          <line x1="50" y1="68" x2="50" y2="86" stroke="#000" stroke-width="1.5"/>
+          <text x="50" y="99" font-size="7" font-family="Georgia,serif" text-anchor="middle" font-weight="bold">SCIENTIA</text>
+        </svg>
+      </div>
+      <div class="inst-text">
+        <div class="t1">Written Test - Comprehensive Exam Simulator</div>
+        <div class="t2">Student's name: <span class="fill">Irving Alexis Dominguez Villa</span> &nbsp; DATE: <span class="fill" id="today"></span></div>
+        <div class="t2">English Group: <span class="fill">311B</span> &nbsp; Professor: <span class="fill">Cruz Raúl García Coronado</span></div>
+      </div>
+      <div class="crest">
+        <svg viewBox="0 0 100 100" width="84" height="84" aria-label="Sello del departamento">
+          <defs>
+            <path id="arcTop" d="M 13 50 A 37 37 0 0 1 87 50"/>
+            <path id="arcBot" d="M 8 50 A 42 42 0 0 0 92 50"/>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="#fff" stroke="#000" stroke-width="3"/>
+          <circle cx="50" cy="50" r="33" fill="none" stroke="#000" stroke-width="1.2"/>
+          <text font-size="8.5" font-weight="bold" font-family="Arial" letter-spacing="1"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ENGLISH DEPARTMENT</textPath></text>
+          <text font-size="7.5" font-family="Arial"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">★ GROUP 311B ★</textPath></text>
+          <text x="50" y="58" text-anchor="middle" font-size="22" font-weight="bold" font-family="Georgia,serif">EN</text>
+        </svg>
+      </div>
+    </div>
+    <hr class="dbl">
+    <div class="sec" id="sec-I"></div>
+    <div class="sec" id="sec-II"></div>
+    <div class="sec" id="sec-III"></div>
+    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 1 of 6</span></div>
+  </section>
+
+  <section class="page" data-page="2">
+    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Pronouns &amp; Present Progressive</span></div>
+    <div class="sec" id="sec-IV"></div>
+    <div class="sec" id="sec-V"></div>
+    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 2 of 6</span></div>
+  </section>
+
+  <section class="page" data-page="3">
+    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Past Simple &amp; Past Progressive</span></div>
+    <div class="sec" id="sec-VI"></div>
+    <div class="sec" id="sec-VII"></div>
+    <div class="sec" id="sec-VIII"></div>
+    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 3 of 6</span></div>
+  </section>
+
+  <section class="page" data-page="4">
+    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Present Perfect</span></div>
+    <div class="sec" id="sec-IX"></div>
+    <div class="sec" id="sec-X"></div>
+    <div class="sec" id="sec-XI"></div>
+    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 4 of 6</span></div>
+  </section>
+
+  <section class="page" data-page="5">
+    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Conditionals &amp; Reading</span></div>
+    <div class="sec" id="sec-XII"></div>
+    <div class="sec" id="sec-XIII"></div>
+    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 5 of 6</span></div>
+  </section>
+
+  <section class="page" data-page="6">
+    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Verb Chart</span></div>
+    <div class="sec" id="sec-XIV"></div>
+    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 6 of 6</span></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const BANK = {
+  secI: [
+    { q: "She are 16 years old.", a: ["She is 16 years old", "She's 16 years old", "She is sixteen years old"], rule: "Para tercera persona singular (He/She/It) el verbo To Be en presente es 'is', nunca 'are'." },
+    { q: "We am at home now.", a: ["We are at home now", "We're at home now"], rule: "El pronombre 'We' utiliza 'are', mientras que 'am' es exclusivo para 'I'." },
+    { q: "When are you born?", a: ["When were you born?"], rule: "Nacer (to be born) ocurrió en el pasado; con 'you' se usa el pasado 'were', no 'are'." },
+    { q: "I am born in South Africa.", a: ["I was born in South Africa"], rule: "Para hablar del nacimiento en primera persona se usa el pasado del verbo To Be: 'I was born'." },
+    { q: "He don't like pizza.", a: ["He doesn't like pizza", "He does not like pizza"], rule: "En Present Simple negativo, He/She/It llevan el auxiliar 'doesn't' (does not), no 'don't'." },
+    { q: "Does she works here?", a: ["Does she work here?"], rule: "Cuando usas el auxiliar 'Does' en pregunta, el verbo principal pierde la '-s' y va en forma base ('work')." },
+    { q: "They doesn't speak French.", a: ["They don't speak French", "They do not speak French"], rule: "El pronombre plural 'They' usa el auxiliar negativo 'don't' (do not), nunca 'doesn't'." },
+    { q: "My brother have a new car.", a: ["My brother has a new car"], rule: "En tercera persona singular (My brother = He), el verbo 'have' cambia irregularmente a 'has'." },
+    { q: "Where do your sister live?", a: ["Where does your sister live?"], rule: "'Your sister' es tercera persona singular (She), por lo que requiere el auxiliar 'does'." },
+    { q: "She study English every day.", a: ["She studies English every day"], rule: "En 3ª persona singular, los verbos terminados en consonante + 'y' cambian la 'y' por '-ies' (studies)." },
+    { q: "You was at the party last night.", a: ["You were at the party last night"], rule: "En Past Simple del verbo To Be, el pronombre 'You' siempre usa 'were', nunca 'was'." },
+    { q: "He goes not to school on Sundays.", a: ["He doesn't go to school on Sundays", "He does not go to school on Sundays"], rule: "Para negar en Present Simple necesitas el auxiliar 'doesn't / does not' + verbo en forma base ('go')." },
+    { q: "Do he play soccer on weekends?", a: ["Does he play soccer on weekends?"], rule: "Las preguntas con 'he' en Present Simple inician con el auxiliar 'Does', no 'Do'." },
+    { q: "My parents is very happy today.", a: ["My parents are very happy today"], rule: "'My parents' es plural (They), por lo que le corresponde 'are' en lugar de 'is'." },
+    { q: "Anna watchs TV in the evening.", a: ["Anna watches TV in the evening"], rule: "Los verbos terminados en -ch, -sh, -s, -x, -o agregan '-es' en 3ª persona singular (watches)." },
+    { q: "Where was they yesterday morning?", a: ["Where were they yesterday morning?"], rule: "Con sujetos plurales como 'they', el pasado de To Be es 'were', no 'was'." },
+    { q: "I doesn't drink coffee at night.", a: ["I don't drink coffee at night", "I do not drink coffee at night"], rule: "Con el pronombre 'I' el auxiliar negativo correcto es 'don't' (do not)." },
+    { q: "Does your friends live near here?", a: ["Do your friends live near here?"], rule: "'Your friends' es plural (They), por lo tanto la pregunta debe usar el auxiliar 'Do'." },
+    { q: "Tom and I am in the same group.", a: ["Tom and I are in the same group"], rule: "'Tom and I' equivale a 'We' (plural), así que el verbo To Be correcto es 'are'." },
+    { q: "She don't has any brothers.", a: ["She doesn't have any brothers", "She does not have any brothers"], rule: "En tercera persona negativa se usa 'doesn't' seguido del verbo en forma base 'have' (nunca 'has')." }
+  ],
+  secII: [
+    { q: "I don't relax during the day.", lead: "She", a: ["doesn't relax during the day", "does not relax during the day"], rule: "Cambia 'don't' por 'doesn't' para tercera persona (She)." },
+    { q: "I start work at 09:00.", lead: "Anna", a: ["starts work at 09:00", "starts work at 9:00"], rule: "Agrega '-s' al verbo en tercera persona afirmativa: 'starts'." },
+    { q: "I study English at night.", lead: "He", a: ["studies English at night"], rule: "Verbo terminado en consonante + 'y' (study) cambia a '-ies' (studies) con He/She." },
+    { q: "I have lunch at 12:30.", lead: "John", a: ["has lunch at 12:30"], rule: "El verbo 'have' cambia a 'has' en tercera persona singular." },
+    { q: "I finish work at 6:00.", lead: "She", a: ["finishes work at 6:00", "finishes work at 06:00"], rule: "Los verbos terminados en '-sh' agregan '-es' en tercera persona: 'finishes'." },
+    { q: "I watch TV in the evening.", lead: "Anna", a: ["watches TV in the evening"], rule: "Los verbos terminados en '-ch' agregan '-es' en tercera persona: 'watches'." },
+    { q: "I visit my parents on Sundays.", lead: "John", a: ["visits his parents on Sundays"], rule: "¡Cuidado! Además de agregar '-s' (visits), debes cambiar el posesivo 'my' por 'his' (de él)." },
+    { q: "I wash my car every Saturday.", lead: "Anna", a: ["washes her car every Saturday"], rule: "¡Doble cambio! Agrega '-es' (washes) y cambia el posesivo 'my' por 'her' (de ella)." },
+    { q: "I don't do my homework in the morning.", lead: "He", a: ["doesn't do his homework in the morning", "does not do his homework in the morning"], rule: "Usa 'doesn't do' y recuerda cambiar el posesivo 'my' por 'his'." },
+    { q: "I go to my office by bus.", lead: "She", a: ["goes to her office by bus"], rule: "'go' cambia a 'goes' y el posesivo 'my' debe cambiar a 'her'." },
+    { q: "I carry my laptop in a backpack.", lead: "John", a: ["carries his laptop in a backpack"], rule: "'carry' cambia a 'carries' (consonante + y -> ies) y 'my' cambia a 'his'." },
+    { q: "I don't drink coffee with my breakfast.", lead: "Anna", a: ["doesn't drink coffee with her breakfast", "does not drink coffee with her breakfast"], rule: "Usa el auxiliar 'doesn't' y cambia el posesivo 'my' por 'her'." },
+    { q: "I teach math to my students.", lead: "He", a: ["teaches math to his students"], rule: "'teach' agrega '-es' (teaches) y 'my' cambia a 'his'." },
+    { q: "I clean my room on Fridays.", lead: "She", a: ["cleans her room on Fridays"], rule: "Agrega '-s' (cleans) y cambia 'my' por 'her'." },
+    { q: "I play tennis with my friends.", lead: "John", a: ["plays tennis with his friends"], rule: "'play' lleva vocal antes de 'y', solo agrega '-s' (plays), y 'my' cambia a 'his'." },
+    { q: "I don't like my noisy neighbors.", lead: "Anna", a: ["doesn't like her noisy neighbors", "does not like her noisy neighbors"], rule: "Cambia 'don't' a 'doesn't' y el adjetivo posesivo 'my' a 'her'." },
+    { q: "I fix my bike in the garage.", lead: "He", a: ["fixes his bike in the garage"], rule: "Los verbos terminados en '-x' agregan '-es' (fixes) y 'my' cambia a 'his'." },
+    { q: "I brush my teeth three times a day.", lead: "She", a: ["brushes her teeth three times a day"], rule: "'brush' cambia a 'brushes' (-sh + es) y 'my' cambia a 'her'." }
+  ],
+  secIII: [
+    { q: "Their friends don't work on the weekend.", a: ["Their friends work on the weekend"], rule: "Al pasar a afirmativo con sujeto plural (Their friends), quita 'don't' y deja el verbo en forma base ('work')." },
+    { q: "His girlfriend Suzanne doesn't work every day.", a: ["His girlfriend Suzanne works every day"], rule: "Al quitar 'doesn't' en tercera persona singular (Suzanne), el verbo debe llevar '-s' ('works')." },
+    { q: "John works every day.", a: ["John doesn't work every day", "John does not work every day"], rule: "En negativo de 3ª persona usa 'doesn't' y quita la '-s' del verbo principal ('work')." },
+    { q: "My brother studies architecture at university.", a: ["My brother doesn't study architecture at university", "My brother does not study architecture at university"], rule: "Usa 'doesn't' y regresa el verbo 'studies' a su forma base 'study'." },
+    { q: "We don't live in a big apartment.", a: ["We live in a big apartment"], rule: "Para pasar a afirmativo con 'We', elimina 'don't' y conserva el verbo base 'live'." },
+    { q: "Alice has two brothers and one sister.", a: ["Alice doesn't have two brothers and one sister", "Alice does not have two brothers and one sister"], rule: "¡Clásico error de examen! El negativo de 'has' es 'doesn't have' (nunca 'doesn't has')." },
+    { q: "They play basketball on Tuesday afternoons.", a: ["They don't play basketball on Tuesday afternoons", "They do not play basketball on Tuesday afternoons"], rule: "Con el pronombre plural 'They', agrega 'don't' antes del verbo base." },
+    { q: "Mr. Garcia doesn't teach French on Mondays.", a: ["Mr. Garcia teaches French on Mondays"], rule: "Al pasar a afirmativo en 3ª persona, quita 'doesn't' y agrega '-es' a 'teach' -> 'teaches'." },
+    { q: "She goes to the gym before work.", a: ["She doesn't go to the gym before work", "She does not go to the gym before work"], rule: "Con 'She', usa 'doesn't' y regresa 'goes' a su forma base 'go'." },
+    { q: "You don't need a dictionary for this class.", a: ["You need a dictionary for this class"], rule: "Elimina el auxiliar negativo 'don't' y deja el verbo en forma base 'need'." },
+    { q: "The museum opens at ten o'clock.", a: ["The museum doesn't open at ten o'clock", "The museum does not open at ten o'clock"], rule: "'The museum' (It) niega con 'doesn't' + verbo base sin '-s' ('open')." },
+    { q: "My parents don't watch TV at night.", a: ["My parents watch TV at night"], rule: "'My parents' es plural; quita 'don't' y deja el verbo en forma base 'watch'." },
+    { q: "David doesn't have a motorcycle.", a: ["David has a motorcycle"], rule: "Al pasar a afirmativo en 3ª persona singular (David), 'doesn't have' se convierte en 'has'." },
+    { q: "I drink soda with my meals.", a: ["I don't drink soda with my meals", "I do not drink soda with my meals"], rule: "Para negar con 'I' en Present Simple, coloca 'don't' antes del verbo." },
+    { q: "Our dog doesn't bark at strangers.", a: ["Our dog barks at strangers"], rule: "'Our dog' (It) es 3ª persona; al pasar a afirmativo agrega '-s' al verbo ('barks')." },
+    { q: "The students understand the grammar rules.", a: ["The students don't understand the grammar rules", "The students do not understand the grammar rules"], rule: "'The students' (They) es plural; usa 'don't' + verbo en forma base." },
+    { q: "Laura watches horror movies at night.", a: ["Laura doesn't watch horror movies at night", "Laura does not watch horror movies at night"], rule: "Niega con 'doesn't' y quita '-es' del verbo ('watch')." },
+    { q: "He doesn't do his laundry on Sundays.", a: ["He does his laundry on Sundays"], rule: "Al quitar 'doesn't', el verbo principal 'do' debe conjugarse en 3ª persona: 'does'." }
+  ],
+  secIV_rows: [
+    ["I", "me", "my", "mine"],
+    ["You", "you", "your", "yours"],
+    ["He", "him", "his", "his"],
+    ["She", "her", "her", "hers"],
+    ["It", "it", "its", "its"],
+    ["We", "us", "our", "ours"],
+    ["You (plural)", "you", "your", "yours"],
+    ["They", "them", "their", "theirs"]
+  ],
+  secIV_B: [
+    { s: ["This is not my car, it is ", "."], opts: ["her", "hers", "she"], a: "hers", rule: "Al final de la oración sin sustantivo después se requiere un Possessive Pronoun ('hers')." },
+    { s: ["", " are studying for the English test right now."], opts: ["Their", "Them", "They"], a: "They", rule: "Al inicio de la oración como sujeto antes del verbo se requiere un Subject Pronoun ('They')." },
+    { s: ["The teacher gave ", " a lot of homework yesterday."], opts: ["we", "us", "our"], a: "us", rule: "Después de un verbo ('gave') va un Object Pronoun ('us')." },
+    { s: ["Is that ", " new notebook on the desk?"], opts: ["your", "yours", "you"], a: "your", rule: "Antes de un sustantivo ('new notebook') siempre va un Possessive Adjective ('your')." },
+    { s: ["Maria loves ", " dog very much."], opts: ["she", "her", "hers"], a: "her", rule: "Antes del sustantivo 'dog' necesitamos el adjetivo posesivo 'her'." },
+    { s: ["Please call ", " when you arrive home."], opts: ["I", "my", "me"], a: "me", rule: "Después del verbo 'call' necesitamos el Object Pronoun 'me'." },
+    { s: ["That blue umbrella isn't ", "; I left mine at home."], opts: ["my", "mine", "me"], a: "mine", rule: "Sin sustantivo después, corresponde el Possessive Pronoun 'mine'." },
+    { s: ["John and I live here. This house is ", "."], opts: ["our", "ours", "us"], a: "ours", rule: "Al cerrar la oración sin sustantivo, se usa el Possessive Pronoun 'ours'." },
+    { s: ["Do you know Alice? I work with ", " at the bank."], opts: ["she", "her", "hers"], a: "her", rule: "Después de una preposición ('with') siempre se usa un Object Pronoun ('her')." },
+    { s: ["My parents bought a car. ", " new car is silver."], opts: ["They", "Their", "Theirs"], a: "Their", rule: "Antes del sustantivo 'new car' se usa el Possessive Adjective 'Their'." },
+    { s: ["Where is Roberto? Have you seen ", " today?"], opts: ["he", "him", "his"], a: "him", rule: "Como objeto directo del verbo 'seen' se usa el Object Pronoun 'him'." },
+    { s: ["These seats are not ", "; ours are in row five."], opts: ["their", "theirs", "them"], a: "theirs", rule: "Para reemplazar 'their seats' sin repetir el sustantivo se usa 'theirs'." },
+    { s: ["The cat is drinking ", " milk in the kitchen."], opts: ["it", "its", "it's"], a: "its", rule: "El adjetivo posesivo de 'It' antes de un sustantivo ('milk') es 'its' (sin apóstrofe)." },
+    { s: ["Can you help ", " with these heavy boxes, please?"], opts: ["we", "us", "ours"], a: "us", rule: "Después del verbo 'help' se requiere el Object Pronoun 'us'." },
+    { s: ["Mr. Coronado is ", " English professor this semester."], opts: ["we", "our", "ours"], a: "our", rule: "Antes del sustantivo 'English professor' va el adjetivo posesivo 'our'." },
+    { s: ["I don't eat Peanuts because I am allergic to ", "."], opts: ["they", "their", "them"], a: "them", rule: "Después de la preposición 'to' va el Object Pronoun 'them'." }
+  ],
+  secV: [
+    { s: ["Look! The children ", " ", " football in the yard."], v: "play", a1: ["are"], a2: ["playing"], rule: "'The children' (They) usa 'are' + 'playing' (play solo agrega -ing)." },
+    { s: ["Quiet please! I ", " ", " for my final exam right now."], v: "study", a1: ["am"], a2: ["studying"], rule: "'I' usa 'am' + 'studying' (¡nunca quites la 'y' antes de agregar -ing!)." },
+    { s: ["My mother ", " ", " a delicious cake in the kitchen."], v: "bake", a1: ["is"], a2: ["baking"], rule: "'My mother' (She) usa 'is' + 'baking' (verbos terminados en '-e' muda la eliminan antes de -ing)." },
+    { s: ["We ", " ", " a trip to Oaxaca for next month."], v: "plan", a1: ["are"], a2: ["planning"], rule: "'We' usa 'are' + 'planning' (verbo CVC de una sílaba duplica la consonante final 'n')." },
+    { s: ["The secretary ", " ", " an important email at the moment."], v: "write", a1: ["is"], a2: ["writing"], rule: "'The secretary' usa 'is' + 'writing' (quita la '-e' final y usa una sola 't')." },
+    { s: ["Look at Pedro! He ", " ", " very fast in the park."], v: "run", a1: ["is"], a2: ["running"], rule: "'He' usa 'is' + 'running' (CVC: duplica la 'n' antes de -ing)." },
+    { s: ["They ", " ", " at the beach this weekend."], v: "relax", a1: ["are"], a2: ["relaxing"], rule: "'They' usa 'are' + 'relaxing' (en inglés nunca se duplica la 'x')." },
+    { s: ["She ", " ", " a heavy box of books right now."], v: "hold", a1: ["is"], a2: ["holding"], rule: "'She' usa 'is' + 'holding'." },
+    { s: ["My friends and I ", " ", " a documentary on TV now."], v: "watch", a1: ["are"], a2: ["watching"], rule: "'My friends and I' (We) usa 'are' + 'watching'." },
+    { s: ["Listen! Somebody ", " ", " up the stairs."], v: "come", a1: ["is"], a2: ["coming"], rule: "'Somebody' (singular) usa 'is' + 'coming' (quita la '-e' y no dupliques la 'm')." },
+    { s: ["You ", " ", " on my jacket!"], v: "sit", a1: ["are"], a2: ["sitting"], rule: "'You' usa 'are' + 'sitting' (CVC: duplica la 't')." },
+    { s: ["Mr. Smith ", " ", " in his office at this moment."], v: "work", a1: ["is"], a2: ["working"], rule: "'Mr. Smith' (He) usa 'is' + 'working'." },
+    { s: ["The students ", " ", " French lessons this semester."], v: "take", a1: ["are"], a2: ["taking"], rule: "'The students' (They) usa 'are' + 'taking' (elimina la '-e' de take)." },
+    { s: ["Look! The baby ", " ", " peacefully in the crib."], v: "sleep", a1: ["is"], a2: ["sleeping"], rule: "'The baby' usa 'is' + 'sleeping' (tiene doble vocal 'ee', no duplica la 'p')." },
+    { s: ["I ", " ", " lunch with my coworkers right now."], v: "have", a1: ["am"], a2: ["having"], rule: "'I' usa 'am' + 'having' (elimina la '-e' final de have)." },
+    { s: ["The swimmers ", " ", " in the Olympic pool now."], v: "swim", a1: ["are"], a2: ["swimming"], rule: "'The swimmers' usa 'are' + 'swimming' (CVC: duplica la 'm')." },
+    { s: ["Carla ", " ", " at the party right now."], v: "dance", a1: ["is"], a2: ["dancing"], rule: "'Carla' usa 'is' + 'dancing' (elimina la '-e' antes de -ing)." },
+    { s: ["The movie ", " ", " right now, hurry up!"], v: "begin", a1: ["is"], a2: ["beginning"], rule: "'The movie' (It) usa 'is' + 'beginning' (acento en la última sílaba -> duplica la 'n')." }
+  ],
+  secVI_aff: [
+    { s: ["My family and I ", " to Guadalajara last summer."], v: "go", a: ["went"], rule: "El pasado simple irregular de 'go' es 'went'." },
+    { s: ["She ", " a new laptop two days ago."], v: "buy", a: ["bought"], rule: "El pasado simple irregular de 'buy' es 'bought'." },
+    { s: ["We ", " a delicious pepperoni pizza last night."], v: "eat", a: ["ate"], rule: "El pasado simple irregular de 'eat' es 'ate'." },
+    { s: ["Roberto ", " an email to the director yesterday morning."], v: "write", a: ["wrote"], rule: "El pasado simple irregular de 'write' es 'wrote'." },
+    { s: ["I ", " my best friend at the mall yesterday."], v: "see", a: ["saw"], rule: "El pasado simple irregular de 'see' es 'saw'." },
+    { s: ["They ", " three glasses of orange juice at breakfast."], v: "drink", a: ["drank"], rule: "El pasado simple irregular de 'drink' es 'drank' ('drunk' es participio)." },
+    { s: ["The class ", " at 7:00 a.m. yesterday."], v: "begin", a: ["began"], rule: "El pasado simple irregular de 'begin' es 'began'." },
+    { s: ["Sophia ", " English and French in Canada in 2022."], v: "speak", a: ["spoke"], rule: "El pasado simple irregular de 'speak' es 'spoke'." }
+  ],
+  secVI_neg: [
+    { s: ["They ", " ", " to the party last Saturday."], v: "not / come", a1: ["didn't", "did not"], a2: ["come"], rule: "En Past Simple negativo se usa 'didn't' + verbo en forma base ('come', nunca 'came')." },
+    { s: ["He ", " ", " well last night because of the noise."], v: "not / sleep", a1: ["didn't", "did not"], a2: ["sleep"], rule: "Después del auxiliar 'didn't' el verbo va en infinitivo sin conjugar ('sleep')." },
+    { s: ["We ", " ", " the bus yesterday morning."], v: "not / take", a1: ["didn't", "did not"], a2: ["take"], rule: "Usa 'didn't' + forma base 'take' (no 'took')." },
+    { s: ["I ", " ", " my keys at the office yesterday."], v: "not / forget", a1: ["didn't", "did not"], a2: ["forget"], rule: "Con 'didn't', el verbo 'forget' permanece en su forma base." },
+    { s: ["Maria ", " ", " all her homework two days ago."], v: "not / do", a1: ["didn't", "did not"], a2: ["do"], rule: "Usa el auxiliar 'didn't' seguido del verbo principal 'do' en forma base." },
+    { s: ["My brother ", " ", " his car in 2022."], v: "not / sell", a1: ["didn't", "did not"], a2: ["sell"], rule: "Con 'didn't' el verbo no se pone en pasado ('sell', no 'sold')." },
+    { s: ["She ", " ", " breakfast before class yesterday."], v: "not / have", a1: ["didn't", "did not"], a2: ["have"], rule: "En pasado negativo es 'didn't have' (nunca 'didn't had')." }
+  ],
+  secVI_q: [
+    { s: ["", " you ", " for the history test last night?"], v: "study", a1: ["Did"], a2: ["study"], rule: "Las preguntas en Past Simple inician con 'Did' + sujeto + verbo en forma base ('study')." },
+    { s: ["", " she ", " her grandparents last weekend?"], v: "visit", a1: ["Did"], a2: ["visit"], rule: "Usa el auxiliar 'Did' al inicio y el verbo en forma base ('visit')." },
+    { s: ["Where ", " they ", " on vacation in 2022?"], v: "go", a1: ["did"], a2: ["go"], rule: "Estructura interrogativa: Wh- + 'did' + sujeto + verbo base ('go', no 'went')." },
+    { s: ["", " Carlos ", " the report two days ago?"], v: "finish", a1: ["Did"], a2: ["finish"], rule: "Inicia con 'Did' y mantén 'finish' en su forma base." },
+    { s: ["What time ", " the concert ", " last night?"], v: "begin", a1: ["did"], a2: ["begin"], rule: "Después del auxiliar 'did', el verbo 'begin' va en forma base." }
+  ],
+  secVII: [
+    { type: 1, s: ["At 8:00 p.m. yesterday, I ", " a report for my boss."], v: "write", a: ["was writing"], rule: "Hora específica en el pasado ('At 8:00 p.m. yesterday') -> Past Progressive: 'was writing'." },
+    { type: 1, s: ["We were having dinner when the phone ", "."], v: "ring", a: ["rang"], rule: "La acción corta que interrumpe ('when the phone...') va en Past Simple: 'rang'." },
+    { type: 1, s: ["She ", " when the manager arrived at the office."], v: "not / work", a: ["wasn't working", "was not working"], rule: "Acción en progreso negativa antes de que llegara el gerente: 'wasn't working'." },
+    { type: 2, s: ["", " you ", " TV at 10 p.m. last night?"], v: "watch", a1: ["Were"], a2: ["watching"], rule: "Pregunta en Past Progressive con 'you': 'Were' + you + 'watching'." },
+    { type: 1, s: ["The students were talking loudly while our teacher ", " the lesson."], v: "prepare", a: ["was preparing"], rule: "Después de 'while' (acciones simultáneas en progreso) se usa Past Progressive: 'was preparing'." },
+    { type: 1, s: ["They ", " when the earthquake started."], v: "not / sleep", a: ["weren't sleeping", "were not sleeping"], rule: "Con 'They' el Past Progressive negativo es 'weren't sleeping' (were not sleeping)." },
+    { type: 1, s: ["I was walking down the street when I ", " my old teacher."], v: "see", a: ["saw"], rule: "Después de 'when' para la acción que interrumpe se usa Past Simple: 'saw'." },
+    { type: 2, s: ["What ", " she ", " when you called her?"], v: "do", a1: ["was"], a2: ["doing"], rule: "Pregunta en Past Progressive con 'she': 'was' + she + 'doing'." },
+    { type: 1, s: ["While Tom ", " dinner, Anna was washing the dishes."], v: "cook", a: ["was cooking"], rule: "Dos acciones simultáneas con 'While': Past Progressive 'was cooking'." },
+    { type: 1, s: ["My computer crashed while I ", " my project."], v: "save", a: ["was saving"], rule: "Después de 'while' va la acción en progreso: 'was saving'." },
+    { type: 2, s: ["", " it ", " when you left the building?"], v: "rain", a1: ["Was"], a2: ["raining"], rule: "Con 'it' en pregunta de Past Progressive: 'Was' + it + 'raining'." },
+    { type: 1, s: ["At midnight last night, we ", " through the highway."], v: "drive", a: ["were driving"], rule: "Hora exacta en el pasado con 'we': Past Progressive 'were driving'." },
+    { type: 1, s: ["Carlos broke his arm while he ", " soccer."], v: "play", a: ["was playing"], rule: "'while' introduce la acción larga en progreso: 'was playing'." },
+    { type: 1, s: ["Everyone was listening carefully when the alarm ", " off."], v: "go", a: ["went"], rule: "La acción puntual después de 'when' va en Past Simple: 'went'." },
+    { type: 1, s: ["He ", " attention when the professor asked him a question."], v: "not / pay", a: ["wasn't paying", "was not paying"], rule: "Acción en progreso negativa con 'He': 'wasn't paying'." }
+  ],
+  secVIII_prac: [
+    { s: ["I ", " when the telephone rang last night."], opts: ["slept", "was sleeping", "sleep"], a: "was sleeping", rule: "La acción larga que estaba en curso antes de que sonara el teléfono va en Past Progressive ('was sleeping')." },
+    { s: ["She was cooking dinner when her husband ", " home."], opts: ["arrived", "was arriving", "arrives"], a: "arrived", rule: "La acción corta que interrumpe introducida por 'when' va en Past Simple ('arrived')." },
+    { s: ["While we ", " for the bus, it started to rain."], opts: ["waited", "were waiting", "wait"], a: "were waiting", rule: "Después de 'While' se expresa la acción en progreso en Past Continuous ('were waiting')." },
+    { s: ["What were you doing when the lights ", " out?"], opts: ["went", "were going", "go"], a: "went", rule: "El apagón es una acción instantánea que interrumpe ('when the lights went out')." },
+    { s: ["The kids ", " in the garden while their mom was working."], opts: ["played", "were playing", "are playing"], a: "were playing", rule: "Dos acciones simultáneas en el pasado unidas por 'while' usan Past Continuous ('were playing')." },
+    { s: ["He ", " fast when the police officer stopped him."], opts: ["drove", "was driving", "drives"], a: "was driving", rule: "La acción en progreso antes de ser detenido es 'was driving'." },
+    { s: ["I met my best friend while I ", " in Monterrey."], opts: ["lived", "was living", "live"], a: "was living", rule: "Después de 'while' usamos Past Continuous ('was living') como acción de fondo." },
+    { s: ["They were having a meeting when the director ", " the room."], opts: ["entered", "was entering", "enters"], a: "entered", rule: "La acción puntual introducida por 'when' va en Past Simple ('entered')." },
+    { s: ["At 9:30 p.m. last night, my sister ", " for her biology exam."], opts: ["studied", "was studying", "studies"], a: "was studying", rule: "Con una hora exacta en el pasado se usa Past Continuous ('was studying')." },
+    { s: ["Sally dropped her phone while she ", " for the train."], opts: ["ran", "was running", "runs"], a: "was running", rule: "Después de 'while' va la acción en progreso ('was running')." }
+  ],
+  secVIII_theo: [
+    { s: ["The Past Continuous is used to describe: ", "."], opts: ["future plans", "actions in progress in the past", "habits"], a: "actions in progress in the past", rule: "Por definición gramatical, el Past Continuous describe acciones en progreso en un momento del pasado." },
+    { s: ["We use ", " to express simultaneous actions."], opts: ["while", "because", "after"], a: "while", rule: "El conector 'while' (mientras) se utiliza para unir dos acciones simultáneas en progreso." },
+    { s: ["We usually use ", " before a short action in Simple Past that interrupts a longer action."], opts: ["when", "while", "during"], a: "when", rule: "'when' precede a la acción corta en Past Simple que interrumpe a otra en progreso." },
+    { s: ["To form the Past Continuous we need: ", "."], opts: ["was / were + verb -ing", "did + base verb", "have / has + participle"], a: "was / were + verb -ing", rule: "La fórmula del Past Continuous es el pasado de To Be (was/were) + gerundio (-ing)." }
+  ],
+  secIX: [
+    { s: ["I ", " never ", " rugby."], v: "play", a1: ["have"], a2: ["played"], rule: "Con 'I' se usa el auxiliar 'have' + participio regular 'played'." },
+    { s: ["She ", " ", " three countries this year."], v: "visit", a1: ["has"], a2: ["visited"], rule: "Con 'She' se usa 'has' + participio 'visited'." },
+    { s: ["", " you ever ", " an animal?"], v: "save", a1: ["Have"], a2: ["saved"], rule: "Pregunta con 'you' en Present Perfect: 'Have' + you + ever + 'saved'." },
+    { s: ["They ", " already ", " the project."], v: "finish", a1: ["have"], a2: ["finished"], rule: "Con 'They' se usa 'have' + already + participio 'finished'." },
+    { s: ["We ", " not ", " that movie yet."], v: "see", a1: ["have"], a2: ["seen"], rule: "Como ya está impreso 'not', escribe el auxiliar 'have' y el participio irregular 'seen' (no 'saw')." },
+    { s: ["He ", " just ", " a new laptop."], v: "buy", a1: ["has"], a2: ["bought"], rule: "Con 'He' se usa 'has' + participio de buy: 'bought'." },
+    { s: ["", " she ever ", " Japanese food?"], v: "eat", a1: ["Has"], a2: ["eaten"], rule: "Con 'she' usa 'Has' + participio irregular 'eaten'." },
+    { s: ["My parents ", " ", " in this house for twenty years."], v: "live", a1: ["have"], a2: ["lived"], rule: "'My parents' (They) usa 'have' + 'lived'." },
+    { s: ["Roberto ", " not ", " his report yet."], v: "write", a1: ["has"], a2: ["written"], rule: "'Roberto' (He) usa 'has' (el 'not' ya está escrito) + participio 'written' (con doble t)." },
+    { s: ["I ", " already ", " two cups of coffee today."], v: "drink", a1: ["have"], a2: ["drunk"], rule: "En Present Perfect el participio de 'drink' es 'drunk' ('drank' es pasado simple)." },
+    { s: ["", " they ", " the contract yet?"], v: "read", a1: ["Have"], a2: ["read"], rule: "Con 'they' usa 'Have' + participio 'read'." },
+    { s: ["Anna ", " never ", " to Europe."], v: "go", a1: ["has"], a2: ["gone", "been"], rule: "Con 'Anna' (She) usa 'has' + participio 'gone' (o 'been')." },
+    { s: ["We ", " ", " each other since high school."], v: "know", a1: ["have"], a2: ["known"], rule: "Con 'We' usa 'have' + participio irregular de know: 'known'." },
+    { s: ["The professor ", " already ", " the exams."], v: "check", a1: ["has"], a2: ["checked"], rule: "'The professor' (He/She) lleva 'has' + participio 'checked'." },
+    { s: ["You ", " not ", " your vegetables yet."], v: "eat", a1: ["have"], a2: ["eaten"], rule: "Con 'You' usa 'have' + not + participio 'eaten'." }
+  ],
+  secX: [
+    { s: ["Have you ", " ridden a horse in the countryside?"], a: ["ever"], rule: "'ever' se usa en preguntas para saber si 'alguna vez' en tu vida has hecho algo." },
+    { s: ["My sister has lived in Monterrey ", " 2018."], a: ["since"], rule: "'since' se usa antes de un punto exacto de inicio en el tiempo ('2018')." },
+    { s: ["We have studied English at this university ", " three semesters."], a: ["for"], rule: "'for' se usa antes de un periodo o duración de tiempo ('three semesters')." },
+    { s: ["They haven't submitted the final project ", "."], a: ["yet"], rule: "'yet' va al final de oraciones negativas e interrogativas ('todavía / aún')." },
+    { s: ["I have ", " eaten sushi; I don't like raw fish."], a: ["never"], rule: "'never' se usa con el auxiliar afirmativo ('have never eaten') para expresar 'nunca'." },
+    { s: ["She has ", " finished her exam, so she can go home now."], a: ["already"], rule: "'already' (ya) va entre have/has y el participio en oraciones afirmativas." },
+    { s: ["Has the plane landed at the airport ", "?"], a: ["yet"], rule: "Al final de una pregunta en Present Perfect ('¿ya...?') se usa 'yet'." },
+    { s: ["Mr. Coronado has taught English ", " more than ten years."], a: ["for"], rule: "'more than ten years' es una cantidad de tiempo (duración) -> usa 'for'." },
+    { s: ["I haven't seen my cousins ", " last Christmas."], a: ["since"], rule: "'last Christmas' marca el momento exacto en que inició la acción -> usa 'since'." },
+    { s: ["Have your parents ", " traveled by boat?"], a: ["ever"], rule: "En preguntas sobre experiencias de vida ('alguna vez') se coloca 'ever' antes del participio." },
+    { s: ["Don't buy tickets! I have ", " bought them for us."], a: ["already"], rule: "Acción afirmativa que ya ocurrió antes de lo esperado -> 'already'." },
+    { s: ["He has ", " failed an English test; he always gets 100."], a: ["never"], rule: "Con verbo en afirmativo ('has') para negar una experiencia se usa 'never'." },
+    { s: ["We have known each other ", " we were children."], a: ["since"], rule: "Antes de una cláusula en pasado que indica el inicio ('we were children') se usa 'since'." },
+    { s: ["She has been in the library ", " two hours."], a: ["for"], rule: "'two hours' es una duración de tiempo -> usa 'for'." },
+    { s: ["I haven't had breakfast ", ", I'm starving!"], a: ["yet"], rule: "Oración negativa con espacio al final de la cláusula -> usa 'yet'." }
+  ],
+  secXI: [
+    { s: ["I ", " to Cancun last summer."], opts: ["have gone", "went"], a: "went", rule: "'last summer' es un tiempo pasado terminado -> exige Simple Past ('went')." },
+    { s: ["She ", " her homework already."], opts: ["finished", "has finished"], a: "has finished", rule: "El adverbio 'already' sin fecha pasada específica indica Present Perfect ('has finished')." },
+    { s: ["We ", " that museum in 2024."], opts: ["visited", "have visited"], a: "visited", rule: "'in 2024' es una fecha cerrada del pasado -> exige Simple Past ('visited')." },
+    { s: ["Have you ever ", " a celebrity?"], opts: ["met", "meet"], a: "met", rule: "Después de 'Have you ever...' el verbo debe ir en Past Participle ('met')." },
+    { s: ["They ", " the game yesterday."], opts: ["have won", "won"], a: "won", rule: "'yesterday' es un marcador de tiempo terminado -> exige Simple Past ('won')." },
+    { s: ["My brother ", " three books this month."], opts: ["read", "has read"], a: "has read", rule: "'this month' es un periodo de tiempo que aún no termina -> Present Perfect ('has read')." },
+    { s: ["Leonardo da Vinci ", " the Mona Lisa."], opts: ["painted", "has painted"], a: "painted", rule: "Acción realizada por un personaje histórico ya fallecido -> Simple Past ('painted')." },
+    { s: ["I ", " my keys! I can't open the door right now."], opts: ["lost", "have lost"], a: "have lost", rule: "Acción pasada con resultado directo en el presente y sin fecha -> Present Perfect ('have lost')." },
+    { s: ["We ", " a great movie on Netflix last night."], opts: ["have seen", "saw"], a: "saw", rule: "'last night' especifica cuándo ocurrió en el pasado -> Simple Past ('saw')." },
+    { s: ["Mr. Garcia ", " here since 2019."], opts: ["worked", "has worked"], a: "has worked", rule: "'since 2019' conecta el pasado con el presente -> Present Perfect ('has worked')." },
+    { s: ["Where did you ", " that jacket?"], opts: ["bought", "buy"], a: "buy", rule: "Después del auxiliar 'did' el verbo siempre va en forma base ('buy')." },
+    { s: ["She ", " sushi before; this is her first time."], opts: ["didn't try", "has never tried"], a: "has never tried", rule: "Experiencia de vida hasta el momento actual ('before') -> Present Perfect ('has never tried')." },
+    { s: ["They ", " from university two years ago."], opts: ["graduated", "have graduated"], a: "graduated", rule: "'two years ago' marca un punto cerrado en el pasado -> Simple Past ('graduated')." },
+    { s: ["I ", " Rodrigo three times today."], opts: ["called", "have called"], a: "have called", rule: "'today' es un periodo no concluido -> Present Perfect ('have called')." },
+    { s: ["The train ", " ten minutes ago."], opts: ["left", "has left"], a: "left", rule: "La palabra 'ago' siempre requiere Simple Past ('left')." }
+  ],
+  secXII_zero: [
+    { s: ["If you heat ice, it ", "."], v: "melt", a: ["melts"], rule: "Zero Conditional (hecho científico): If + Present Simple, Present Simple. Con 'it' agrega '-s' ('melts')." },
+    { s: ["If people ", ", they get hungry."], v: "not / eat", a: ["don't eat", "do not eat"], rule: "Zero Conditional: en la cláusula 'If' con 'people' (plural) se usa Present Simple negativo ('don't eat')." },
+    { s: ["If you mix red and blue, you ", " purple."], v: "get", a: ["get"], rule: "Zero Conditional (verdad general): ambas cláusulas van en Present Simple ('get')." },
+    { s: ["Plants die if they ", " enough water."], v: "not / get", a: ["don't get", "do not get"], rule: "Zero Conditional: hecho natural -> Present Simple en ambas partes ('don't get')." },
+    { s: ["If water reaches 100 degrees Celsius, it ", "."], v: "boil", a: ["boils"], rule: "Zero Conditional (ley física): con 'it' en Present Simple el verbo lleva '-s' ('boils')." },
+    { s: ["If babies are hungry, they ", "."], v: "cry", a: ["cry"], rule: "Zero Conditional: con 'they' el verbo en Present Simple va en forma base ('cry')." },
+    { s: ["If my husband cooks dinner, he always ", " the food."], v: "burn", a: ["burns"], rule: "Zero Conditional (hábito siempre verdadero): con 'he' agrega '-s' ('burns')." },
+    { s: ["You get tired the next day if you ", " well."], v: "not / sleep", a: ["don't sleep", "do not sleep"], rule: "Zero Conditional: hábito general -> Present Simple ('don't sleep')." },
+    { s: ["If you touch fire, you ", " burned."], v: "get", a: ["get"], rule: "Zero Conditional (causa y efecto inmediato): usa Present Simple ('get')." }
+  ],
+  secXII_first: [
+    { s: ["If it rains tomorrow, we ", " at home."], v: "stay", a: ["will stay", "'ll stay"], rule: "First Conditional (futuro posible): la cláusula resultado lleva 'will + verbo base' ('will stay')." },
+    { s: ["She will pass the exam if she ", " hard."], v: "study", a: ["studies"], rule: "¡Regla de oro! En la cláusula con 'if' NUNCA se usa 'will'; usa Present Simple ('studies')." },
+    { s: ["If you don't hurry, you ", " the bus."], v: "miss", a: ["will miss", "'ll miss"], rule: "First Conditional: la consecuencia futura lleva 'will + verbo base' ('will miss')." },
+    { s: ["They ", " to the beach if the weather is cold tomorrow."], v: "not / go", a: ["won't go", "will not go"], rule: "La cláusula principal negativa en First Conditional usa 'won't (will not) + verbo base' ('won't go')." },
+    { s: ["If I ", " enough money next month, I will buy a new phone."], v: "save", a: ["save"], rule: "En First Conditional, la condición después de 'If' va en Present Simple ('save', nunca 'will save')." },
+    { s: ["What will you do if you ", " your flight?"], v: "lose", a: ["lose"], rule: "Después de 'if' siempre se usa Present Simple ('lose'), aunque la pregunta sea sobre el futuro." },
+    { s: ["If Carlos calls me tonight, I ", " him the truth."], v: "tell", a: ["will tell", "'ll tell"], rule: "Cláusula principal del First Conditional: 'will tell'." },
+    { s: ["We will be late for the meeting if we ", " a taxi right now."], v: "not / take", a: ["don't take", "do not take"], rule: "La cláusula con 'if' en First Conditional niega en Present Simple ('don't take', nunca 'won't take')." },
+    { s: ["If she eats too much chocolate, she ", " sick."], v: "feel", a: ["will feel", "'ll feel"], rule: "Consecuencia futura probable en First Conditional: 'will feel'." }
+  ],
+  secXIII_readings: [
+    {
+      text: "Yesterday at the office, everyone was very busy at 11:00 a.m. Laura was typing a financial report while Carlos was talking to an important client on the phone. Suddenly, the lights went out and the computers stopped working, so the manager sent everyone home early.",
+      qs: [
+        { q: "What was Laura doing at 11:00 a.m. yesterday?", rx: /^(laura|she)\s+was\s+(typing|writing)\s+(a\s+)?(financial\s+)?report/i, sample: "She was typing a financial report at 11:00 a.m.", rule: "Responde con SUBJECT + VERB + COMPLEMENT en Past Progressive: 'She was typing a financial report.'" },
+        { q: "Who was Carlos talking to on the phone?", rx: /^(carlos|he)\s+was\s+(talking|speaking)\s+to\s+(an\s+important\s+client|a\s+client)/i, sample: "He was talking to an important client on the phone.", rule: "Oración completa en Past Progressive: 'Carlos / He was talking to an important client.'" },
+        { q: "What happened suddenly at the office?", rx: /^(suddenly\s*,?\s*)?(the\s+lights\s+went\s+out|the\s+computers\s+stopped\s+working)/i, sample: "The lights went out and the computers stopped working.", rule: "Usa SUBJECT + VERB en Past Simple: 'The lights went out (and the computers stopped working).'" },
+        { q: "What did the manager do after the lights went out?", rx: /^(the\s+manager|he|she)\s+sent\s+everyone\s+home(\s+early)?/i, sample: "The manager sent everyone home early.", rule: "Oración completa en Past Simple: 'The manager / He sent everyone home early.'" }
+      ]
+    },
+    {
+      text: "Last Friday afternoon at the university library, Sofia was studying for her English exam while her friends were reading history books at the big table. Suddenly, the fire alarm rang loudly, so all the students left the building immediately.",
+      qs: [
+        { q: "Where was Sofia studying last Friday afternoon?", rx: /^(sofia|she)\s+was\s+studying\s+(at|in)\s+the\s+(university\s+)?library/i, sample: "She was studying at the university library.", rule: "Oración completa (SUBJECT + VERB + COMPLEMENT): 'She was studying at the university library.'" },
+        { q: "What were her friends reading at the big table?", rx: /^(her\s+friends|they)\s+were\s+reading\s+history\s+books/i, sample: "They were reading history books at the big table.", rule: "Oración completa en Past Progressive plural: 'They were reading history books.'" },
+        { q: "What happened suddenly in the library?", rx: /^(suddenly\s*,?\s*)?the\s+(fire\s+)?alarm\s+rang(\s+loudly)?/i, sample: "The fire alarm rang loudly.", rule: "Oración completa en Past Simple: 'The fire alarm rang loudly.'" },
+        { q: "What did the students do when the alarm rang?", rx: /^((all\s+)?the\s+students|they)\s+left\s+the\s+(building|library)(\s+immediately)?/i, sample: "All the students left the building immediately.", rule: "Oración completa con el pasado de leave ('left'): 'They left the building immediately.'" }
+      ]
+    },
+    {
+      text: "Two days ago at the airport, Mr. Davis was drinking a cup of coffee while his wife was buying magazines at the bookshop. Suddenly, the airline canceled their flight to Madrid because of a snowstorm, so they stayed at a hotel near the terminal.",
+      qs: [
+        { q: "What was Mr. Davis drinking at the airport?", rx: /^(mr\.?\s+davis|he)\s+was\s+drinking\s+(a\s+cup\s+of\s+)?coffee/i, sample: "He was drinking a cup of coffee at the airport.", rule: "Oración completa (SUBJECT + VERB + COMPLEMENT): 'He was drinking a cup of coffee.'" },
+        { q: "What was his wife buying at the bookshop?", rx: /^(his\s+wife|mrs\.?\s+davis|she)\s+was\s+buying\s+magazines/i, sample: "She was buying magazines at the bookshop.", rule: "Oración completa en Past Progressive: 'She was buying magazines at the bookshop.'" },
+        { q: "Why did the airline cancel their flight to Madrid?", rx: /^((the\s+airline|it|they)\s+canceled\s+(their|the)\s+flight\s+because\s+of\s+(a\s+)?snowstorm|because\s+there\s+was\s+a\s+snowstorm|(the\s+airline|they)\s+canceled\s+it\s+because\s+of\s+(a\s+)?snowstorm)/i, sample: "The airline canceled their flight because of a snowstorm.", rule: "Responde con estructura completa: 'The airline canceled their flight because of a snowstorm.'" },
+        { q: "Where did they stay after the flight was canceled?", rx: /^(they|mr\.?\s+davis\s+and\s+his\s+wife)\s+stayed\s+(at|in)\s+a\s+hotel(\s+near\s+the\s+terminal)?/i, sample: "They stayed at a hotel near the terminal.", rule: "Oración completa en Past Simple: 'They stayed at a hotel near the terminal.'" }
+      ]
+    }
+  ],
+  secXIII_open: [
+    { q: "Where were you born?", rx: /^i\s+was\s+born\s+in\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I was born in Tampico, Tamaulipas.", rule: "Debes responder con oración completa en pasado: 'I was born in [tu ciudad/país].' (Nunca 'I am born')." },
+    { q: "What did you eat for lunch yesterday?", rx: /^i\s+(ate|had)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I ate chicken tacos for lunch yesterday.", rule: "La pregunta está en Past Simple ('did you eat'), responde con 'I ate [comida]...' o 'I had [comida]...'." },
+    { q: "Does AMLO speak German?", rx: /^(no\s*,?\s*he\s+(doesn't|does\s+not)(\s+speak\s+german)?|he\s+(doesn't|does\s+not)\s+speak\s+german)/i, sample: "No, he doesn't speak German.", rule: "Pregunta capciosa del profesor en 3ª persona singular: 'No, he doesn't.' o 'No, he doesn't speak German.'" },
+    { q: "Have you ever traveled to Mars?", rx: /^(no\s*,?\s*i\s+(haven't|have\s+not)|no\s*,?\s*i\s+have\s+never\s+traveled\s+to\s+mars|i\s+have\s+never\s+traveled\s+to\s+mars)/i, sample: "No, I have never traveled to Mars.", rule: "Pregunta en Present Perfect ('Have you ever...'): responde con el mismo auxiliar: 'No, I haven't.' o 'No, I have never traveled to Mars.'" },
+    { q: "What are you doing right now?", rx: /^i\s*(am|'m)\s+(taking|doing|answering|solving|studying|writing|completing)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I am taking an English exam right now.", rule: "Pregunta en Present Progressive: responde con 'I am + verbo -ing + complemento' (ej. 'I am taking an English exam right now')." },
+    { q: "What will you do if it rains this weekend?", rx: /^(if\s+it\s+rains(\s+this\s+weekend)?\s*,?\s*i\s+(will|'ll)\s+[a-z]{2,}.+|i\s+(will|'ll)\s+[a-z]{2,}.+)/i, sample: "If it rains this weekend, I will stay at home and watch movies.", rule: "Pregunta en First Conditional: responde con 'I will + verbo base + complemento' (ej. 'I will stay at home if it rains')." },
+    { q: "Does Claudia Sheinbaum live in Japan?", rx: /^(no\s*,?\s*she\s+(doesn't|does\s+not)(\s+live\s+in\s+japan)?|she\s+(doesn't|does\s+not)\s+live\s+in\s+japan)/i, sample: "No, she doesn't live in Japan. She lives in Mexico.", rule: "Tercera persona femenina en Present Simple: 'No, she doesn't live in Japan.'" },
+    { q: "What time did you wake up today?", rx: /^i\s+(woke\s+up|waked\s+up|got\s+up)\s+(at|around)\s+[a-z0-9:.\s]{1,}/i, sample: "I woke up at 6:30 a.m. today.", rule: "Usa SUBJECT + VERB en Past Simple ('woke up') + 'at [hora]': 'I woke up at 7:00 a.m. today.'" },
+    { q: "Have you already finished university?", rx: /^(no\s*,?\s*i\s+(haven't|have\s+not)(\s+finished\s+university(\s+yet)?)?|yes\s*,?\s*i\s+have(\s+already\s+finished\s+university)?)/i, sample: "No, I haven't finished university yet.", rule: "Pregunta con 'Have you...': responde usando 'No, I haven't finished university yet' o 'Yes, I have'." },
+    { q: "Where does your English professor work?", rx: /^(he|my\s+(english\s+)?professor|prof\.?\s+cruz\s+ra[uú]l\s*([a-z\s]*)?)\s+works\s+(at|in)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "He works at the university.", rule: "En 3ª persona del Present Simple recuerda agregar '-s' al verbo: 'He works at the university.'" },
+    { q: "Did Christopher Columbus discover America in 2020?", rx: /^(no\s*,?\s*he\s+(didn't|did\s+not)(\s+discover\s+america\s+in\s+2020)?|he\s+(didn't|did\s+not)\s+discover\s+america\s+in\s+2020)/i, sample: "No, he didn't discover America in 2020. He discovered it in 1492.", rule: "Pregunta capciosa en Past Simple: responde con 'No, he didn't (discover America in 2020).'" },
+    { q: "What were you doing at 10:00 p.m. last night?", rx: /^i\s+was\s+[a-z]+ing\s+.+/i, sample: "I was sleeping in my bedroom at 10:00 p.m. last night.", rule: "La pregunta está en Past Progressive ('What were you doing...'): responde con 'I was + verbo-ing + complemento'." }
+  ]
+};
+
+// =========================================================================
+// BANCO DE 60 VERBOS (Fiel a la lista oficial del Prof. Cruz Raúl García Coronado)
+// =========================================================================
+const PROF_20_ORDER = [
+  "work","drink","come","play","do","go","take","study","read","love",
+  "dance","write","see","sleep","relax","speak","watch","have","begin","finish"
+];
+
+const VERBS_60 = [
+  // Los 20 favoritos del profe
+  { inf:"work", past:["worked"], part:["worked"], ger:["working"], es:"trabajar" },
+  { inf:"drink", past:["drank"], part:["drunk"], ger:["drinking"], es:"beber" },
+  { inf:"come", past:["came"], part:["come"], ger:["coming"], es:"venir" },
+  { inf:"play", past:["played"], part:["played"], ger:["playing"], es:"jugar" },
+  { inf:"do", past:["did"], part:["done"], ger:["doing"], es:"hacer" },
+  { inf:"go", past:["went"], part:["gone"], ger:["going"], es:"ir" },
+  { inf:"take", past:["took"], part:["taken"], ger:["taking"], es:"tomar, llevar" },
+  { inf:"study", past:["studied"], part:["studied"], ger:["studying"], es:"estudiar" },
+  { inf:"read", past:["read"], part:["read"], ger:["reading"], es:"leer" },
+  { inf:"love", past:["loved"], part:["loved"], ger:["loving"], es:"amar" },
+  { inf:"dance", past:["danced"], part:["danced"], ger:["dancing"], es:"bailar" },
+  { inf:"write", past:["wrote"], part:["written"], ger:["writing"], es:"escribir" },
+  { inf:"see", past:["saw"], part:["seen"], ger:["seeing"], es:"ver" },
+  { inf:"sleep", past:["slept"], part:["slept"], ger:["sleeping"], es:"dormir" },
+  { inf:"relax", past:["relaxed"], part:["relaxed"], ger:["relaxing"], es:"relajarse" },
+  { inf:"speak", past:["spoke"], part:["spoken"], ger:["speaking"], es:"hablar" },
+  { inf:"watch", past:["watched"], part:["watched"], ger:["watching"], es:"mirar, ver" },
+  { inf:"have", past:["had"], part:["had"], ger:["having"], es:"tener, haber" },
+  { inf:"begin", past:["began"], part:["begun"], ger:["beginning"], es:"empezar" },
+  { inf:"finish", past:["finished"], part:["finished"], ger:["finishing"], es:"terminar" },
+  // 40 verbos adicionales de la hoja oficial del profesor
+  { inf:"buy", past:["bought"], part:["bought"], ger:["buying"], es:"comprar" },
+  { inf:"bring", past:["brought"], part:["brought"], ger:["bringing"], es:"traer" },
+  { inf:"catch", past:["caught"], part:["caught"], ger:["catching"], es:"atrapar" },
+  { inf:"choose", past:["chose"], part:["chosen"], ger:["choosing"], es:"escoger" },
+  { inf:"cut", past:["cut"], part:["cut"], ger:["cutting"], es:"cortar" },
+  { inf:"drive", past:["drove"], part:["driven"], ger:["driving"], es:"manejar" },
+  { inf:"fall", past:["fell"], part:["fallen"], ger:["falling"], es:"caer" },
+  { inf:"feel", past:["felt"], part:["felt"], ger:["feeling"], es:"sentir" },
+  { inf:"find", past:["found"], part:["found"], ger:["finding"], es:"encontrar" },
+  { inf:"fly", past:["flew"], part:["flown"], ger:["flying"], es:"volar" },
+  { inf:"forget", past:["forgot"], part:["forgotten"], ger:["forgetting"], es:"olvidar" },
+  { inf:"give", past:["gave"], part:["given"], ger:["giving"], es:"dar" },
+  { inf:"hear", past:["heard"], part:["heard"], ger:["hearing"], es:"oír" },
+  { inf:"know", past:["knew"], part:["known"], ger:["knowing"], es:"conocer, saber" },
+  { inf:"leave", past:["left"], part:["left"], ger:["leaving"], es:"salir, abandonar" },
+  { inf:"lose", past:["lost"], part:["lost"], ger:["losing"], es:"perder" },
+  { inf:"make", past:["made"], part:["made"], ger:["making"], es:"hacer, fabricar" },
+  { inf:"meet", past:["met"], part:["met"], ger:["meeting"], es:"conocer (gente)" },
+  { inf:"pay", past:["paid"], part:["paid"], ger:["paying"], es:"pagar" },
+  { inf:"put", past:["put"], part:["put"], ger:["putting"], es:"poner" },
+  { inf:"run", past:["ran"], part:["run"], ger:["running"], es:"correr" },
+  { inf:"say", past:["said"], part:["said"], ger:["saying"], es:"decir" },
+  { inf:"sell", past:["sold"], part:["sold"], ger:["selling"], es:"vender" },
+  { inf:"send", past:["sent"], part:["sent"], ger:["sending"], es:"mandar" },
+  { inf:"sing", past:["sang"], part:["sung"], ger:["singing"], es:"cantar" },
+  { inf:"sit", past:["sat"], part:["sat"], ger:["sitting"], es:"sentarse" },
+  { inf:"spend", past:["spent"], part:["spent"], ger:["spending"], es:"gastar" },
+  { inf:"swim", past:["swam"], part:["swum"], ger:["swimming"], es:"nadar" },
+  { inf:"teach", past:["taught"], part:["taught"], ger:["teaching"], es:"enseñar" },
+  { inf:"tell", past:["told"], part:["told"], ger:["telling"], es:"decir, contar" },
+  { inf:"think", past:["thought"], part:["thought"], ger:["thinking"], es:"pensar" },
+  { inf:"understand", past:["understood"], part:["understood"], ger:["understanding"], es:"entender" },
+  { inf:"wear", past:["wore"], part:["worn"], ger:["wearing"], es:"usar, vestir" },
+  { inf:"win", past:["won"], part:["won"], ger:["winning"], es:"ganar" },
+  { inf:"break", past:["broke"], part:["broken"], ger:["breaking"], es:"romper" },
+  { inf:"build", past:["built"], part:["built"], ger:["building"], es:"construir" },
+  { inf:"get", past:["got"], part:["gotten","got"], ger:["getting"], es:"conseguir" },
+  { inf:"hold", past:["held"], part:["held"], ger:["holding"], es:"sostener" },
+  { inf:"plan", past:["planned"], part:["planned"], ger:["planning"], es:"planear" },
+  { inf:"stop", past:["stopped"], part:["stopped"], ger:["stopping"], es:"parar" }
+];
+const VERB_MAP = Object.fromEntries(VERBS_60.map(v => [v.inf, v]));
+
+// =========================================================================
+// UTILIDADES Y DIAGNÓSTICO INTELIGENTE DE ORTOGRAFÍA
+// =========================================================================
+const STATE = {
+  verbMode: "prof20", // "prof20" | "random60"
+  examSeed: 1,
+  current: {},
+  tasks: []
+};
+
+function pick(arr, n) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, n);
+}
+
+function norm(str, keepPunct = false) {
+  let s = (str || "").toLowerCase().replace(/[’‘`]/g, "'").trim();
+  if (!keepPunct) s = s.replace(/[.?!,;]+$/g, "");
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function expandContractions(s) {
+  return s
+    .replace(/\bcan't\b/g, "cannot")
+    .replace(/\bwon't\b/g, "will not")
+    .replace(/\bshan't\b/g, "shall not")
+    .replace(/\bdon't\b/g, "do not")
+    .replace(/\bdoesn't\b/g, "does not")
+    .replace(/\bdidn't\b/g, "did not")
+    .replace(/\bisn't\b/g, "is not")
+    .replace(/\baren't\b/g, "are not")
+    .replace(/\bwasn't\b/g, "was not")
+    .replace(/\bweren't\b/g, "were not")
+    .replace(/\bhaven't\b/g, "have not")
+    .replace(/\bhasn't\b/g, "has not")
+    .replace(/\bhadn't\b/g, "had not")
+    .replace(/\bi'm\b/g, "i am")
+    .replace(/\byou're\b/g, "you are")
+    .replace(/\bwe're\b/g, "we are")
+    .replace(/\bthey're\b/g, "they are")
+    .replace(/\bhe's\b/g, "he is")
+    .replace(/\bshe's\b/g, "she is")
+    .replace(/\bit's\b/g, "it is")
+    .replace(/\bi'll\b/g, "i will")
+    .replace(/\byou'll\b/g, "you will")
+    .replace(/\bhe'll\b/g, "he will")
+    .replace(/\bshe'll\b/g, "she will")
+    .replace(/\bwe'll\b/g, "we will")
+    .replace(/\bthey'll\b/g, "they will")
+    .replace(/\b0([1-9]:[0-5][0-9])\b/g, "$1");
+}
+
+function matchAnswer(userRaw, validList) {
+  const u1 = norm(userRaw);
+  const u2 = expandContractions(u1);
+  if (!u1) return false;
+  return validList.some(v => {
+    const t1 = norm(v);
+    const t2 = expandContractions(t1);
+    return u1 === t1 || u2 === t2;
+  });
+}
+
+function diagnoseVerbError(verbObj, col, userVal) {
+  const u = norm(userVal);
+  const inf = verbObj.inf;
+  if (!u) return `Celda vacía. Forma correcta de "${inf}": ${verbObj[col][0]}.`;
+
+  if (col === "ger") {
+    const target = verbObj.ger[0];
+    if (inf.endsWith("e") && !inf.endsWith("ee") && u === inf + "ing") {
+      return `¡Ojo con la 'e' muda! En verbos terminados en '-e' como "${inf}", debes eliminar la 'e' antes de agregar '-ing' → "${target}" (nunca "${u}").`;
+    }
+    if (inf === "come" && (u === "comming" || u === "comeing")) {
+      return `¡Error clásico en "${inf}"! Elimina la '-e' y NO dupliques la 'm' → "coming".`;
+    }
+    if (inf === "write" && (u === "writting" || u === "writeing")) {
+      return `¡Cuidado con "${inf}"! En el gerundio "writing" solo va UNA 't' (a diferencia del participio "written").`;
+    }
+    if (inf.endsWith("y") && u === inf.slice(0, -1) + "ing") {
+      return `¡Nunca elimines la 'y' en el gerundio! Conserva la 'y' y agrega '-ing': "${inf}" → "${target}" (nunca "${u}").`;
+    }
+    const doubleGerunds = ["beginning","running","swimming","cutting","sitting","putting","getting","forgetting","planning","stopping","winning"];
+    if (doubleGerunds.includes(target) && u === inf + "ing") {
+      const last = inf[inf.length - 1];
+      return `¡Regla CVC! En "${inf}" debes duplicar la consonante final '${last.toUpperCase()}' antes de agregar '-ing' → "${target}".`;
+    }
+    if (inf === "relax" && u === "relaxxing") {
+      return `En inglés jamás se duplica la letra 'x': el gerundio de "relax" es "relaxing".`;
+    }
+    return `Gerundio incorrecto para "${inf}". Debe ser "${target}".`;
+  }
+
+  if (col === "past") {
+    const target = verbObj.past[0];
+    if (u === inf + "ed" && target !== inf + "ed") {
+      if (inf === "study") return `"study" termina en consonante + 'y': cambia la 'y' por '-ied' → "studied".`;
+      if (inf === "plan" || inf === "stop") return `Verbo CVC: duplica la consonante final antes de '-ed' → "${target}".`;
+      return `"${inf}" es un verbo IRREGULAR; no agrega '-ed'. Su pasado simple es "${target}".`;
+    }
+    if (verbObj.part.includes(u) && !verbObj.past.includes(u)) {
+      return `Escribiste el Past Participle ("${u}"). El Past Simple de "${inf}" es "${target}".`;
+    }
+    return `Past Simple de "${inf}": "${target}".`;
+  }
+
+  if (col === "part") {
+    const target = verbObj.part[0];
+    if (verbObj.past.includes(u) && !verbObj.part.includes(u)) {
+      return `¡No confundas columnas! "${u}" es el Past Simple; el Past Participle de "${inf}" es "${target}".`;
+    }
+    if (inf === "write" && u === "writen") {
+      return `El participio de "write" se escribe con DOBLE 't': "written".`;
+    }
+    if (inf === "come" && u === "came") {
+      return `¡Trampa clásica! En "come", el Past Participle vuelve a ser "come" (eat | ate | eaten, pero come | came | come).`;
+    }
+    if (inf === "run" && u === "ran") {
+      return `En "run", el Past Participle vuelve a ser "run" (run | ran | run).`;
+    }
+    return `Past Participle de "${inf}": "${target}".`;
+  }
+  return `Respuesta correcta: ${verbObj[col][0]}`;
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("on"), 3400);
+}
+
+// =========================================================================
+// GENERACIÓN Y RENDERIZADO DEL EXAMEN
+// =========================================================================
+function buildExam() {
+  document.body.classList.remove("graded-on", "show-key");
+  document.getElementById("btnKey").classList.remove("on");
+  STATE.tasks = [];
+
+  STATE.current.secI = pick(BANK.secI, 6);
+  STATE.current.secII = pick(BANK.secII, 6);
+  STATE.current.secIII = pick(BANK.secIII, 6);
+  STATE.current.secIV_B = pick(BANK.secIV_B, 4);
+  STATE.current.secV = pick(BANK.secV, 10);
+  STATE.current.secVI = [
+    ...pick(BANK.secVI_aff, 2).map(x => ({ ...x, kind: "aff" })),
+    ...pick(BANK.secVI_neg, 2).map(x => ({ ...x, kind: "neg" })),
+    ...pick(BANK.secVI_q, 1).map(x => ({ ...x, kind: "q" }))
+  ];
+  const s7_1 = pick(BANK.secVII.filter(x => x.type === 1), 4);
+  const s7_2 = pick(BANK.secVII.filter(x => x.type === 2), 1);
+  STATE.current.secVII = [...s7_1.slice(0, 3), s7_2[0], s7_1[3]];
+
+  STATE.current.secVIII = [
+    ...pick(BANK.secVIII_prac, 3),
+    BANK.secVIII_theo[0],
+    BANK.secVIII_theo[1]
+  ];
+
+  STATE.current.secIX = pick(BANK.secIX, 5);
+  STATE.current.secX = pick(BANK.secX, 5);
+  STATE.current.secXI = pick(BANK.secXI, 5);
+  STATE.current.secXII = [
+    ...pick(BANK.secXII_zero, 3),
+    ...pick(BANK.secXII_first, 3)
+  ];
+  STATE.current.reading = pick(BANK.secXIII_readings, 1)[0];
+  STATE.current.open = pick(BANK.secXIII_open, 5);
+
+  renderAllSections();
+  renderVerbSection();
+  updateBadges();
+}
+
+function renderAllSections() {
+  // ---------------- SECTION I (6 pts) ----------------
+  const secI = document.getElementById("sec-I");
+  secI.innerHTML = `
+    <div class="sec-h">Section I. Correct the sentences. Rewrite the sentences in the blanks on the right. (6 points - 1 pt each)<span class="sec-score" data-sec="I"></span></div>
+    ${STATE.current.secI.map((it, idx) => {
+      const id = `s1_${idx}`;
+      STATE.tasks.push({
+        sec: "I", pts: 1, id,
+        grade: () => {
+          const inp = document.getElementById(id);
+          const ok = matchAnswer(inp.value, it.a);
+          return { ok, inputs: [inp], ans: it.a[0] + ".", rule: it.rule };
+        }
+      });
+      return `
+        <div class="item row2" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-1</span>
+          <div class="q"><span class="n">${idx + 1}.</span> ${it.q}</div>
+          <div class="a"><input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false"></div>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.a[0]}.</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION II (6 pts) ----------------
+  const secII = document.getElementById("sec-II");
+  secII.innerHTML = `
+    <div class="sec-h">Section II. Rewrite these sentences about Anna / John using the third person. (6 points - 1 pt each)<span class="sec-score" data-sec="II"></span></div>
+    ${STATE.current.secII.map((it, idx) => {
+      const id = `s2_${idx}`;
+      const fullTargets = it.a.map(x => `${it.lead} ${x}`);
+      const allAccepted = [...it.a, ...fullTargets];
+      STATE.tasks.push({
+        sec: "II", pts: 1, id,
+        grade: () => {
+          const inp = document.getElementById(id);
+          const ok = matchAnswer(inp.value, allAccepted);
+          let warn = it.rule;
+          if (!ok && /\bmy\b/i.test(inp.value)) {
+            warn = "¡Perdiste el punto por no cambiar 'my'! En 3ª persona debes cambiar 'my' por 'her' (Anna/She) o 'his' (John/He). " + it.rule;
+          }
+          return { ok, inputs: [inp], ans: `${it.lead} ${it.a[0]}.`, rule: warn };
+        }
+      });
+      return `
+        <div class="item row2" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-1</span>
+          <div class="q"><span class="n">${idx + 1}.</span> ${it.q}</div>
+          <div class="a"><span class="lead">${it.lead}</span><input id="${id}" class="blank grow" type="text" autocomplete="off" spellcheck="false"></div>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.lead} ${it.a[0]}.</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION III (6 pts) ----------------
+  const secIII = document.getElementById("sec-III");
+  secIII.innerHTML = `
+    <div class="sec-h">Section III. Change the (positive sentences into negatives) and (the negative sentences into positives). (6 points - 1 pt each)<span class="sec-score" data-sec="III"></span></div>
+    ${STATE.current.secIII.map((it, idx) => {
+      const id = `s3_${idx}`;
+      STATE.tasks.push({
+        sec: "III", pts: 1, id,
+        grade: () => {
+          const inp = document.getElementById(id);
+          const ok = matchAnswer(inp.value, it.a);
+          return { ok, inputs: [inp], ans: it.a[0] + ".", rule: it.rule };
+        }
+      });
+      return `
+        <div class="item row2" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-1</span>
+          <div class="q"><span class="n">${idx + 1}.</span> ${it.q}</div>
+          <div class="a"><input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false"></div>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.a[0]}.</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION IV (12 pts: 8 chart + 4 sentences) ----------------
+  const secIV = document.getElementById("sec-IV");
+  const colNames = ["Subject Pronoun", "Object Pronoun", "Possessive Adjective", "Possessive Pronoun"];
+  const blankCols = [1, 2, 3, 2, 3, 1, 3, 2].map(c => (c + Math.floor(Math.random() * 3)) % 4);
+
+  let chartRowsHtml = "";
+  BANK.secIV_rows.forEach((row, rIdx) => {
+    const bCol = blankCols[rIdx];
+    const id = `s4_a_${rIdx}`;
+    const expectedRaw = row[bCol].replace(/\s*\(plural\)/i, "");
+    const accepted = bCol === 0 && rIdx === 6 ? ["you", "you (plural)"] : [expectedRaw];
+    STATE.tasks.push({
+      sec: "IV", pts: 1, id,
+      grade: () => {
+        const inp = document.getElementById(id);
+        const ok = matchAnswer(inp.value, accepted);
+        return {
+          ok, inputs: [inp],
+          ans: `(${rIdx + 1}) ${expectedRaw}`,
+          rule: `Fila "${row[0]}" → columna ${colNames[bCol]} es "${expectedRaw}".`
+        };
+      }
+    });
+
+    const tds = row.map((val, cIdx) => {
+      if (cIdx === bCol) {
+        return `<td class="cell item" id="wrap_${id}">
+          <span class="cn">(${rIdx + 1})</span>
+          <span class="mark"></span><span class="ded">-1</span>
+          <input id="${id}" class="blank" type="text" autocomplete="off" spellcheck="false">
+          <div class="key">${expectedRaw}</div>
+        </td>`;
+      }
+      return `<td>${val}</td>`;
+    }).join("");
+    chartRowsHtml += `<tr>${tds}</tr>`;
+  });
+
+  const partBHtml = STATE.current.secIV_B.map((it, idx) => {
+    const id = `s4_b_${idx}`;
+    return renderChoiceItem({
+      sec: "IV", pts: 1, id, num: idx + 1,
+      s: it.s, opts: it.opts, a: it.a, rule: it.rule, inlineOpts: true
+    });
+  }).join("");
+
+  secIV.innerHTML = `
+    <div class="sec-h">Section IV. Write the Personal and Possessive Pronouns in the chart below, and complete the sentences. (12 points)<span class="sec-score" data-sec="IV"></span></div>
+    <div class="sub-h">Part A. Complete the missing pronouns (1) to (8) in the chart. (8 points - 1 pt each)</div>
+    <table class="chart">
+      <thead><tr><th>Subject Pronoun</th><th>Object Pronoun</th><th>Possessive Adjective</th><th>Possessive Pronoun</th></tr></thead>
+      <tbody>${chartRowsHtml}</tbody>
+    </table>
+    <div id="notes-IV" class="sec-notes"></div>
+    <div class="sub-h">Part B. Choose or write the correct pronoun from the parentheses. (4 points - 1 pt each)</div>
+    ${partBHtml}
+  `;
+
+  // ---------------- SECTION V (10 pts) ----------------
+  const secV = document.getElementById("sec-V");
+  secV.innerHTML = `
+    <div class="sec-h">Section V. Fill in the blanks with the right verb (to be) and (gerund) to form the Present Progressive in the following sentences. (10 points - 1 pt each)<span class="sec-score" data-sec="V"></span></div>
+    <div class="example"><b>Example:</b> Alice <u>is</u> <u>playing</u> tennis in the park now. <b>(play)</b></div>
+    ${STATE.current.secV.map((it, idx) => {
+      const id = `s5_${idx}`;
+      STATE.tasks.push({
+        sec: "V", pts: 1, id,
+        grade: () => {
+          const i1 = document.getElementById(`${id}_1`);
+          const i2 = document.getElementById(`${id}_2`);
+          const ok1 = matchAnswer(i1.value, it.a1);
+          const ok2 = matchAnswer(i2.value, it.a2);
+          let customRule = it.rule;
+          if (!ok2 && VERB_MAP[it.v]) {
+            customRule = diagnoseVerbError(VERB_MAP[it.v], "ger", i2.value) + " (" + it.rule + ")";
+          }
+          return {
+            ok: ok1 && ok2,
+            inputs: [i1, i2],
+            badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
+            ans: `${it.a1[0]} ${it.a2[0]}`,
+            rule: customRule
+          };
+        }
+      });
+      return `
+        <div class="item line" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-1</span>
+          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:62px" type="text" autocomplete="off" spellcheck="false" placeholder="am/is/are"> <input id="${id}_2" class="blank" style="width:125px" type="text" autocomplete="off" spellcheck="false" placeholder="verb+ing">${it.s[2]}</div>
+          <span class="vb">(${it.v})</span>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.a1[0]} ${it.a2[0]}</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION VI (10 pts - 2 pts each) ----------------
+  const secVI = document.getElementById("sec-VI");
+  secVI.innerHTML = `
+    <div class="sec-h">Section VI. Past Simple Exercises: Complete and transform the sentences in Simple Past. (10 points - 2 pts each)<span class="sec-score" data-sec="VI"></span></div>
+    ${STATE.current.secVI.map((it, idx) => {
+      const id = `s6_${idx}`;
+      if (it.kind === "aff") {
+        STATE.tasks.push({
+          sec: "VI", pts: 2, id,
+          grade: () => {
+            const inp = document.getElementById(id);
+            const ok = matchAnswer(inp.value, it.a);
+            return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
+          }
+        });
+        return `
+          <div class="item line" id="wrap_${id}">
+            <span class="mark"></span><span class="ded">-2</span>
+            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:130px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
+            <span class="vb">(${it.v})</span>
+            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+            <div class="key">Key: ${it.a[0]}</div>
+          </div>`;
+      } else {
+        STATE.tasks.push({
+          sec: "VI", pts: 2, id,
+          grade: () => {
+            const i1 = document.getElementById(`${id}_1`);
+            const i2 = document.getElementById(`${id}_2`);
+            const ok1 = matchAnswer(i1.value, it.a1);
+            const ok2 = matchAnswer(i2.value, it.a2);
+            return {
+              ok: ok1 && ok2,
+              inputs: [i1, i2],
+              badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
+              ans: `${it.a1[0]} / ${it.a2[0]}`,
+              rule: it.rule
+            };
+          }
+        });
+        return `
+          <div class="item line" id="wrap_${id}">
+            <span class="mark"></span><span class="ded">-2</span>
+            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:88px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}<input id="${id}_2" class="blank" style="width:110px" type="text" autocomplete="off" spellcheck="false">${it.s[2]}</div>
+            <span class="vb">(${it.v})</span>
+            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+            <div class="key">Key: ${it.a1[0]} ... ${it.a2[0]}</div>
+          </div>`;
+      }
+    }).join("")}
+  `;
+
+  // ---------------- SECTION VII (10 pts - 2 pts each) ----------------
+  const secVII = document.getElementById("sec-VII");
+  secVII.innerHTML = `
+    <div class="sec-h">Section VII. Write the sentences with the correct form of the verb in parentheses. Past Simple vs. Past Progressive (10 points - 2 pts each)<span class="sec-score" data-sec="VII"></span></div>
+    ${STATE.current.secVII.map((it, idx) => {
+      const id = `s7_${idx}`;
+      if (it.type === 1) {
+        STATE.tasks.push({
+          sec: "VII", pts: 2, id,
+          grade: () => {
+            const inp = document.getElementById(id);
+            const ok = matchAnswer(inp.value, it.a);
+            return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
+          }
+        });
+        return `
+          <div class="item line" id="wrap_${id}">
+            <span class="mark"></span><span class="ded">-2</span>
+            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:165px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
+            <span class="vb">(${it.v})</span>
+            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+            <div class="key">Key: ${it.a[0]}</div>
+          </div>`;
+      } else {
+        STATE.tasks.push({
+          sec: "VII", pts: 2, id,
+          grade: () => {
+            const i1 = document.getElementById(`${id}_1`);
+            const i2 = document.getElementById(`${id}_2`);
+            const ok1 = matchAnswer(i1.value, it.a1);
+            const ok2 = matchAnswer(i2.value, it.a2);
+            return {
+              ok: ok1 && ok2,
+              inputs: [i1, i2],
+              badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
+              ans: `${it.a1[0]} / ${it.a2[0]}`,
+              rule: it.rule
+            };
+          }
+        });
+        return `
+          <div class="item line" id="wrap_${id}">
+            <span class="mark"></span><span class="ded">-2</span>
+            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:74px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}<input id="${id}_2" class="blank" style="width:120px" type="text" autocomplete="off" spellcheck="false">${it.s[2]}</div>
+            <span class="vb">(${it.v})</span>
+            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+            <div class="key">Key: ${it.a1[0]} / ${it.a2[0]}</div>
+          </div>`;
+      }
+    }).join("")}
+  `;
+
+  // ---------------- SECTION VIII (10 pts - 2 pts each) ----------------
+  const secVIII = document.getElementById("sec-VIII");
+  secVIII.innerHTML = `
+    <div class="sec-h">Section VIII. Write the correct answer in the blanks from the options below. (10 points - 2 pts each)<span class="sec-score" data-sec="VIII"></span></div>
+    ${STATE.current.secVIII.map((it, idx) => renderChoiceItem({
+      sec: "VIII", pts: 2, id: `s8_${idx}`, num: idx + 1,
+      s: it.s, opts: it.opts, a: it.a, rule: it.rule, inlineOpts: false
+    })).join("")}
+  `;
+
+  // ---------------- SECTION IX (10 pts - 2 pts each) ----------------
+  const secIX = document.getElementById("sec-IX");
+  secIX.innerHTML = `
+    <div class="sec-h">Section IX. Present Perfect: Write to complete the sentences using the Present Perfect. Conjugate the verb on the right. (10 points - 2 pts each)<span class="sec-score" data-sec="IX"></span></div>
+    ${STATE.current.secIX.map((it, idx) => {
+      const id = `s9_${idx}`;
+      STATE.tasks.push({
+        sec: "IX", pts: 2, id,
+        grade: () => {
+          const i1 = document.getElementById(`${id}_1`);
+          const i2 = document.getElementById(`${id}_2`);
+          const ok1 = matchAnswer(i1.value, it.a1);
+          const ok2 = matchAnswer(i2.value, it.a2);
+          return {
+            ok: ok1 && ok2,
+            inputs: [i1, i2],
+            badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
+            ans: `${it.a1[0]} ... ${it.a2[0]}`,
+            rule: it.rule
+          };
+        }
+      });
+      return `
+        <div class="item line" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-2</span>
+          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:74px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}<input id="${id}_2" class="blank" style="width:120px" type="text" autocomplete="off" spellcheck="false">${it.s[2]}</div>
+          <span class="vb">(${it.v})</span>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.a1[0]} / ${it.a2[0]}</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION X (10 pts - 2 pts each) ----------------
+  const secX = document.getElementById("sec-X");
+  secX.innerHTML = `
+    <div class="sec-h">Section X. Write the correct word to complete the sentence. (10 points - 2 pts each)<span class="sec-score" data-sec="X"></span></div>
+    <div class="wordbank">( ever / never / for / since / already / yet )</div>
+    ${STATE.current.secX.map((it, idx) => {
+      const id = `s10_${idx}`;
+      STATE.tasks.push({
+        sec: "X", pts: 2, id,
+        grade: () => {
+          const inp = document.getElementById(id);
+          const ok = matchAnswer(inp.value, it.a);
+          return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
+        }
+      });
+      return `
+        <div class="item line" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-2</span>
+          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:105px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.a[0]}</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION XI (10 pts - 2 pts each) ----------------
+  const secXI = document.getElementById("sec-XI");
+  secXI.innerHTML = `
+    <div class="sec-h">Section XI. Present Perfect vs. Simple Past: Write the correct form of the verb. (10 points - 2 pts each)<span class="sec-score" data-sec="XI"></span></div>
+    ${STATE.current.secXI.map((it, idx) => renderChoiceItem({
+      sec: "XI", pts: 2, id: `s11_${idx}`, num: idx + 1,
+      s: it.s, opts: it.opts, a: it.a, rule: it.rule, inlineOpts: true
+    })).join("")}
+  `;
+
+  // ---------------- SECTION XII (12 pts - 2 pts each) ----------------
+  const secXII = document.getElementById("sec-XII");
+  secXII.innerHTML = `
+    <div class="sec-h">Section XII. Zero Conditional vs. First Conditional. Complete the sentences with the correct form of the verbs. (12 points - 2 pts each)<span class="sec-score" data-sec="XII"></span></div>
+    ${STATE.current.secXII.map((it, idx) => {
+      const id = `s12_${idx}`;
+      STATE.tasks.push({
+        sec: "XII", pts: 2, id,
+        grade: () => {
+          const inp = document.getElementById(id);
+          const ok = matchAnswer(inp.value, it.a);
+          return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
+        }
+      });
+      return `
+        <div class="item line" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-2</span>
+          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:145px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
+          <span class="vb">(${it.v})</span>
+          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+          <div class="key">Key: ${it.a[0]}</div>
+        </div>`;
+    }).join("")}
+  `;
+
+  // ---------------- SECTION XIII (14 pts: 4 Reading + 10 General Open) ----------------
+  const secXIII = document.getElementById("sec-XIII");
+  const rd = STATE.current.reading;
+  const rdHtml = rd.qs.map((qObj, idx) => {
+    const id = `s13_a_${idx}`;
+    STATE.tasks.push({
+      sec: "XIII", pts: 1, id,
+      grade: () => {
+        const inp = document.getElementById(id);
+        const val = expandContractions(norm(inp.value));
+        const ok = qObj.rx.test(val) && val.split(" ").length >= 3;
+        return { ok, inputs: [inp], ans: qObj.sample, rule: qObj.rule };
+      }
+    });
+    return `
+      <div class="item open" id="wrap_${id}">
+        <span class="mark"></span><span class="ded">-1</span>
+        <div><span class="n">${idx + 1}.</span> ${qObj.q}</div>
+        <input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false" placeholder="Write a complete sentence (Subject + Verb + Complement)...">
+        <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+        <div class="key">Sample Answer: ${qObj.sample}</div>
+      </div>`;
+  }).join("");
+
+  const openHtml = STATE.current.open.map((qObj, idx) => {
+    const id = `s13_b_${idx}`;
+    STATE.tasks.push({
+      sec: "XIII", pts: 2, id,
+      grade: () => {
+        const inp = document.getElementById(id);
+        const val = expandContractions(norm(inp.value));
+        const ok = qObj.rx.test(val) && val.split(" ").length >= 3;
+        return { ok, inputs: [inp], ans: qObj.sample, rule: qObj.rule };
+      }
+    });
+    return `
+      <div class="item open" id="wrap_${id}">
+        <span class="mark"></span><span class="ded">-2</span>
+        <div><span class="n">${idx + 1}.</span> ${qObj.q}</div>
+        <input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false" placeholder="Write a complete answer (Subject + Verb + Complement)...">
+        <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+        <div class="key">Sample Answer: ${qObj.sample}</div>
+      </div>`;
+  }).join("");
+
+  secXIII.innerHTML = `
+    <div class="sec-h">Section XIII. Reading Comprehension &amp; Complete Answers (14 points)<span class="sec-score" data-sec="XIII"></span></div>
+    <div class="sub-h">Part A. Read the text and answer the questions giving complete answers (SUBJECT + VERB + COMPLEMENT). (4 points - 1 pt each)</div>
+    <div class="reading">${rd.text}</div>
+    ${rdHtml}
+    <div class="sub-h" style="margin-top:10px">Part B. Answer the following questions giving complete answers (SUBJECT + VERB + COMPLEMENT). (10 points - 2 pts each)</div>
+    <div class="example"><b>Example:</b> What is Alice doing now? <u>She is taking an English test now.</u></div>
+    ${openHtml}
+  `;
+}
+
+function renderChoiceItem({ sec, pts, id, num, s, opts, a, rule, inlineOpts }) {
+  STATE.tasks.push({
+    sec, pts, id,
+    grade: () => {
+      const inp = document.getElementById(id);
+      const ok = matchAnswer(inp.value, [a]);
+      return { ok, inputs: [inp], ans: a, rule };
+    }
+  });
+  const optsHtml = `<span class="opts">( ${opts.map(o => `<button type="button" class="opt" data-target="${id}" data-val="${o}">${o}</button>`).join(" / ")} )</span>`;
+  return `
+    <div class="item" id="wrap_${id}">
+      <span class="mark"></span><span class="ded">-${pts}</span>
+      <div><span class="n">${num}.</span> ${s[0]}<input id="${id}" class="blank" style="width:${Math.max(125, a.length * 9)}px" type="text" autocomplete="off" spellcheck="false">${s[1]} ${inlineOpts ? optsHtml : ""}</div>
+      ${!inlineOpts ? `<div class="opts-line">${optsHtml}</div>` : ""}
+      <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
+      <div class="key">Key: ${a}</div>
+    </div>`;
+}
+
+// ---------------- SECTION XIV: TABLA DE VERBOS DE 60 PUNTOS ----------------
+function renderVerbSection() {
+  STATE.tasks = STATE.tasks.filter(t => t.sec !== "XIV");
+
+  let verbsList = [];
+  if (STATE.verbMode === "prof20") {
+    verbsList = PROF_20_ORDER.map(inf => VERB_MAP[inf]);
+  } else {
+    verbsList = pick(VERBS_60, 20);
+  }
+  STATE.current.verbs = verbsList;
+
+  const secXIV = document.getElementById("sec-XIV");
+  const modeLabel = STATE.verbMode === "prof20"
+    ? "Modo Activo: ★ Los 20 Favoritos del Profe (Orden Oficial Semestral)"
+    : "Modo Activo: 🎲 Selección Aleatoria (20 de 60 Verbos Esenciales)";
+
+  let rowsHtml = "";
+  verbsList.forEach((v, idx) => {
+    const cols = ["past", "part", "ger"];
+    const cellsHtml = cols.map(c => {
+      const id = `s14_${idx}_${c}`;
+      STATE.tasks.push({
+        sec: "XIV", pts: 1, id,
+        grade: () => {
+          const inp = document.getElementById(id);
+          const ok = matchAnswer(inp.value, v[c]);
+          return {
+            ok,
+            inputs: [inp],
+            ans: `${v.inf} → ${v[c].join(" / ")}`,
+            rule: ok ? "" : diagnoseVerbError(v, c, inp.value)
+          };
+        }
+      });
+      return `
+        <td class="cell item" id="wrap_${id}">
+          <span class="mark"></span><span class="ded">-1</span>
+          <input id="${id}" class="blank" type="text" autocomplete="off" spellcheck="false">
+          <div class="key">${v[c][0]}</div>
+        </td>`;
+    }).join("");
+
+    rowsHtml += `
+      <tr>
+        <td class="inf">${idx + 1}. ${v.inf}</td>
+        ${cellsHtml}
+      </tr>`;
+  });
+
+  secXIV.innerHTML = `
+    <div class="sec-h">Section XIV. Classify and write the following verbs according to their tense action. (60 points - 1 pt per cell)<span class="sec-score" data-sec="XIV"></span></div>
+    <div class="mode-tag">${modeLabel}</div>
+    <table class="chart vt">
+      <thead>
+        <tr>
+          <th style="width:25%">Infinitive</th>
+          <th style="width:25%">Past Simple</th>
+          <th style="width:25%">Past Participle</th>
+          <th style="width:25%">Gerund (-ing)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="example">
+          <td class="inf">Example: eat</td>
+          <td>ate</td>
+          <td>eaten</td>
+          <td>eating</td>
+        </tr>
+        ${rowsHtml}
+      </tbody>
+    </table>
+    <div id="notes-XIV" class="sec-notes"></div>
+  `;
+  updateBadges();
+}
+
+// =========================================================================
+// MOTOR DE CALIFICACIÓN Y RETROALIMENTACIÓN ESTILO PROFESOR
+// =========================================================================
+function gradeExam() {
+  const secTotals = {};
+  const secNotes = { IV: [], XIV: [] };
+  let earned = 0;
+  let total = 0;
+
+  STATE.tasks.forEach(t => {
+    if (!secTotals[t.sec]) secTotals[t.sec] = { e: 0, m: 0 };
+    secTotals[t.sec].m += t.pts;
+    total += t.pts;
+
+    const res = t.grade();
+    const wrap = document.getElementById(`wrap_${t.id}`);
+    const mark = wrap.querySelector(".mark");
+    res.inputs.forEach(inp => inp.classList.remove("bad"));
+
+    wrap.classList.add("graded");
+    if (res.ok) {
+      secTotals[t.sec].e += t.pts;
+      earned += t.pts;
+      wrap.classList.remove("wrong");
+      wrap.classList.add("right");
+      mark.textContent = "✓";
+    } else {
+      wrap.classList.remove("right");
+      wrap.classList.add("wrong");
+      mark.textContent = "✗";
+      const bads = res.badInputs || res.inputs;
+      bads.forEach(inp => inp.classList.add("bad"));
+
+      const fb = wrap.querySelector(".fb");
+      if (fb) {
+        fb.querySelector(".ans").textContent = res.ans;
+        fb.querySelector(".rule").textContent = res.rule;
+      } else if (secNotes[t.sec]) {
+        secNotes[t.sec].push(`• ${res.ans} — ${res.rule}`);
+      }
+    }
+  });
+
+  document.querySelectorAll(".sec-score").forEach(el => {
+    const s = el.getAttribute("data-sec");
+    if (secTotals[s]) {
+      el.textContent = `${secTotals[s].e}/${secTotals[s].m}`;
+    }
+  });
+
+  ["IV", "XIV"].forEach(s => {
+    const box = document.getElementById(`notes-${s}`);
+    if (!box) return;
+    if (secNotes[s].length) {
+      box.innerHTML = `<b>✎ Correcciones del Profesor en Tabla (Sección ${s}):</b><br>` + secNotes[s].slice(0, 12).join("<br>") + (secNotes[s].length > 12 ? `<br><i>...y ${secNotes[s].length - 12} correcciones más (pulsa "👀 Mostrar Respuestas" para ver cada celda).</i>` : "");
+      box.classList.add("on");
+    } else {
+      box.classList.remove("on");
+      box.innerHTML = "";
+    }
+  });
+
+  const pct = ((earned / total) * 100).toFixed(2);
+  const gradeBox = document.getElementById("grade");
+  gradeBox.innerHTML = `${earned} / ${total} = ${pct}%<small>Checked by Prof. Cruz Raúl G.C.</small>`;
+
+  document.body.classList.add("graded-on");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  toast(`Calificación final: ${earned} / ${total} = ${pct}%`);
+}
+
+// =========================================================================
+// FILTRO DE MODO ESTUDIO E INTERACCIONES
+// =========================================================================
+const FILTER_OPTIONS = [
+  { val: "ALL", label: "📄 Examen Completo (6 Páginas · 170 pts)" },
+  { val: "P1", label: "Página 1: Present Simple & To Be (Secciones I–III)" },
+  { val: "P2", label: "Página 2: Pronouns & Present Progressive (Secciones IV–V)" },
+  { val: "P3", label: "Página 3: Past Simple vs. Past Progressive (Secciones VI–VIII)" },
+  { val: "P4", label: "Página 4: Present Perfect vs. Simple Past (Secciones IX–XI)" },
+  { val: "P5", label: "Página 5: Zero/First Conditional & Reading (Secciones XII–XIII)" },
+  { val: "P6", label: "Página 6: Tabla de 20 Verbos (Sección XIV · 60 pts)" }
+];
+
+function applyFilter(val) {
+  const pages = document.querySelectorAll(".page");
+  pages.forEach(p => {
+    const pNum = "P" + p.getAttribute("data-page");
+    if (val === "ALL" || val === pNum) {
+      p.classList.remove("hidden");
+      p.classList.toggle("compact", val !== "ALL");
+    } else {
+      p.classList.add("hidden");
+    }
+  });
+}
+
+function updateBadges() {
+  document.getElementById("badgeExam").textContent = `Versión #${STATE.examSeed}`;
+  document.getElementById("badgeVerbs").textContent = STATE.verbMode === "prof20" ? "Verbos: 20 del Profe" : "Verbos: 60 Aleatorios";
+}
+
+function init() {
+  const now = new Date();
+  document.getElementById("today").textContent = now.toLocaleDateString("en-US", {
+    year: "numeric", month: "long", day: "2-digit"
+  });
+
+  const sel = document.getElementById("filter");
+  sel.innerHTML = FILTER_OPTIONS.map(o => `<option value="${o.val}">${o.label}</option>`).join("");
+  sel.addEventListener("change", e => applyFilter(e.target.value));
+
+  document.getElementById("exam").addEventListener("click", e => {
+    const btn = e.target.closest(".opt");
+    if (!btn) return;
+    const targetId = btn.getAttribute("data-target");
+    const val = btn.getAttribute("data-val");
+    const inp = document.getElementById(targetId);
+    if (inp) {
+      inp.value = val;
+      inp.classList.remove("bad");
+    }
+    btn.parentElement.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+  });
+
+  document.getElementById("btnGen").addEventListener("click", () => {
+    STATE.examSeed++;
+    buildExam();
+    toast("🎲 Se ha generado un nuevo examen aleatorio de 170 puntos.");
+  });
+
+  document.getElementById("btnVerbs").addEventListener("click", () => {
+    STATE.verbMode = STATE.verbMode === "prof20" ? "random60" : "prof20";
+    renderVerbSection();
+    toast(STATE.verbMode === "prof20"
+      ? "🔁 Tabla de verbos: Cargados los 20 verbos favoritos del Profe en orden exacto."
+      : "🔁 Tabla de verbos: 20 verbos seleccionados al azar del banco de 60.");
+  });
+
+  document.getElementById("btnGrade").addEventListener("click", gradeExam);
+
+  document.getElementById("btnKey").addEventListener("click", e => {
+    const on = document.body.classList.toggle("show-key");
+    e.currentTarget.classList.toggle("on", on);
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  document.getElementById("btnClear").addEventListener("click", () => {
+    document.querySelectorAll("input.blank").forEach(i => { i.value = ""; i.classList.remove("bad"); });
+    document.querySelectorAll(".opt.sel").forEach(b => b.classList.remove("sel"));
+    document.querySelectorAll(".item.graded").forEach(w => w.classList.remove("graded", "wrong", "right"));
+    document.querySelectorAll(".sec-notes").forEach(n => { n.classList.remove("on"); n.innerHTML = ""; });
+    document.body.classList.remove("graded-on", "show-key");
+    document.getElementById("btnKey").classList.remove("on");
+    toast("🧽 Respuestas borradas.");
+  });
+
+  buildExam();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

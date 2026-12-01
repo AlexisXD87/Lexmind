@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LexMind · Evaluación docente</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/styles.css">
@@ -14,16 +16,13 @@
   <aside class="side" id="side"></aside>
   <div class="main">
     <div class="content">
-      <div class="page-head">
-        <h1>Evaluación docente</h1>
-        <p id="fuente"></p>
-      </div>
+      <p class="muted" id="fuente" style="margin-bottom:14px"></p>
       <div class="grid" id="periodos"></div>
 
       <section class="card" style="margin-top:20px">
         <div class="sec-title"><h2>Buscar docente</h2><span class="count" id="cuenta"></span></div>
         <div class="tools">
-          <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Nombre o clave del docente" aria-label="Buscar docente"></label>
+          <label class="search"><input id="q" type="search" placeholder="Nombre o clave del docente" aria-label="Buscar docente"></label>
           <label class="check">Ordenar por
             <select id="orden"><option value="nombre">Nombre</option><option value="prom">Mayor promedio</option><option value="enc">Más encuestas</option></select>
           </label>
@@ -31,12 +30,13 @@
         <div class="chips" id="chips"></div>
         <ul class="dlist" id="res"></ul>
         <button type="button" class="btn more" id="mas" hidden>Mostrar más</button>
-        <p class="muted" style="margin-top:14px">Los promedios provienen de los reportes oficiales. Al abrir el PDF se intenta buscar al docente automáticamente; si el visor no lo hace, usa Ctrl + F con su nombre. Los reportes no indican la carrera, por eso no se puede filtrar por ella.</p>
+        <p class="muted" style="margin-top:14px">Los promedios provienen de los reportes oficiales. Cada promedio indica la página del PDF oficial donde aparece el docente. Los reportes no indican la carrera, por eso no se puede filtrar por ella.</p>
       </section>
     </div>
   </div>
 </div>
 <script src="js/data.js"></script>
+<script src="js/perfiles.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

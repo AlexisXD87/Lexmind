@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LexMind · Inicio</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/styles.css">
@@ -15,7 +17,7 @@
   <div class="main">
     <div class="content">
       <section class="banner">
-        <h1>Guías de estudio y consulta académica para Contador Público</h1>
+        <h2>Guías de estudio y consulta académica para Contador Público</h2>
         <p>Repositorio de la Facultad de Contaduría y Administración de la UACH con guías por parcial, programas oficiales y evaluación docente en un solo lugar.</p>
         <a class="btn btn-light" href="materia.html">Ver materias</a>
       </section>
@@ -43,13 +45,20 @@
       </section>
 
       <section class="home-sec">
-        <div class="sec-title"><h2>Cómo se usa</h2></div>
-        <ol class="card steps">
-          <li><span><strong>Ubica tu materia.</strong> Usa las tarjetas de Materia, el árbol de la carrera o el buscador (Ctrl + K, o la tecla /).</span></li>
-          <li><span><strong>Abre su portada.</strong> Ahí están el temario de evaluación por parcial y el programa oficial.</span></li>
-          <li><span><strong>Estudia la guía.</strong> Se abre dentro del sitio o en una pestaña nueva.</span></li>
-          <li><span><strong>Consulta la evaluación docente</strong> cuando necesites conocer el promedio de un profesor por periodo.</span></li>
-        </ol>
+        <div class="sec-title"><h2>Estado del contenido</h2></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="charts">
+          <div class="card">
+            <h3>Cobertura de guías</h3>
+            <p class="sub">Materias del plan 2024 con guías publicadas</p>
+            <div class="cov" id="cov"></div>
+          </div>
+          <div class="card">
+            <h3>Materias por semestre</h3>
+            <p class="sub">Número de materias; en color, las que ya tienen guías</p>
+            <div class="bars" id="bars"></div>
+          </div>
+        </div>
       </section>
 
       <section class="home-sec">
@@ -58,20 +67,19 @@
       </section>
 
       <section class="home-sec">
-        <div class="sec-title"><h2>Estado del contenido</h2></div>
-        <div class="card panel">
-          <ul class="plist">
-            <li><span>Materias con guías</span><span id="e-mat"></span></li>
-            <li><span>Guías de parcial publicadas</span><span id="e-gui"></span></li>
-            <li><span>Periodos de evaluación docente</span><span id="e-per"></span></li>
-            <li><span>Carreras con contenido</span><span id="e-car"></span></li>
-          </ul>
-        </div>
+        <div class="sec-title"><h2>Cómo se usa</h2></div>
+        <ol class="card steps">
+          <li><span><strong>Ubica tu materia.</strong> Usa las tarjetas de Materia, el árbol de la carrera o el buscador (Ctrl + K, o la tecla /).</span></li>
+          <li><span><strong>Abre su portada.</strong> Ahí están de qué trata, las competencias, el temario de evaluación por parcial y el programa oficial.</span></li>
+          <li><span><strong>Estudia la guía.</strong> Se abre dentro del sitio o en una pestaña nueva.</span></li>
+          <li><span><strong>Consulta la evaluación docente</strong> cuando necesites conocer el promedio de un profesor por periodo.</span></li>
+        </ol>
       </section>
     </div>
   </div>
 </div>
 <script src="js/data.js"></script>
+<script src="js/perfiles.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
