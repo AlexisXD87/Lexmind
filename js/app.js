@@ -166,6 +166,7 @@
       '<nav class="nav" aria-label="Principal">' + navItem("home", "index.html", "Inicio") + "</nav>" +
       '<div class="sec-label">Consulta</div><nav class="nav" aria-label="Consulta">' +
       navItem("horarios", "horarios.html", "Horarios de reingreso") +
+      navItem("simulador", "simulador.html", "Simula tu horario") +
       navItem("evaluacion", "evaluacion.html", "Evaluación docente") +
       navItem("carrera", "carrera.html", "Carrera") +
       navItem("materia", "materia.html", "Materias") + "</nav>" +
@@ -286,7 +287,13 @@
     t: "Horarios de reingreso",
     s: "Oferta académica, grupos, salones y docentes · FCA UACH",
     chip: "Enlace oficial UACH",
-    acc: '<a class="btn btn-primary btn-sm" href="' + esc(D.carrera.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal oficial</a>'
+    acc: '<a class="btn btn-primary btn-sm" href="simulador.html">Simula tu horario</a>'
+  };
+  if (page === "simulador") cab = {
+    t: "Simula tu horario",
+    s: "Planeador de inscripción con seriación, docentes y banco de 3 horarios · FCA UACH",
+    chip: (window.LEX_OFERTA ? window.LEX_OFERTA.periodo + " · " + window.LEX_OFERTA.modalidad : "Oferta UACH"),
+    acc: '<a class="btn btn-sm" href="' + esc(D.carrera.currentSchedulePdfUrl || D.carrera.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">PDF oficial UACH</a>'
   };
   if (page === "evaluacion") cab = {
     t: "Evaluación docente", s: "Reportes oficiales de 2025 · " + D.evaluacion.unidad, chip: "Actualizado: " + ultimo.impresion,
@@ -387,6 +394,7 @@
     items = [
       { t: "Inicio", s: "Página", u: "index.html" },
       { t: "Horarios de reingreso", s: "Página · Oferta académica y grupos FCA", u: "horarios.html" },
+      { t: "Simula tu horario", s: "Página · Arma y guarda 3 horarios, valida créditos y prioridad SEGA", u: "simulador.html" },
       { t: "Evaluación docente", s: "Página", u: "evaluacion.html" },
       { t: "Carrera", s: "Página", u: "carrera.html" },
       { t: "Materias", s: "Página", u: "materia.html" },
@@ -760,6 +768,10 @@
         '<section class="home-sec">' +
           '<div class="sec-title"><h2>Herramientas útiles para armar tu horario</h2></div>' +
           '<div class="card list-card">' +
+            '<a class="ed-row" href="simulador.html">' +
+              "<div><h3>Simula tu horario</h3><p>Marca tus materias cursadas, revisa cuáles tienes desbloqueadas, elige docentes sin empalmes y guarda hasta 3 horarios con orden de prioridad para SEGA.</p></div>" +
+              '<span class="ed-go">Abrir simulador</span>' +
+            "</a>" +
             '<a class="ed-row" href="evaluacion.html">' +
               "<div><h3>Evaluación docente</h3><p>Busca por nombre o clave a los profesores que aparecen en el horario para conocer su promedio y encuestas.</p></div>" +
               '<span class="ed-go">Consultar</span>' +
