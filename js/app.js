@@ -1,4 +1,4 @@
-/* LexMind · lógica del sitio.
+﻿/* LexMind · lógica del sitio.
    Menú lateral con árbol, barra superior por sección, tema claro/oscuro, buscador global (Ctrl+K),
    carga con esqueleto y render de cada página. */
 (function () {
@@ -127,7 +127,7 @@
   var side = $("#side");
   if (side) {
     side.innerHTML =
-      '<a class="brand" href="index.html" aria-label="LexMind, inicio"><img class="brand-iso" src="assets/img/isotipo.png" alt=""><img class="brand-logo" src="assets/img/logo.png" alt="LexMind"></a>' +
+      '<a class="brand" href="index.html" aria-label="LexMind, inicio"><img class="brand-iso" src="assets/img/isotipo.svg" alt=""><img class="brand-logo on-dark" src="assets/img/logo.svg" alt="LexMind"><img class="brand-logo on-light" src="assets/img/logo-dark.svg" alt="LexMind"></a>' +
       '<div class="side-scroll"><div class="sec-label">Principal</div>' +
       '<nav class="nav" aria-label="Principal">' + navItem("home", "index.html", "Inicio") + "</nav>" +
       '<div class="sec-label">Consulta</div><nav class="nav" aria-label="Consulta">' +

@@ -1,4 +1,4 @@
-/* LexMind · estilos
+﻿/* LexMind · estilos
    Tema claro y oscuro con tokens. Colores sólidos, una sola tipografía. */
 
 :root{
@@ -644,6 +644,8 @@ a.card:hover,.card.hov:hover{box-shadow:0 12px 28px rgba(75,63,191,.16);border-c
 
 /* Marca */
 .brand{gap:10px}
-.brand .brand-iso{height:36px;width:36px;border-radius:10px;box-shadow:0 0 14px rgba(139,92,246,.35)}
-.brand .brand-logo{height:30px;width:auto;border-radius:8px}
-@media (max-width:1100px){.brand .brand-logo{height:26px}}
+.brand .brand-iso{height:38px;width:38px;border-radius:10px;padding:3px;background:radial-gradient(circle at 30% 20%,#1c1b3d,#0b0b1c);box-shadow:0 0 14px rgba(139,92,246,.35)}
+.brand .brand-logo{height:22px;width:auto}
+.brand .on-light{display:inline}.brand .on-dark{display:none}
+:root[data-theme="dark"] .brand .on-light{display:none}:root[data-theme="dark"] .brand .on-dark{display:inline}
+@media (max-width:1100px){.brand .brand-logo{height:19px}}
