@@ -3,8 +3,8 @@
    todos los documentos oficiales redirigen a los servidores oficiales de la universidad. */
 window.LEX = {
   /* Milisegundos que se muestra el esqueleto al abrir cada apartado (0 para quitarlo) */
-  demora: 700,
-  contacto: "mercalexapp@gmail.com",
+  demora: 450,
+  contacto: "contacto.lexmind@gmail.com",
 
   /* Genera dinámicamente la URL oficial de la carta descriptiva (cdn.uach.mx) */
   buildSubjectPdfUrl: function (career, subjectCode) {

@@ -1,22 +1,24 @@
 /* LexMind · Simula tu horario (Contador Público Plan 2024 · FCA UACH)
-   - Flujo guiado por pasos: 1. Cursadas -> 2. Armar horarios (hasta 3 en caché) -> 3. Prioridad SEGA global.
-   - Validación automática de seriación y créditos del Plan 2024.
-   - Detección de empalmes, evaluación docente oficial y detección automática de cambio de semestre.
-   - Recomendación global "Qué materias corretear primero" cruzando tus 3 planes con explicación clara.
-   - Exportación en PNG (por plan en Paso 2) y hoja de batalla PDF / respaldo JSON global. */
+   - Conectado a la capa local compartida (js/store.js) con respaldo/importación JSON unificado.
+   - Flujo por pasos: 1. Cursadas -> 2. Armar horarios + Auto-armador -> 3. Prioridad SEGA.
+   - Fix apellidos compuestos (De la O, Del Río, San Martín), no-wrap en ★ y Salón,
+     ícono de info a portada de materia, deep-link ?prof= desde Evaluación docente,
+     mayor peso a 0 alternativas sin empalme, botones explícitos de copiado y Vista compacta SEGA. */
 (function () {
   if (document.body.dataset.page !== "simulador") return;
 
   var rootEl = document.getElementById("sim-root");
   var D = window.LEX;
   var O = window.LEX_OFERTA;
+  var S = window.LEX_STORE;
+  var ICO = window.LEX_ICO || {
+    chevR: "", chevL: "", chevD: "", ext: "", info: "i", copy: "", download: "", upload: "", spark: "", edit: "", close: "×"
+  };
   if (!rootEl || !D || !O) return;
 
-  var STORAGE_KEY = "lx-sim-state-v1";
   var DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   var DAYS_SHORT = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
-  /* Paleta armónica anclada al índigo de LexMind (6 tonos sobrios en claro y oscuro) */
   var PALETTE = [
     { bg: "#EEF0FC", bd: "#4B3FBF", tx: "#27207A", dbg: "#1E1D42", dbd: "#8F87F5", dtx: "#E4E2FF" },
     { bg: "#EAF2F9", bd: "#3B6EA5", tx: "#1E426B", dbg: "#17273D", dbd: "#6FA8E8", dtx: "#D9ECFF" },
@@ -39,10 +41,45 @@
     return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
   };
   var semLabel = function (n) { return typeof n === "number" ? n + "° semestre" : String(n); };
+
+  /* Detectar partículas de apellidos compuestos (de, del, la, las, los, san, santa, y)
+     antes de recortar el nombre para mostrar p. ej. "De la O" en lugar de "De la". */
+  var PARTICULAS = { de: 1, del: 1, la: 1, las: 1, los: 1, san: 1, santa: 1, y: 1 };
   var shortProf = function (p) {
-    var parts = String(p || "").trim().split(/\s+/);
-    if (parts.length <= 2) return p;
-    return parts[0] + " " + parts[1];
+    var raw = String(p || "").trim();
+    if (!raw || /asignar/i.test(raw)) return raw;
+    var parts = raw.split(/\s+/);
+    if (parts.length <= 2) return raw;
+    // Leer primer apellido completo (incluyendo partículas al inicio o intermedias como "Beltrán del Río")
+    var out = [];
+    var i = 0;
+    while (i < parts.length && PARTICULAS[norm(parts[i])]) {
+      out.push(parts[i]);
+      i++;
+    }
+    if (i < parts.length) {
+      out.push(parts[i]);
+      i++;
+    }
+    // Si le sigue una partícula que conecta el mismo apellido (ej. "Beltrán del Río", "Payán de los Santos")
+    if (i < parts.length && PARTICULAS[norm(parts[i])]) {
+      while (i < parts.length && PARTICULAS[norm(parts[i])]) {
+        out.push(parts[i]);
+        i++;
+      }
+      if (i < parts.length) {
+        out.push(parts[i]);
+        i++;
+      }
+      return out.join(" ");
+    }
+    // Si el primer apellido ya tuvo partículas (ej. "De la O"), devolverlo completo y limpio
+    if (out.length >= 2) return out.join(" ");
+    // Caso estándar (ej. "Acosta García Anabel"): devolver 2 apellidos
+    if (i < parts.length) {
+      out.push(parts[i]);
+    }
+    return out.join(" ");
   };
 
   /* ---------- Índices de materias y grafo de seriación ---------- */
@@ -77,16 +114,10 @@
   var descendientesPorClave = {};
   D.materias.forEach(function (m) { descendientesPorClave[m.clave] = contarDescendientes(m.clave); });
 
-  /* ---------- Persistencia en caché (localStorage) ---------- */
-  var DEF_NAMES = ["Plan A", "Plan B", "Plan C"];
-  var LEGACY_NAMES = {
-    "Opción 1 · Ideal": "Plan A",
-    "Opción 2 · Respaldo": "Plan B",
-    "Opción 3 · Alternativo": "Plan C"
-  };
-
+  /* ---------- Estado conectado a LEX_STORE ---------- */
+  var DEF_NAMES = (S && S.DEF_NAMES) || ["Plan A", "Plan B", "Plan C"];
   var crearPlanesVacios = function () {
-    return [
+    return S ? S.crearPlanesVacios() : [
       { id: 0, nombre: DEF_NAMES[0], seleccion: {} },
       { id: 1, nombre: DEF_NAMES[1], seleccion: {} },
       { id: 2, nombre: DEF_NAMES[2], seleccion: {} }
@@ -94,80 +125,59 @@
   };
 
   var cargarEstado = function () {
-    var def = {
-      tab: "avance",
-      cursadas: {},
-      esPrimerIngreso: false,
-      paso1Confirmado: false,
-      maxCreditos: O.maxCreditosDefault || 42,
-      ignorarSeriacion: false,
-      planActivo: 0,
-      planesPeriodoId: O.periodoId,
-      planesPeriodoLabel: O.periodo,
-      planes: crearPlanesVacios(),
-      segaHechas: {},
-      avisoCambioCiclo: null
+    var st = S ? S.load() : {
+      tab: "avance", cursadas: {}, esPrimerIngreso: false, paso1Confirmado: false,
+      maxCreditos: O.maxCreditosDefault || 42, ignorarSeriacion: false,
+      planActivo: 0, planesPeriodoId: O.periodoId, planesPeriodoLabel: O.periodo,
+      planes: crearPlanesVacios(), segaHechas: {}, segaCompacto: false
     };
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return def;
-      var parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object") return def;
-      def.cursadas = parsed.cursadas && typeof parsed.cursadas === "object" ? parsed.cursadas : {};
-      def.esPrimerIngreso = !!parsed.esPrimerIngreso;
-      def.maxCreditos = typeof parsed.maxCreditos === "number" ? parsed.maxCreditos : def.maxCreditos;
-      def.ignorarSeriacion = !!parsed.ignorarSeriacion;
-      def.planActivo = (parsed.planActivo >= 0 && parsed.planActivo <= 2) ? parsed.planActivo : 0;
-      def.segaHechas = parsed.segaHechas && typeof parsed.segaHechas === "object" ? parsed.segaHechas : {};
-      if (Array.isArray(parsed.planes) && parsed.planes.length === 3) {
-        def.planes = parsed.planes.map(function (pl, i) {
-          var rawName = (pl && pl.nombre) || DEF_NAMES[i];
-          var cleanName = LEGACY_NAMES[rawName] || rawName;
-          return {
-            id: i,
-            nombre: cleanName,
-            seleccion: (pl && pl.seleccion && typeof pl.seleccion === "object") ? pl.seleccion : {}
-          };
-        });
-      }
-      var tieneCursadas = Object.keys(def.cursadas).length > 0;
-      var tienePlanes = def.planes.some(function (pl) { return Object.keys(pl.seleccion).length > 0; });
-      def.paso1Confirmado = !!(parsed.paso1Confirmado || tieneCursadas || def.esPrimerIngreso || tienePlanes);
-
-      var prevPid = parsed.planesPeriodoId || O.periodoId;
-      var prevLabel = parsed.planesPeriodoLabel || prevPid;
-      if (prevPid !== O.periodoId && tienePlanes) {
-        def.avisoCambioCiclo = { prevPid: prevPid, prevLabel: prevLabel };
-      } else {
-        def.planesPeriodoId = O.periodoId;
-        def.planesPeriodoLabel = O.periodo;
-      }
-
-      // Respetar el flujo bloqueado al restaurar pestaña
-      if (parsed.tab === "prioridad" && def.paso1Confirmado && tienePlanes) def.tab = "prioridad";
-      else if (parsed.tab === "armar" && def.paso1Confirmado) def.tab = "armar";
-      else def.tab = "avance";
-
-      return def;
-    } catch (e) {
-      return def;
+    var tienePlanes = st.planes.some(function (pl) { return Object.keys(pl.seleccion).length > 0; });
+    st.avisoCambioCiclo = null;
+    if (st.planesPeriodoId && st.planesPeriodoId !== O.periodoId && tienePlanes) {
+      st.avisoCambioCiclo = { prevPid: st.planesPeriodoId, prevLabel: st.planesPeriodoLabel || st.planesPeriodoId };
+    } else {
+      st.planesPeriodoId = O.periodoId;
+      st.planesPeriodoLabel = O.periodo;
     }
+    if (st.tab === "prioridad" && (!st.paso1Confirmado || !tienePlanes)) st.tab = st.paso1Confirmado ? "armar" : "avance";
+    if (st.tab === "armar" && !st.paso1Confirmado) st.tab = "avance";
+    return st;
   };
 
   var state = cargarEstado();
+  var params = new URLSearchParams(location.search);
+  var initProf = params.get("prof") || "";
+  var initMat = params.get("m") || "";
+
   var ui = {
-    q: "",
+    q: initProf || initMat || "",
     sem: "all",
     turno: "all",
     orden: "rating",
     ocultarEmpalmes: false,
     abierta: null,
-    toastTimer: null
+    toastTimer: null,
+    autoOpen: false,
+    autoGoal: "huecos", // huecos | rating | matutino | vespertino
+    autoTarget: 6,
+    autoKeepCurrent: true,
+    autoResults: null
   };
 
+  /* Deep-link desde Evaluación docente (?prof=Nombre) -> abrir Paso 2 filtrado */
+  if (initProf) {
+    if (!state.paso1Confirmado && Object.keys(state.cursadas).length === 0) {
+      state.esPrimerIngreso = true;
+      state.paso1Confirmado = true;
+    }
+    state.ignorarSeriacion = Object.keys(state.cursadas).length === 0 ? true : state.ignorarSeriacion;
+    state.tab = "armar";
+  }
+
   var guardarEstado = function () {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    if (S) {
+      S.save({
+        careerId: state.careerId || D.carrera.id,
         tab: state.tab,
         cursadas: state.cursadas,
         esPrimerIngreso: state.esPrimerIngreso,
@@ -178,9 +188,10 @@
         planesPeriodoId: state.planesPeriodoId,
         planesPeriodoLabel: state.planesPeriodoLabel,
         planes: state.planes,
-        segaHechas: state.segaHechas
-      }));
-    } catch (e) {}
+        segaHechas: state.segaHechas,
+        segaCompacto: !!state.segaCompacto
+      });
+    }
   };
 
   /* ---------- Lógica académica y control de pasos ---------- */
@@ -314,10 +325,14 @@
       creditos: creditos,
       ratingProm: cntRating ? (sumRating / cntRating) : null,
       huecosHoras: Math.round((huecosMin / 60) * 10) / 10,
+      huecosMin: huecosMin,
+      minH: minH,
+      maxH: maxH,
       rango: items.length && minH < maxH ? fmtMin(minH) + "–" + fmtMin(maxH) : "—"
     };
   };
 
+  /* Usa espacio indivisible (\u00A0) en "Salón 75" para que nunca quede huérfano */
   var resumenHorarioGrupo = function (g) {
     var buckets = [];
     g.s.forEach(function (s) {
@@ -336,7 +351,7 @@
       var ds = b.dias.length === 5 && b.dias[0] === 0 && b.dias[4] === 4
         ? "Lun–Vie"
         : b.dias.map(function (d) { return DAYS_SHORT[d]; }).join(", ");
-      var sal = b.salon ? (/STV|TV/i.test(b.salon) ? b.salon : "Salón " + b.salon) : "";
+      var sal = b.salon ? (/STV|TV/i.test(b.salon) ? b.salon : "Salón\u00A0" + b.salon) : "";
       return ds + " " + fmtMin(b.ini) + "–" + fmtMin(b.fin) + (sal ? " · " + sal : "");
     }).join(" / ");
   };
@@ -348,9 +363,156 @@
     return "noche";
   };
 
-  /* ---------- Motor de prioridad GLOBAL (cruza los 3 planes de tu banco) ---------- */
+  /* ---------- Auto-armador de horarios (generador rápido en milisegundos) ---------- */
+  var ejecutarAutoArmador = function (evalMap) {
+    var plan = state.planes[state.planActivo];
+    var goal = ui.autoGoal;
+    var targetN = Math.max(2, Math.min(8, parseInt(ui.autoTarget, 10) || 6));
+    var maxCr = state.maxCreditos > 0 ? state.maxCreditos : 99;
+
+    var baseSel = ui.autoKeepCurrent ? Object.assign({}, plan.seleccion) : {};
+    var baseClaves = Object.keys(baseSel).filter(function (cl) { return !!buscarGrupo(cl, baseSel[cl]); });
+    var baseCr = baseClaves.reduce(function (a, cl) { return a + ((matByClave[cl] && matByClave[cl].creditos) || 0); }, 0);
+
+    // Reunir materias candidatas (priorizando semestres más tempranos para avanzar ordenadamente)
+    var candidatas = D.materias.filter(function (m) {
+      if (baseSel[m.clave]) return false;
+      var ev = evalMap[m.clave];
+      return ev && ev.estado === "disponible" && ev.grupos.length > 0;
+    });
+    candidatas.sort(function (a, b) {
+      var sa = typeof a.semestre === "number" ? a.semestre : 99;
+      var sb = typeof b.semestre === "number" ? b.semestre : 99;
+      if (sa !== sb) return sa - sb;
+      return (descendientesPorClave[b.clave] || []).length - (descendientesPorClave[a.clave] || []).length;
+    });
+
+    // Tomar el pool más relevante (hasta 10 materias candidatas) y ordenar sus grupos según objetivo
+    var need = Math.max(0, targetN - baseClaves.length);
+    var pool = candidatas.slice(0, Math.max(need + 3, 9)).map(function (m) {
+      var grps = (O.grupos[m.clave] || []).slice();
+      grps.sort(function (a, b) {
+        var ra = typeof a.pr === "number" ? a.pr : 3.5;
+        var rb = typeof b.pr === "number" ? b.pr : 3.5;
+        var ia = a.s[0] ? a.s[0][1] : 720;
+        var ib = b.s[0] ? b.s[0][1] : 720;
+        if (goal === "rating") return rb - ra || (b.pe || 0) - (a.pe || 0);
+        if (goal === "matutino") return (ia < 780 ? 0 : 1) - (ib < 780 ? 0 : 1) || ia - ib || rb - ra;
+        if (goal === "vespertino") return (ia >= 780 ? 0 : 1) - (ib >= 780 ? 0 : 1) || ib - ia || rb - ra;
+        // huecos: preferir grupos con buen promedio en horarios contiguos
+        return rb - ra || ia - ib;
+      });
+      return { m: m, grupos: grps.slice(0, 6) };
+    });
+
+    var solutions = [];
+    var seenKeys = {};
+    var nodes = 0;
+    var MAX_NODES = 18000;
+
+    var evalSolution = function (selObj) {
+      var tmpPlan = { id: -1, nombre: "Auto", seleccion: selObj };
+      var met = calcMetricasPlan(tmpPlan);
+      var sc = met.materias * 1000;
+      var rating = met.ratingProm || 3.8;
+      if (goal === "huecos") {
+        sc += -met.huecosMin * 4 + rating * 45;
+      } else if (goal === "rating") {
+        sc += rating * 220 - met.huecosMin * 1.2;
+      } else if (goal === "matutino") {
+        var penM = 0;
+        met.items.forEach(function (it) {
+          var ini = it.grupo.s[0] ? it.grupo.s[0][1] : 720;
+          if (ini >= 13 * 60) penM += 180;
+          else penM += (ini - 7 * 60) * 0.25;
+        });
+        sc += -penM - met.huecosMin * 2 + rating * 40;
+      } else if (goal === "vespertino") {
+        var penV = 0;
+        met.items.forEach(function (it) {
+          var ini = it.grupo.s[0] ? it.grupo.s[0][1] : 720;
+          if (ini < 13 * 60) penV += 180;
+          else penV += Math.abs(ini - 16 * 60) * 0.15;
+        });
+        sc += -penV - met.huecosMin * 2 + rating * 40;
+      }
+      return { seleccion: Object.assign({}, selObj), met: met, score: sc };
+    };
+
+    var curSel = Object.assign({}, baseSel);
+    var curSess = [];
+    baseClaves.forEach(function (cl) {
+      var g = buscarGrupo(cl, baseSel[cl]);
+      if (g) curSess.push(g.s);
+    });
+
+    var clashesCurrent = function (sCand) {
+      for (var i = 0; i < curSess.length; i++) {
+        if (sesionesChocan(sCand, curSess[i])) return true;
+      }
+      return false;
+    };
+
+    var recordSolution = function () {
+      var sig = Object.keys(curSel).sort().map(function (k) { return k + ":" + curSel[k]; }).join("|");
+      if (seenKeys[sig]) return;
+      seenKeys[sig] = true;
+      solutions.push(evalSolution(curSel));
+      if (solutions.length > 24) {
+        solutions.sort(function (a, b) { return b.score - a.score; });
+        solutions.length = 12;
+      }
+    };
+
+    var bt = function (idx, pickedCount, crSum) {
+      nodes++;
+      if (nodes > MAX_NODES) return;
+      if (pickedCount === targetN || idx >= pool.length) {
+        if (pickedCount > baseClaves.length || (pickedCount === baseClaves.length && pickedCount > 0)) {
+          recordSolution();
+        }
+        return;
+      }
+      // Poda si ya no quedan suficientes materias para mejorar el mejor conteo
+      var entry = pool[idx];
+      var m = entry.m;
+      if (crSum + m.creditos <= maxCr) {
+        for (var gi = 0; gi < entry.grupos.length; gi++) {
+          if (nodes > MAX_NODES) break;
+          var g = entry.grupos[gi];
+          if (clashesCurrent(g.s)) continue;
+          curSel[m.clave] = g.g;
+          curSess.push(g.s);
+          bt(idx + 1, pickedCount + 1, crSum + m.creditos);
+          curSess.pop();
+          delete curSel[m.clave];
+        }
+      }
+      // Rama omitiendo esta materia (solo si aún podemos alcanzar targetN o explorar variantes)
+      if (pool.length - idx - 1 >= targetN - pickedCount || solutions.length < 3) {
+        bt(idx + 1, pickedCount, crSum);
+      }
+    };
+
+    bt(0, baseClaves.length, baseCr);
+
+    solutions.sort(function (a, b) { return b.score - a.score; });
+    // Seleccionar hasta 3 combinaciones suficientemente distintas
+    var top = [];
+    for (var i = 0; i < solutions.length && top.length < 3; i++) {
+      var cand = solutions[i];
+      var tooSimilar = top.some(function (prev) {
+        var ks = Object.keys(cand.seleccion);
+        var same = ks.filter(function (k) { return prev.seleccion[k] === cand.seleccion[k]; }).length;
+        return ks.length > 0 && same === ks.length;
+      });
+      if (!tooSimilar) top.push(cand);
+    }
+    return top;
+  };
+
+  /* ---------- Motor de prioridad GLOBAL (reforzando peso de "0 alternativas sin empalme") ---------- */
   var calcularPrioridadGlobal = function () {
-    // Reunir todas las materias presentes en al menos uno de los 3 planes
     var planesConDatos = state.planes.filter(function (pl) { return Object.keys(pl.seleccion).length > 0; });
     var totalPlanesActivos = planesConDatos.length;
     var mapa = {};
@@ -371,100 +533,12 @@
       var entry = mapa[clave];
       var m = entry.materia;
       var apar = entry.apariciones;
-      // Grupo principal: el del plan con menor índice (Plan A tiene prioridad sobre B y C)
       var principal = apar[0];
       var g = principal.grupo;
       var todosGrupos = O.grupos[clave] || [];
       var nGrupos = todosGrupos.length;
 
-      var score = 0;
-      var explicaciones = [];
-
-      // 1. Escasez de oferta en el PDF oficial (hasta 34 pts)
-      if (nGrupos <= 1) {
-        score += 34;
-        explicaciones.push("Es grupo único en toda la oferta de " + O.periodo + "; si se llena ya no hay otra opción.");
-      } else if (nGrupos === 2) {
-        score += 29;
-        explicaciones.push("Solo existen 2 grupos disponibles en toda la facultad, por lo que suelen agotarse en minutos.");
-      } else if (nGrupos <= 4) {
-        score += 21;
-        explicaciones.push("Tiene poca oferta (" + nGrupos + " grupos en total), conviene asegurarla temprano.");
-      } else if (nGrupos <= 8) {
-        score += 11;
-      } else {
-        score += 4;
-      }
-
-      // 2. Demanda del docente elegido según evaluación oficial 2025 (hasta 24 pts)
-      var mejorRatingMat = todosGrupos.reduce(function (mx, x) {
-        return typeof x.pr === "number" && x.pr > mx ? x.pr : mx;
-      }, 0);
-      if (typeof g.pr === "number") {
-        var esTop = mejorRatingMat > 0 && g.pr >= mejorRatingMat - 0.05 && nGrupos > 1;
-        if (g.pr >= 4.70 && (g.pt || 0) >= 80) {
-          score += 24;
-          explicaciones.push("Tu docente elegido (" + shortProf(g.p) + ") es de los más solicitados (★ " + g.pr.toFixed(2) + " con " + g.pt + " encuestas).");
-        } else if (esTop) {
-          score += 19;
-          explicaciones.push("Elegiste al docente mejor evaluado de esta materia (★ " + g.pr.toFixed(2) + "), suele ser el primer grupo en llenarse.");
-        } else if (g.pr >= 4.55) {
-          score += 15;
-          explicaciones.push("El docente cuenta con alta evaluación (★ " + g.pr.toFixed(2) + "), lo que incrementa la competencia por el cupo.");
-        } else if (g.pr >= 4.25) {
-          score += 9;
-        } else {
-          score += 4;
-        }
-      } else {
-        score += 4;
-      }
-
-      // 3. Impacto en seriación / cuello de botella (hasta 18 pts)
-      var desc = descendientesPorClave[clave] || [];
-      if (desc.length >= 4) {
-        score += 18;
-        var ejemplo = matByClave[desc[0]] ? matByClave[desc[0]].nombre : desc[0];
-        explicaciones.push("Es materia cuello de botella: desbloquea " + desc.length + " materias futuras (iniciando con " + ejemplo + "); retrasarla te frena varios semestres.");
-      } else if (desc.length >= 2) {
-        score += 13;
-        explicaciones.push("Tiene seriación importante: te abre paso a " + desc.length + " materias de semestres posteriores.");
-      } else if (desc.length === 1) {
-        score += 7;
-        var dm = matByClave[desc[0]];
-        explicaciones.push("Es prerrequisito directo de " + (dm ? dm.nombre : desc[0]) + ".");
-      }
-
-      // 4. Horario pico (hasta 12 pts)
-      var ini = g.s[0] ? g.s[0][1] : 0;
-      if (ini >= 8 * 60 && ini <= 12 * 60) {
-        score += 12;
-        explicaciones.push("Su horario (" + fmtMin(ini) + ") cae en la franja matutina de mayor demanda.");
-      } else if (ini === 7 * 60 || (ini >= 13 * 60 && ini < 17 * 60)) {
-        score += 7;
-      } else {
-        score += 3;
-      }
-
-      // 5. Peso transversal en tu banco de planes (hasta 12 pts)
-      var gruposDistintos = {};
-      apar.forEach(function (a) { gruposDistintos[a.grupo.g] = true; });
-      var nGruposElegidos = Object.keys(gruposDistintos).length;
-
-      if (totalPlanesActivos >= 2 && apar.length === totalPlanesActivos) {
-        score += 12;
-        if (nGruposElegidos === 1) {
-          explicaciones.push("Base fija de tu estrategia: repetiste exactamente el mismo grupo (" + g.g + ") en todos tus planes.");
-        } else {
-          explicaciones.push("Aparece en todos tus planes guardados, pero ya cuentas con grupos alternativos de respaldo.");
-        }
-      } else if (apar.length >= 2) {
-        score += 8;
-      } else {
-        score += 3;
-      }
-
-      // Construir respaldos reales de otros planes (grupos distintos al principal)
+      // Calcular respaldos ANTES del score para ponderar adecuadamente "0 alternativas sin empalme"
       var respaldosPlanes = [];
       var vistosRespaldo = {};
       vistosRespaldo[g.g] = true;
@@ -475,41 +549,136 @@
         }
       });
 
-      // Si no definiste un grupo distinto en Plan B/C, sugerir alternativa sin empalme con el plan principal
       var respaldoAuto = null;
-      if (!respaldosPlanes.length && nGrupos > 1) {
-        var planBase = state.planes[principal.planIdx];
-        var cands = todosGrupos.filter(function (cand) {
-          if (cand.g === g.g) return false;
-          return !detectarEmpalmeConPlan(planBase, clave, cand);
-        });
-        cands.sort(function (a, b) { return (b.pr || 0) - (a.pr || 0); });
-        if (cands.length) respaldoAuto = cands[0];
+      var planBase = state.planes[principal.planIdx];
+      var alternativasSinEmpalme = todosGrupos.filter(function (cand) {
+        if (cand.g === g.g) return false;
+        return !detectarEmpalmeConPlan(planBase, clave, cand);
+      });
+      alternativasSinEmpalme.sort(function (a, b) { return (b.pr || 0) - (a.pr || 0); });
+      if (!respaldosPlanes.length && alternativasSinEmpalme.length) {
+        respaldoAuto = alternativasSinEmpalme[0];
+      }
+      var sinAlternativa = !respaldosPlanes.length && alternativasSinEmpalme.length === 0;
+
+      var score = 0;
+      var explicaciones = [];
+
+      // 1. Riesgo real por falta de alternativas sin empalme (peso reforzado: hasta +24 pts)
+      if (sinAlternativa) {
+        score += 24;
+        explicaciones.push("0 alternativas sin empalme en tu horario: si pierdes este grupo tendrías que rearmar otras materias.");
+      } else if (respaldosPlanes.length === 0 && alternativasSinEmpalme.length === 1) {
+        score += 10;
+        explicaciones.push("Solo existe 1 alternativa libre de empalmes en la oferta actual.");
+      }
+
+      // 2. Escasez de oferta en el PDF oficial (hasta 28 pts)
+      if (nGrupos <= 1) {
+        score += 28;
+        explicaciones.push("Es grupo único en toda la oferta de " + O.periodo + "; si se llena ya no hay otra opción.");
+      } else if (nGrupos === 2) {
+        score += 23;
+        explicaciones.push("Solo existen 2 grupos disponibles en toda la facultad, suelen agotarse en minutos.");
+      } else if (nGrupos <= 4) {
+        score += 14;
+        explicaciones.push("Tiene poca oferta (" + nGrupos + " grupos en total), conviene asegurarla temprano.");
+      } else if (nGrupos <= 8) {
+        score += 7;
+      } else {
+        score += 2;
+      }
+
+      // 3. Demanda del docente elegido (hasta 20 pts)
+      var mejorRatingMat = todosGrupos.reduce(function (mx, x) {
+        return typeof x.pr === "number" && x.pr > mx ? x.pr : mx;
+      }, 0);
+      if (typeof g.pr === "number") {
+        var esTop = mejorRatingMat > 0 && g.pr >= mejorRatingMat - 0.05 && nGrupos > 1;
+        if (g.pr >= 4.70 && (g.pt || 0) >= 80) {
+          score += 20;
+          explicaciones.push("Tu docente elegido (" + shortProf(g.p) + ") es de los más solicitados (★ " + g.pr.toFixed(2) + " con " + g.pt + " encuestas).");
+        } else if (esTop) {
+          score += 15;
+          explicaciones.push("Elegiste al docente mejor evaluado de esta materia (★ " + g.pr.toFixed(2) + "), suele llenarse primero.");
+        } else if (g.pr >= 4.55) {
+          score += 12;
+          explicaciones.push("El docente cuenta con alta evaluación (★ " + g.pr.toFixed(2) + "), lo que aumenta la competencia.");
+        } else if (g.pr >= 4.25) {
+          score += 7;
+        } else {
+          score += 3;
+        }
+      } else {
+        score += 3;
+      }
+
+      // 4. Impacto en seriación / cuello de botella (hasta 14 pts)
+      var desc = descendientesPorClave[clave] || [];
+      if (desc.length >= 4) {
+        score += 14;
+        var ejemplo = matByClave[desc[0]] ? matByClave[desc[0]].nombre : desc[0];
+        explicaciones.push("Cuello de botella: desbloquea " + desc.length + " materias futuras (iniciando con " + ejemplo + ").");
+      } else if (desc.length >= 2) {
+        score += 10;
+        explicaciones.push("Seriación importante: abre paso a " + desc.length + " materias de semestres posteriores.");
+      } else if (desc.length === 1) {
+        score += 5;
+        var dm = matByClave[desc[0]];
+        explicaciones.push("Es prerrequisito directo de " + (dm ? dm.nombre : desc[0]) + ".");
+      }
+
+      // 5. Horario pico (hasta 8 pts)
+      var ini = g.s[0] ? g.s[0][1] : 0;
+      if (ini >= 8 * 60 && ini <= 12 * 60) {
+        score += 8;
+        explicaciones.push("Su horario (" + fmtMin(ini) + ") cae en la franja matutina de mayor demanda.");
+      } else if (ini === 7 * 60 || (ini >= 13 * 60 && ini < 17 * 60)) {
+        score += 5;
+      } else {
+        score += 2;
+      }
+
+      // 6. Peso transversal en tu banco de planes (hasta 6 pts)
+      var gruposDistintos = {};
+      apar.forEach(function (a) { gruposDistintos[a.grupo.g] = true; });
+      var nGruposElegidos = Object.keys(gruposDistintos).length;
+      if (totalPlanesActivos >= 2 && apar.length === totalPlanesActivos) {
+        score += nGruposElegidos === 1 ? 6 : 3;
+        if (nGruposElegidos === 1) {
+          explicaciones.push("Base fija de tu estrategia: repetiste el mismo grupo (" + g.g + ") en todos tus planes.");
+        }
+      } else if (apar.length >= 2) {
+        score += 4;
       }
 
       if (!explicaciones.length) {
-        explicaciones.push("Tiene oferta amplia y horario estable; puedes dejarla para el final del proceso de inscripción.");
+        explicaciones.push("Tiene oferta amplia y alternativas disponibles; puedes inscribirla al final.");
       }
 
-      var nivel = score >= 65 ? "critica" : (score >= 45 ? "alta" : "normal");
-      var nivelLabel = score >= 65 ? "Corretear primero" : (score >= 45 ? "Prioridad alta" : "Prioridad normal");
+      var finalScore = Math.min(100, score);
+      var nivel = finalScore >= 62 ? "critica" : (finalScore >= 42 ? "alta" : "normal");
+      var nivelLabel = finalScore >= 62 ? "Corretear primero" : (finalScore >= 42 ? "Prioridad alta" : "Prioridad normal");
 
       return {
         clave: clave,
         materia: m,
         principal: principal,
         apariciones: apar,
-        score: Math.min(100, score),
+        score: finalScore,
         nivel: nivel,
         nivelLabel: nivelLabel,
         nGrupos: nGrupos,
+        sinAlternativa: sinAlternativa,
         explicaciones: explicaciones,
         respaldosPlanes: respaldosPlanes,
         respaldoAuto: respaldoAuto
       };
     });
 
-    lista.sort(function (a, b) { return b.score - a.score || a.nGrupos - b.nGrupos; });
+    lista.sort(function (a, b) {
+      return b.score - a.score || (b.sinAlternativa ? 1 : 0) - (a.sinAlternativa ? 1 : 0) || a.nGrupos - b.nGrupos;
+    });
     return { lista: lista, totalPlanesActivos: totalPlanesActivos };
   };
 
@@ -641,7 +810,7 @@
         if (bh >= 46) {
           ctx.globalAlpha = 0.82;
           ctx.font = "600 10.5px 'Plus Jakarta Sans', system-ui, sans-serif";
-          ctx.fillText(it.grupo.p, bx + 10, by + 45);
+          ctx.fillText(shortProf(it.grupo.p), bx + 10, by + 45);
         }
         ctx.restore();
       });
@@ -737,65 +906,29 @@
   };
 
   var exportarJSON = function () {
-    var data = {
-      app: "LexMind Simulador",
-      version: 1,
-      exportado: new Date().toISOString(),
-      periodoId: state.planesPeriodoId,
-      periodo: state.planesPeriodoLabel,
-      cursadas: state.cursadas,
-      esPrimerIngreso: state.esPrimerIngreso,
-      maxCreditos: state.maxCreditos,
-      ignorarSeriacion: state.ignorarSeriacion,
-      planes: state.planes
-    };
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "LexMind-banco-3-horarios-" + O.periodoId + ".json";
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
-    mostrarToast("Respaldo completo (3 horarios) descargado.");
+    guardarEstado();
+    if (S) {
+      S.exportBackup();
+      mostrarToast("Respaldo unificado de LexMind (.json) descargado.");
+    }
   };
 
   var importarJSON = function (file) {
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      try {
-        var parsed = JSON.parse(String(reader.result || ""));
-        if (!parsed || !Array.isArray(parsed.planes) || parsed.planes.length !== 3) {
-          mostrarToast("El archivo no es un respaldo válido de LexMind.");
-          return;
-        }
-        state.cursadas = parsed.cursadas && typeof parsed.cursadas === "object" ? parsed.cursadas : state.cursadas;
-        state.esPrimerIngreso = !!parsed.esPrimerIngreso;
-        if (typeof parsed.maxCreditos === "number") state.maxCreditos = parsed.maxCreditos;
-        state.ignorarSeriacion = !!parsed.ignorarSeriacion;
-        state.planes = parsed.planes.map(function (pl, i) {
-          var rawName = (pl && pl.nombre) || DEF_NAMES[i];
-          return {
-            id: i,
-            nombre: LEGACY_NAMES[rawName] || rawName,
-            seleccion: (pl && pl.seleccion && typeof pl.seleccion === "object") ? pl.seleccion : {}
-          };
-        });
-        state.paso1Confirmado = true;
+    if (!file || !S) return;
+    S.importBackup(
+      file,
+      function (saved, parsed) {
+        state = cargarEstado();
         if (parsed.periodoId && parsed.periodoId !== O.periodoId) {
           state.avisoCambioCiclo = { prevPid: parsed.periodoId, prevLabel: parsed.periodo || parsed.periodoId };
-        } else {
-          state.avisoCambioCiclo = null;
-          state.planesPeriodoId = O.periodoId;
-          state.planesPeriodoLabel = O.periodo;
         }
-        guardarEstado();
         render();
-        mostrarToast("Banco de horarios importado en caché.");
-      } catch (e) {
-        mostrarToast("No se pudo leer el archivo JSON.");
+        mostrarToast("Respaldo de LexMind importado correctamente.");
+      },
+      function (err) {
+        mostrarToast(err || "No se pudo leer el archivo JSON.");
       }
-    };
-    reader.readAsText(file);
+    );
   };
 
   /* ---------- Piezas de UI ---------- */
@@ -804,7 +937,17 @@
       return '<span class="sim-rate mute">' + (/asignar/i.test(g.p) ? "Por asignar" : "Sin eval.") + "</span>";
     }
     var cls = g.pr >= 4.5 ? "ok" : (g.pr >= 4.0 ? "mid" : "low");
-    return '<span class="sim-rate ' + cls + '" title="Evaluación docente 2025 (' + (g.pe || 0) + ' encuestas)">★ ' + g.pr.toFixed(2) + "</span>";
+    return '<span class="sim-rate ' + cls + '" title="Evaluación docente 2025 (' + (g.pe || 0) + ' encuestas)"><span>★</span><span>' + g.pr.toFixed(2) + "</span></span>";
+  };
+
+  var renderTopeSelect = function (idAttr) {
+    return '<label class="sim-sel-field sim-tope-inline"><span>Tope:</span>' +
+      '<select id="' + idAttr + '" data-max-cr-sel>' +
+        '<option value="36"' + (state.maxCreditos === 36 ? " selected" : "") + '>36 cr.</option>' +
+        '<option value="42"' + (state.maxCreditos === 42 ? " selected" : "") + '>42 cr. (estándar)</option>' +
+        '<option value="48"' + (state.maxCreditos === 48 ? " selected" : "") + '>48 cr.</option>' +
+        '<option value="0"' + (state.maxCreditos === 0 ? " selected" : "") + '>Sin límite</option>' +
+      "</select></label>";
   };
 
   var renderBannerCiclo = function () {
@@ -826,7 +969,7 @@
       '<div class="sim-cycle' + (O.esReferencia ? " is-ref" : "") + '">' +
         '<div class="sim-cycle-l">' +
           '<span class="sim-dot ' + (O.esReferencia ? "ref" : "live") + '" aria-hidden="true"></span>' +
-          '<p>' +
+          "<p>" +
             "<strong>" + esc(O.periodo) + " · " + esc(O.modalidad) + "</strong>" +
             (O.esReferencia
               ? " — Base de referencia hasta que la FCA publique <strong>" + esc(O.siguientePeriodo || "el nuevo ciclo") + "</strong>."
@@ -835,9 +978,9 @@
         "</div>" +
         '<div class="sim-cycle-r">' +
           '<a class="sim-text-link" href="' + esc(O.portalReingreso) + '" target="_blank" rel="noopener noreferrer">' +
-            (O.esReferencia && O.siguientePeriodo ? "Ver portal " + esc(O.siguientePeriodo) : "Portal FCA") +
+            (O.esReferencia && O.siguientePeriodo ? "Portal " + esc(O.siguientePeriodo) : "Portal FCA") + ICO.ext +
           "</a>" +
-          '<a class="sim-text-link" href="' + esc(O.fuentePdf) + '" target="_blank" rel="noopener noreferrer">PDF fuente</a>' +
+          '<a class="sim-text-link" href="' + esc(O.fuentePdf) + '" target="_blank" rel="noopener noreferrer">PDF oficial' + ICO.ext + "</a>" +
         "</div>" +
       "</div>";
     return html;
@@ -860,7 +1003,7 @@
           "</button>" +
         "</div>" +
         '<div class="sim-progress-pill" title="Créditos acreditados sobre 341 del Plan 2024">' +
-          '<span>Avance</span><strong>' + avance.creditos + "/" + totalPlanCreditos + " cr. (" + avance.pct100 + "%)</strong>" +
+          "<span>Avance</span><strong>" + avance.creditos + "/" + totalPlanCreditos + " cr. (" + avance.pct100 + "%)</strong>" +
         "</div>" +
       "</section>"
     );
@@ -881,12 +1024,12 @@
               '<div class="sim-slot' + (isOn ? " active" : "") + '" data-pick-plan="' + idx + '" role="button" tabindex="0">' +
                 '<div class="sim-slot-top">' +
                   '<span class="sim-slot-dot" aria-hidden="true"></span>' +
-                  '<strong>' + esc(pl.nombre) + "</strong>" +
-                  '<button type="button" class="sim-icon-mini" data-rename-plan="' + idx + '" title="Renombrar" aria-label="Renombrar ' + esc(pl.nombre) + '">✎</button>' +
+                  "<strong>" + esc(pl.nombre) + "</strong>" +
+                  '<button type="button" class="sim-icon-mini" data-rename-plan="' + idx + '" title="Renombrar" aria-label="Renombrar ' + esc(pl.nombre) + '">' + ICO.edit + "</button>" +
                 "</div>" +
                 '<div class="sim-slot-meta">' +
                   (m.materias
-                    ? '<span>' + m.materias + " mat. · " + m.creditos + " cr." + (m.ratingProm ? " · ★ " + m.ratingProm.toFixed(2) : "") + "</span>"
+                    ? "<span>" + m.materias + " mat. · " + m.creditos + " cr." + (m.ratingProm ? " · ★ " + m.ratingProm.toFixed(2) : "") + "</span>"
                     : '<span class="mute">Sin materias aún</span>') +
                 "</div>" +
               "</div>"
@@ -894,7 +1037,7 @@
           }).join("") +
         "</div>" +
         '<div class="sim-bank-foot">' +
-          '<span class="sim-cache-note">Guardado automático en caché · Editando <strong>' + esc(state.planes[activo].nombre) + "</strong></span>" +
+          '<span class="sim-cache-note">Guardado automático · Editando <strong>' + esc(state.planes[activo].nombre) + "</strong></span>" +
           (metAct.materias
             ? '<div class="sim-bank-tools">' +
                 '<button type="button" class="sim-mini-link" data-clone-from="' + activo + '" data-clone-to="' + otros[0] + '">Copiar a ' + esc(state.planes[otros[0]].nombre) + "</button>" +
@@ -929,22 +1072,25 @@
         else statusTxt = ev.razones[0] || "Bloqueada";
 
         return (
-          '<button type="button" class="sim-mat-btn ' + ev.estado + '" data-toggle-cursada="' + esc(m.clave) + '" aria-pressed="' + checked + '">' +
-            '<div class="sim-mat-top">' +
-              '<span class="sim-chk" aria-hidden="true">' + (checked ? "✓" : "") + "</span>" +
-              '<span class="sim-code-txt">' + esc(m.clave) + "</span>" +
-              '<span class="sim-cr">' + m.creditos + " cr.</span>" +
-            "</div>" +
-            '<strong class="sim-mat-name">' + esc(m.nombre) + "</strong>" +
-            '<span class="sim-mat-status ' + ev.estado + '">' + esc(statusTxt) + "</span>" +
-          "</button>"
+          '<div class="sim-mat-card-wrap">' +
+            '<a class="sim-mat-info" href="materia.html?m=' + esc(m.slug) + '&from=simulador" title="Ver ficha y temario de ' + esc(m.nombre) + '" aria-label="Ver ficha de ' + esc(m.nombre) + '">' + ICO.info + "</a>" +
+            '<button type="button" class="sim-mat-btn ' + ev.estado + '" data-toggle-cursada="' + esc(m.clave) + '" aria-pressed="' + checked + '">' +
+              '<div class="sim-mat-top">' +
+                '<span class="sim-chk" aria-hidden="true">' + (checked ? "✓" : "") + "</span>" +
+                '<span class="sim-code-txt">' + esc(m.clave) + "</span>" +
+                '<span class="sim-cr">' + m.creditos + " cr.</span>" +
+              "</div>" +
+              '<strong class="sim-mat-name">' + esc(m.nombre) + "</strong>" +
+              '<span class="sim-mat-status ' + ev.estado + '">' + esc(statusTxt) + "</span>" +
+            "</button>" +
+          "</div>"
         );
       }).join("");
 
       return (
         '<section class="card sim-sem-card">' +
           '<div class="sim-sem-head">' +
-            '<div><h3>' + esc(semLabel(s.n)) + '</h3><small>' + marcadasSem + "/" + ms.length + " cursadas · " + crSem + " cr.</small></div>" +
+            "<div><h3>" + esc(semLabel(s.n)) + "</h3><small>" + marcadasSem + "/" + ms.length + " cursadas · " + crSem + " cr.</small></div>" +
             '<button type="button" class="btn btn-sm" data-toggle-sem="' + esc(String(s.n)) + '">' +
               (todasMarcadas ? "Desmarcar" : "Marcar todo") +
             "</button>" +
@@ -964,16 +1110,16 @@
               : "Selecciona al menos una materia cursada (o marca 1° ingreso) para desbloquear el armador de horarios.") +
           "</p></div>" +
           '<div class="sim-av-cta">' +
-            '<button type="button" class="btn btn-primary btn-sm" data-act="continuar-armar"' + (!okPaso2 ? " disabled" : "") + '>' +
-              "Continuar a armar horarios →" +
+            '<button type="button" class="btn btn-primary btn-sm" data-act="continuar-armar"' + (!okPaso2 ? " disabled" : "") + ">" +
+              "Continuar a armar horarios" + ICO.chevR +
             "</button>" +
           "</div>" +
         "</div>" +
         '<div class="sim-av-controls">' +
           '<div class="sim-quick-row">' +
             '<span class="sim-qlabel">Atajo:</span>' +
-            '<button type="button" class="chip' + (state.esPrimerIngreso && avance.count === 0 ? " on" : "") + '" data-act="primer-ingreso">1° ingreso (0)</button>' +
-            '<button type="button" class="chip" data-preset-sem="1">Ya cursé 1°</button>' +
+            '<button type="button" class="chip' + (state.esPrimerIngreso && avance.count === 0 ? " on" : "") + '" data-act="primer-ingreso">1° ingreso</button>' +
+            '<button type="button" class="chip" data-preset-sem="1">1°</button>' +
             '<button type="button" class="chip" data-preset-sem="2">Hasta 2°</button>' +
             '<button type="button" class="chip" data-preset-sem="3">Hasta 3°</button>' +
             '<button type="button" class="chip" data-preset-sem="4">Hasta 4°</button>' +
@@ -981,19 +1127,12 @@
             (avance.count > 0 || state.esPrimerIngreso ? '<button type="button" class="chip" data-preset-sem="0">Limpiar</button>' : "") +
           "</div>" +
           '<div class="sim-rules-inline">' +
-            '<label class="sim-sel-field"><span>Tope:</span>' +
-              '<select id="sim-max-cr">' +
-                '<option value="36"' + (state.maxCreditos === 36 ? " selected" : "") + '>36 cr.</option>' +
-                '<option value="42"' + (state.maxCreditos === 42 ? " selected" : "") + '>42 cr. (estándar)</option>' +
-                '<option value="48"' + (state.maxCreditos === 48 ? " selected" : "") + '>48 cr.</option>' +
-                '<option value="0"' + (state.maxCreditos === 0 ? " selected" : "") + '>Sin límite</option>' +
-              "</select>" +
-            "</label>" +
+            renderTopeSelect("sim-max-cr-1") +
             '<label class="sim-check-inline">' +
-              '<input type="checkbox" id="sim-flex"' + (state.ignorarSeriacion ? " checked" : "") + '>' +
+              '<input type="checkbox" id="sim-flex"' + (state.ignorarSeriacion ? " checked" : "") + ">" +
               "<span>Ignorar seriación</span>" +
             "</label>" +
-            '<label class="sim-mini-link sim-file-btn" title="Importar respaldo guardado">Importar JSON<input type="file" id="sim-import-json" accept="application/json,.json" hidden></label>' +
+            '<label class="sim-mini-link sim-file-btn" title="Importar respaldo guardado">' + ICO.upload + ' Importar JSON<input type="file" id="sim-import-json" accept="application/json,.json" hidden></label>' +
           "</div>" +
         "</div>" +
       "</section>" +
@@ -1001,10 +1140,10 @@
       '<div class="sim-step-footer">' +
         '<span class="sim-step-hint">' +
           (okPaso2
-            ? "Tu avance (" + avance.creditos + " cr.) se guarda automáticamente en caché."
-            : "Marca tus materias cursadas arriba o elige \"1° ingreso (0)\" para continuar.") +
+            ? "Tu avance (" + avance.creditos + " cr.) se guarda automáticamente y alimenta Inicio, Mi semestre y el mapa de seriación."
+            : 'Marca tus materias cursadas arriba o elige "1° ingreso" para continuar.') +
         "</span>" +
-        '<button type="button" class="btn btn-primary" data-act="continuar-armar"' + (!okPaso2 ? " disabled" : "") + '>Continuar a armar horarios →</button>' +
+        '<button type="button" class="btn btn-primary" data-act="continuar-armar"' + (!okPaso2 ? " disabled" : "") + ">Continuar a armar horarios" + ICO.chevR + "</button>" +
       "</div>"
     );
   };
@@ -1014,7 +1153,7 @@
       return (
         '<div class="sim-cal-empty">' +
           "<h3>Horario vacío</h3>" +
-          "<p>Elige una materia en el panel izquierdo y selecciona un docente para empezar a armar este plan.</p>" +
+          "<p>Elige una materia en el panel izquierdo o usa el <strong>Auto-armador</strong> para generar combinaciones válidas al instante.</p>" +
         "</div>"
       );
     }
@@ -1084,6 +1223,70 @@
     );
   };
 
+  var renderAutoPanel = function () {
+    if (!ui.autoOpen) return "";
+    var resHtml = "";
+    if (ui.autoResults) {
+      if (!ui.autoResults.length) {
+        resHtml = '<p class="muted">No se encontraron combinaciones válidas con este criterio y tope de créditos. Prueba desactivar "Respetar elegidas" o ampliar el tope.</p>';
+      } else {
+        resHtml = '<div class="sim-auto-results">' + ui.autoResults.map(function (sol, idx) {
+          var m = sol.met;
+          return (
+            '<div class="sim-auto-card">' +
+              '<div class="sim-auto-card-head"><strong>Opción ' + (idx + 1) + '</strong><span class="tag ok">' + m.materias + " mat. · " + m.creditos + " cr.</span></div>" +
+              '<div class="sim-auto-metrics">' +
+                "<span>★ " + (m.ratingProm ? m.ratingProm.toFixed(2) : "—") + "</span>" +
+                "<span>Huecos: " + m.huecosHoras + " h</span>" +
+                "<span>" + esc(m.rango) + "</span>" +
+              "</div>" +
+              '<div class="sim-auto-chips">' + m.items.map(function (it) {
+                return '<span class="sim-mini-chip" title="' + esc(it.materia.nombre + " · " + it.grupo.p) + '">' + esc(it.clave) + " · " + esc(it.grupo.g) + "</span>";
+              }).join("") + "</div>" +
+              '<div class="sim-auto-save">' +
+                state.planes.map(function (pl, pIdx) {
+                  return '<button type="button" class="btn btn-sm' + (pIdx === state.planActivo ? " btn-primary" : "") + '" data-apply-auto="' + idx + "|" + pIdx + '">Usar en ' + esc(pl.nombre) + "</button>";
+                }).join("") +
+              "</div>" +
+            "</div>"
+          );
+        }).join("") + "</div>";
+      }
+    }
+
+    return (
+      '<div class="sim-auto-panel">' +
+        '<div class="sim-auto-head">' +
+          '<h3>' + ICO.spark + " Auto-armador de horarios</h3>" +
+          '<button type="button" class="ico-btn-ghost" data-act="toggle-auto" aria-label="Cerrar auto-armador">' + ICO.close + "</button>" +
+        "</div>" +
+        '<div class="sim-auto-controls">' +
+          '<label class="sim-sel-field"><span>Priorizar:</span>' +
+            '<select id="sim-auto-goal">' +
+              '<option value="huecos"' + (ui.autoGoal === "huecos" ? " selected" : "") + '>Menos huecos</option>' +
+              '<option value="rating"' + (ui.autoGoal === "rating" ? " selected" : "") + '>Mejor promedio docente</option>' +
+              '<option value="matutino"' + (ui.autoGoal === "matutino" ? " selected" : "") + '>Franja matutina</option>' +
+              '<option value="vespertino"' + (ui.autoGoal === "vespertino" ? " selected" : "") + '>Franja vespertina</option>' +
+            "</select>" +
+          "</label>" +
+          '<label class="sim-sel-field"><span>Materias:</span>' +
+            '<select id="sim-auto-target">' +
+              [4, 5, 6, 7].map(function (n) {
+                return '<option value="' + n + '"' + (ui.autoTarget === n ? " selected" : "") + ">" + n + " materias</option>";
+              }).join("") +
+            "</select>" +
+          "</label>" +
+          '<label class="sim-check-inline">' +
+            '<input type="checkbox" id="sim-auto-keep"' + (ui.autoKeepCurrent ? " checked" : "") + ">" +
+            "<span>Respetar elegidas</span>" +
+          "</label>" +
+          '<button type="button" class="btn btn-primary btn-sm" data-act="run-auto">' + ICO.spark + " Generar combinaciones</button>" +
+        "</div>" +
+        resHtml +
+      "</div>"
+    );
+  };
+
   var renderTabArmar = function (avance, evalMap, metricasTodos, okPaso3) {
     var plan = state.planes[state.planActivo];
     var met = metricasTodos[state.planActivo];
@@ -1125,6 +1328,12 @@
       disponibles.push({ m: m, ev: ev, grupos: gruposFilt });
     });
 
+    // Si venimos con ?prof= y ninguna materia está abierta, abrir automáticamente la primera coincidencia
+    if (initProf && !ui.abierta && disponibles.length) {
+      ui.abierta = disponibles[0].m.clave;
+      initProf = "";
+    }
+
     var catHtml = disponibles.length ? disponibles.map(function (entry) {
       var m = entry.m;
       var selGid = plan.seleccion[m.clave];
@@ -1139,7 +1348,7 @@
           var crResult = met.creditos + (selG ? 0 : m.creditos);
           var pasaCr = !esSel && state.maxCreditos > 0 && crResult > state.maxCreditos;
           var profHtml = g.dk
-            ? '<a class="sim-gprof-lnk" href="evaluacion.html?q=' + encodeURIComponent(g.p) + '" target="_blank" rel="noopener noreferrer" title="Ver evaluación docente">' + esc(g.p) + "</a>"
+            ? '<a class="sim-gprof-lnk" href="evaluacion.html?q=' + encodeURIComponent(g.p) + '&from=simulador" title="Ver evaluación docente">' + esc(g.p) + "</a>"
             : '<span class="sim-gprof">' + esc(g.p) + "</span>";
 
           return (
@@ -1162,19 +1371,22 @@
 
       return (
         '<div class="sim-mcard' + (selG ? " picked" : "") + (open ? " open" : "") + '">' +
-          '<button type="button" class="sim-mhead" data-open-mat="' + esc(m.clave) + '" aria-expanded="' + open + '">' +
-            '<div class="sim-mhead-l">' +
-              '<div class="sim-mhead-row">' +
-                '<strong>' + esc(m.nombre) + "</strong>" +
-                '<span class="sim-meta-inline">' + esc(m.clave) + " · " + m.creditos + " cr.</span>" +
+          '<div class="sim-mhead-wrap">' +
+            '<button type="button" class="sim-mhead" data-open-mat="' + esc(m.clave) + '" aria-expanded="' + open + '">' +
+              '<div class="sim-mhead-l">' +
+                '<div class="sim-mhead-row">' +
+                  "<strong>" + esc(m.nombre) + "</strong>" +
+                  '<span class="sim-meta-inline">' + esc(m.clave) + " · " + m.creditos + " cr.</span>" +
+                "</div>" +
+                (selG
+                  ? '<small class="sim-picked-sub">✓ ' + esc(selG.g) + " · " + esc(shortProf(selG.p)) + " · " + esc(resumenHorarioGrupo(selG)) + "</small>"
+                  : '<small class="sim-avail-sub">' + entry.grupos.length + " " + (entry.grupos.length === 1 ? "grupo" : "grupos") +
+                      (entry.ev.grupos.length <= 2 ? ' · <span class="sim-scarcity-txt">pocos grupos</span>' : "") + "</small>") +
               "</div>" +
-              (selG
-                ? '<small class="sim-picked-sub">✓ ' + esc(selG.g) + " · " + esc(shortProf(selG.p)) + " · " + esc(resumenHorarioGrupo(selG)) + "</small>"
-                : '<small class="sim-avail-sub">' + entry.grupos.length + " " + (entry.grupos.length === 1 ? "grupo" : "grupos") +
-                    (entry.ev.grupos.length <= 2 ? ' · <span class="sim-scarcity-txt">pocos grupos</span>' : "") + "</small>") +
-            "</div>" +
-            '<span class="sim-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span>" +
-          "</button>" +
+              '<span class="sim-chev" aria-hidden="true">' + ICO.chevD + "</span>" +
+            "</button>" +
+            '<a class="sim-mhead-info" href="materia.html?m=' + esc(m.slug) + '&from=simulador" title="Ver ficha y temario de ' + esc(m.nombre) + '" aria-label="Ficha de ' + esc(m.nombre) + '">' + ICO.info + "</a>" +
+          "</div>" +
           gruposHtml +
         "</div>"
       );
@@ -1187,11 +1399,11 @@
         met.items.map(function (it) {
           return "<tr>" +
             "<td><strong>" + esc(it.materia.nombre) + '</strong><small class="sim-td-sub">' + esc(it.clave) + " · " + it.materia.creditos + " cr.</small></td>" +
-            '<td><span class="sim-gcode">' + esc(it.grupo.g) + "</span></td>" +
+            '<td><span class="sim-gcode nowrap">' + esc(it.grupo.g) + "</span></td>" +
             "<td>" + esc(it.grupo.p) + "</td>" +
             "<td>" + ratingTag(it.grupo) + "</td>" +
             '<td class="sim-td-sched">' + esc(resumenHorarioGrupo(it.grupo)) + "</td>" +
-            '<td><button type="button" class="sim-rm-btn" data-remove-mat="' + esc(it.clave) + '" title="Quitar" aria-label="Quitar ' + esc(it.materia.nombre) + '">✕</button></td>' +
+            '<td><button type="button" class="sim-rm-btn" data-remove-mat="' + esc(it.clave) + '" title="Quitar" aria-label="Quitar ' + esc(it.materia.nombre) + '">' + ICO.close + "</button></td>" +
           "</tr>";
         }).join("") +
         "</tbody></table></div>"
@@ -1201,16 +1413,16 @@
       ? '<section class="card sim-extras-card">' +
           (sinOferta.length
             ? '<details class="sim-extra-det">' +
-                "<summary>Desbloqueadas sin grupos en " + esc(O.periodo) + " (" + sinOferta.length + ")</summary>" +
+                "<summary><span>Desbloqueadas sin grupos en " + esc(O.periodo) + " (" + sinOferta.length + ")</span>" + ICO.chevD + "</summary>" +
                 '<p class="sim-extra-note">Cumples requisitos para llevarlas, pero aún no aparecen en el PDF de ' + esc(O.periodo) + ". Se habilitarán en ciclos posteriores del Plan 2024.</p>" +
                 '<ul class="sim-extra-list">' + sinOferta.map(function (x) {
-                  return "<li><strong>" + esc(x.m.clave) + "</strong> · " + esc(x.m.nombre) + ' <span>(' + esc(semLabel(x.m.semestre)) + ")</span></li>";
+                  return "<li><strong>" + esc(x.m.clave) + "</strong> · " + esc(x.m.nombre) + " <span>(" + esc(semLabel(x.m.semestre)) + ")</span></li>";
                 }).join("") + "</ul>" +
               "</details>"
             : "") +
           (bloqueadas.length
             ? '<details class="sim-extra-det">' +
-                "<summary>Bloqueadas por seriación o créditos (" + bloqueadas.length + ")</summary>" +
+                "<summary><span>Bloqueadas por seriación o créditos (" + bloqueadas.length + ")</span>" + ICO.chevD + "</summary>" +
                 '<ul class="sim-extra-list">' + bloqueadas.map(function (x) {
                   return "<li><strong>" + esc(x.m.clave) + "</strong> · " + esc(x.m.nombre) + " <span>— " + esc(x.ev.razones.join("; ")) + "</span></li>";
                 }).join("") + "</ul>" +
@@ -1227,7 +1439,7 @@
       '<div class="sim-workspace">' +
         '<section class="card sim-catalog">' +
           '<div class="sim-cat-head">' +
-            '<h3>Materias disponibles (' + disponibles.length + ')</h3>' +
+            "<h3>Materias disponibles (" + disponibles.length + ")</h3>" +
             '<button type="button" class="sim-mini-link" data-tab="avance">Editar cursadas</button>' +
           "</div>" +
           '<div class="sim-filters">' +
@@ -1252,7 +1464,7 @@
               "</select>" +
             "</div>" +
             '<label class="sim-check-inline">' +
-              '<input type="checkbox" id="sim-no-conflict"' + (ui.ocultarEmpalmes ? " checked" : "") + '>' +
+              '<input type="checkbox" id="sim-no-conflict"' + (ui.ocultarEmpalmes ? " checked" : "") + ">" +
               "<span>Ocultar grupos con empalme</span>" +
             "</label>" +
           "</div>" +
@@ -1261,20 +1473,23 @@
         '<section class="sim-board">' +
           '<div class="card sim-board-card">' +
             '<div class="sim-board-head">' +
-              '<div><h2>' + esc(plan.nombre) + '</h2><p class="ed-sub">' + esc(O.periodo) + " · " + esc(O.modalidad) + "</p></div>" +
+              "<div><h2>" + esc(plan.nombre) + '</h2><p class="ed-sub">' + esc(O.periodo) + " · " + esc(O.modalidad) + "</p></div>" +
               '<div class="sim-board-actions">' +
+                renderTopeSelect("sim-max-cr-2") +
+                '<button type="button" class="btn btn-sm" data-act="toggle-auto">' + ICO.spark + " Auto-armar</button>" +
                 '<button type="button" class="btn btn-sm" data-export-png="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + '>PNG</button>' +
                 '<button type="button" class="btn btn-sm" data-export-ics="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + '>.ics</button>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-tab="prioridad"' + (!okPaso3 ? " disabled" : "") + '>Continuar a Prioridad SEGA →</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-tab="prioridad"' + (!okPaso3 ? " disabled" : "") + ">Prioridad SEGA" + ICO.chevR + "</button>" +
               "</div>" +
             "</div>" +
+            renderAutoPanel() +
             '<div class="sim-kpis">' +
               '<div class="sim-kpi"><small>Materias</small><strong>' + met.materias + "</strong></div>" +
               '<div class="sim-kpi' + (overCr ? " warn" : "") + '"><small>Créditos</small><strong>' + met.creditos + (state.maxCreditos > 0 ? "/" + state.maxCreditos : "") + "</strong></div>" +
               '<div class="sim-kpi"><small>Docentes</small><strong>' + (met.ratingProm ? "★ " + met.ratingProm.toFixed(2) : "—") + "</strong></div>" +
               '<div class="sim-kpi"><small>Huecos/sem</small><strong>' + met.huecosHoras + " h</strong></div>" +
             "</div>" +
-            (overCr ? '<div class="sim-inline-warn">Superaste tu tope de ' + state.maxCreditos + ' créditos. Quita una materia o ajusta el límite en el paso 1.</div>' : "") +
+            (overCr ? '<div class="sim-inline-warn">Superaste tu tope de ' + state.maxCreditos + " créditos. Quita una materia o ajusta el tope aquí arriba.</div>" : "") +
             renderCalendarGrid(met) +
             selTableHtml +
           "</div>" +
@@ -1282,13 +1497,13 @@
       "</div>" +
       extrasCardHtml +
       '<div class="sim-step-footer">' +
-        '<button type="button" class="btn btn-sm" data-tab="avance">← Volver a cursadas</button>' +
+        '<button type="button" class="btn btn-sm" data-tab="avance">' + ICO.chevL + "Volver a cursadas</button>" +
         '<span class="sim-step-hint">' +
           (okPaso3
             ? planesConMaterias + (planesConMaterias === 1 ? " plan armado" : " planes armados") + " en caché. Al continuar verás la recomendación global para SEGA."
             : "Agrega al menos una materia para desbloquear la recomendación de prioridad SEGA.") +
         "</span>" +
-        '<button type="button" class="btn btn-primary" data-tab="prioridad"' + (!okPaso3 ? " disabled" : "") + '>Continuar a Prioridad SEGA →</button>' +
+        '<button type="button" class="btn btn-primary" data-tab="prioridad"' + (!okPaso3 ? " disabled" : "") + ">Continuar a Prioridad SEGA" + ICO.chevR + "</button>" +
       "</div>"
     );
   };
@@ -1308,18 +1523,29 @@
 
       var respaldoHtml = "";
       if (p.respaldosPlanes.length) {
-        respaldoHtml = '<div class="sim-backup"><strong>Si se llena, salta a tu respaldo:</strong> ' +
-          p.respaldosPlanes.map(function (r) {
-            return '<span><b>' + esc(r.grupo.g) + "</b> · " + esc(r.grupo.p) +
-              (typeof r.grupo.pr === "number" ? " (★ " + r.grupo.pr.toFixed(2) + ")" : "") +
-              " <em>(" + esc(r.planNombre) + ")</em></span>";
-          }).join(" · ") + "</div>";
+        var firstAlt = p.respaldosPlanes[0].grupo;
+        respaldoHtml =
+          '<div class="sim-backup-row">' +
+            '<div class="sim-backup"><strong>Respaldo:</strong> ' +
+              p.respaldosPlanes.map(function (r) {
+                return "<span><b>" + esc(r.grupo.g) + "</b> · " + esc(shortProf(r.grupo.p)) +
+                  (typeof r.grupo.pr === "number" ? " (★ " + r.grupo.pr.toFixed(2) + ")" : "") +
+                  " <em>(" + esc(r.planNombre) + ")</em></span>";
+              }).join(" · ") +
+            "</div>" +
+            '<button type="button" class="btn btn-sm" data-copy="' + esc(firstAlt.g) + '">' + ICO.copy + "Copiar " + esc(firstAlt.g) + "</button>" +
+          "</div>";
       } else if (p.respaldoAuto) {
-        respaldoHtml = '<div class="sim-backup"><strong>Plan B sugerido sin empalme:</strong> Grupo <b>' + esc(p.respaldoAuto.g) + "</b> · " + esc(p.respaldoAuto.p) +
-          (typeof p.respaldoAuto.pr === "number" ? " (★ " + p.respaldoAuto.pr.toFixed(2) + ")" : "") +
-          " · " + esc(resumenHorarioGrupo(p.respaldoAuto)) + "</div>";
+        respaldoHtml =
+          '<div class="sim-backup-row">' +
+            '<div class="sim-backup"><strong>Plan B sugerido sin empalme:</strong> Grupo <b>' + esc(p.respaldoAuto.g) + "</b> · " + esc(shortProf(p.respaldoAuto.p)) +
+              (typeof p.respaldoAuto.pr === "number" ? " (★ " + p.respaldoAuto.pr.toFixed(2) + ")" : "") +
+              " · " + esc(resumenHorarioGrupo(p.respaldoAuto)) +
+            "</div>" +
+            '<button type="button" class="btn btn-sm" data-copy="' + esc(p.respaldoAuto.g) + '">' + ICO.copy + "Copiar " + esc(p.respaldoAuto.g) + "</button>" +
+          "</div>";
       } else {
-        respaldoHtml = '<div class="sim-backup">Sin alternativa directa sin empalme en el horario: asegúrala en los primeros segundos.</div>';
+        respaldoHtml = '<div class="sim-backup-row"><div class="sim-backup"><strong>0 alternativas sin empalme:</strong> asegúrala en los primeros segundos de SEGA.</div></div>';
       }
 
       return (
@@ -1331,14 +1557,14 @@
           "</div>" +
           '<div class="sim-prio-main">' +
             '<div class="sim-prio-head">' +
-              '<h3>' + esc(p.materia.nombre) + "</h3>" +
-              '<span class="sim-gcode">' + esc(p.clave) + " · " + esc(g.g) + "</span>" +
+              "<h3>" + esc(p.materia.nombre) + "</h3>" +
+              '<span class="sim-gcode nowrap">' + esc(p.clave) + " · " + esc(g.g) + "</span>" +
               ratingTag(g) +
             "</div>" +
             '<p class="sim-prio-prof"><strong>' + esc(g.p) + "</strong> · " + esc(resumenHorarioGrupo(g)) + "</p>" +
             '<div class="sim-plan-tags">' + planesTags + "</div>" +
             '<div class="sim-why-box">' +
-              '<small>Por qué ir por esta materia en este orden</small>' +
+              "<small>Por qué ir por esta materia en este orden</small>" +
               '<ul class="sim-why-list">' +
                 p.explicaciones.map(function (txt) { return "<li>" + esc(txt) + "</li>"; }).join("") +
               "</ul>" +
@@ -1346,9 +1572,9 @@
             respaldoHtml +
           "</div>" +
           '<div class="sim-prio-side">' +
-            '<button type="button" class="btn btn-sm" data-copy="' + esc(p.clave + " " + g.g) + '">Copiar clave</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-copy="' + esc(g.g) + '">' + ICO.copy + "Copiar " + esc(g.g) + "</button>" +
             '<label class="sim-check-sega">' +
-              '<input type="checkbox" data-sega-done="' + esc(doneKey) + '"' + (done ? " checked" : "") + '>' +
+              '<input type="checkbox" data-sega-done="' + esc(doneKey) + '"' + (done ? " checked" : "") + ">" +
               "<span>Inscrita</span>" +
             "</label>" +
           "</div>" +
@@ -1356,14 +1582,13 @@
       );
     }).join("");
 
-    // Comparativa global de los 3 planes (sin barra de exportaciones individuales arriba)
     var compHtml =
       '<div class="sim-comp-grid">' +
         state.planes.map(function (pl, idx) {
           var m = metricasTodos[idx];
           return (
             '<div class="sim-comp-card' + (m.materias ? "" : " empty") + '">' +
-              '<div class="sim-comp-head"><strong>' + esc(pl.nombre) + '</strong>' +
+              '<div class="sim-comp-head"><strong>' + esc(pl.nombre) + "</strong>" +
                 '<button type="button" class="sim-mini-link" data-edit-plan="' + idx + '">' + (m.materias ? "Editar" : "Armar") + "</button>" +
               "</div>" +
               '<dl class="sim-comp-dl">' +
@@ -1380,7 +1605,6 @@
         }).join("") +
       "</div>";
 
-    // Hojas imprimibles para todos los planes con materias
     var printSheets = state.planes.map(function (pl, idx) {
       var m = metricasTodos[idx];
       if (!m.items.length) return "";
@@ -1395,34 +1619,36 @@
       '<section class="card sim-prio-sec">' +
         '<div class="sim-prio-header">' +
           '<div class="sim-prio-top">' +
-            '<h2>Recomendación global para el día de inscripción en SEGA</h2>' +
+            "<h2>Recomendación global para el día de inscripción en SEGA</h2>" +
             '<p class="ed-sub">Estrategia consolidada de ' + (nPlanes === 1 ? "tu plan guardado" : "tus " + nPlanes + " planes guardados") +
-            " (" + lista.length + " materias en total), ordenada del 1° al último clic según escasez de grupos, demanda docente, seriación y peso en tu banco.</p>" +
+            " (" + lista.length + " materias), priorizando materias sin alternativa libre de empalmes, escasez de grupos, demanda docente y seriación.</p>" +
           "</div>" +
           '<div class="sim-global-actions">' +
-            '<button type="button" class="btn btn-primary btn-sm" data-act="print">Imprimir / PDF global</button>' +
-            '<button type="button" class="btn btn-sm" data-act="export-json">Respaldo JSON (3 planes)</button>' +
-            '<label class="btn btn-sm sim-file-btn">Importar JSON<input type="file" id="sim-import-json" accept="application/json,.json" hidden></label>' +
+            '<button type="button" class="chip' + (state.segaCompacto ? " on" : "") + '" data-act="toggle-compact" aria-pressed="' + (!!state.segaCompacto) + '">Vista compacta SEGA</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-act="print">Imprimir / PDF</button>' +
+            '<button type="button" class="btn btn-sm" data-act="export-json">' + ICO.download + "Respaldo .json</button>" +
+            '<label class="btn btn-sm sim-file-btn">' + ICO.upload + 'Importar .json<input type="file" id="sim-import-json" accept="application/json,.json" hidden></label>' +
           "</div>" +
         "</div>" +
-        '<div class="sim-prio-list">' + segaListHtml + "</div>" +
+        '<div class="sim-prio-list' + (state.segaCompacto ? " compact" : "") + '">' + segaListHtml + "</div>" +
       "</section>" +
       '<section class="card sim-comp-sec">' +
         '<div class="sim-comp-top">' +
-          '<h2>Resumen de tu banco de 3 horarios</h2>' +
-          '<p class="ed-sub">Si quieres descargar la imagen PNG o el archivo .ics de un plan específico, puedes hacerlo desde el paso 2.</p>' +
+          "<h2>Resumen de tu banco de 3 horarios</h2>" +
+          '<p class="ed-sub">También puedes consultar tu horario semanal y clases de hoy directamente en <a class="lnk" href="mi-semestre.html">Mi semestre' + ICO.chevR + "</a>.</p>" +
         "</div>" +
         compHtml +
       "</section>" +
       '<div class="sim-step-footer">' +
-        '<button type="button" class="btn btn-sm" data-tab="armar">← Volver a editar horarios</button>' +
-        '<span class="sim-step-hint">Tu banco completo y checklist SEGA permanecen guardados en la caché de este navegador.</span>' +
+        '<button type="button" class="btn btn-sm" data-tab="armar">' + ICO.chevL + "Volver a editar horarios</button>" +
+        '<span class="sim-step-hint">Tu banco completo y checklist SEGA permanecen sincronizados con todo LexMind.</span>' +
       "</div>" +
       printSheets
     );
   };
 
   /* ---------- Render maestro ---------- */
+  var lastEvalMap = {};
   var render = function () {
     var avance = calcAvance();
     var evalMap = {};
@@ -1432,12 +1658,12 @@
       evalMap[m.clave] = ev;
       if (ev.estado === "disponible") elegiblesCount++;
     });
+    lastEvalMap = evalMap;
 
     var metricasTodos = state.planes.map(calcMetricasPlan);
     var okPaso2 = puedeIrPaso2(avance);
     var okPaso3 = puedeIrPaso3(avance, metricasTodos);
 
-    // Garantizar que nunca quede atrapado en un paso bloqueado
     if (state.tab === "prioridad" && !okPaso3) state.tab = okPaso2 ? "armar" : "avance";
     if (state.tab === "armar" && !okPaso2) state.tab = "avance";
 
@@ -1483,6 +1709,44 @@
 
     var btn = e.target.closest("button, [data-tab], [data-pick-plan]");
     if (!btn || btn.disabled) return;
+
+    if (btn.dataset.act === "toggle-auto") {
+      ui.autoOpen = !ui.autoOpen;
+      if (ui.autoOpen && !ui.autoResults) ui.autoResults = ejecutarAutoArmador(lastEvalMap);
+      render();
+      return;
+    }
+
+    if (btn.dataset.act === "run-auto") {
+      ui.autoResults = ejecutarAutoArmador(lastEvalMap);
+      render();
+      mostrarToast(ui.autoResults.length ? ui.autoResults.length + " combinaciones válidas generadas." : "Sin combinaciones con esos filtros.");
+      return;
+    }
+
+    if (btn.dataset.applyAuto) {
+      var ap = btn.dataset.applyAuto.split("|");
+      var solIdx = parseInt(ap[0], 10), pIdx = parseInt(ap[1], 10);
+      var sol = ui.autoResults && ui.autoResults[solIdx];
+      if (sol && state.planes[pIdx]) {
+        state.planes[pIdx].seleccion = Object.assign({}, sol.seleccion);
+        state.planActivo = pIdx;
+        state.planesPeriodoId = O.periodoId;
+        state.planesPeriodoLabel = O.periodo;
+        ui.autoOpen = false;
+        guardarEstado();
+        render();
+        mostrarToast("Horario guardado en " + state.planes[pIdx].nombre + ".");
+      }
+      return;
+    }
+
+    if (btn.dataset.act === "toggle-compact") {
+      state.segaCompacto = !state.segaCompacto;
+      guardarEstado();
+      render();
+      return;
+    }
 
     if (btn.dataset.act === "primer-ingreso") {
       state.cursadas = {};
@@ -1660,15 +1924,8 @@
       return;
     }
 
-    if (btn.dataset.exportPng !== undefined) {
-      exportarPNG(parseInt(btn.dataset.exportPng, 10));
-      return;
-    }
-
-    if (btn.dataset.exportIcs !== undefined) {
-      exportarICS(parseInt(btn.dataset.exportIcs, 10));
-      return;
-    }
+    if (btn.dataset.exportPng !== undefined) { exportarPNG(parseInt(btn.dataset.exportPng, 10)); return; }
+    if (btn.dataset.exportIcs !== undefined) { exportarICS(parseInt(btn.dataset.exportIcs, 10)); return; }
 
     if (btn.dataset.copy) {
       var txt = btn.dataset.copy;
@@ -1733,12 +1990,15 @@
   rootEl.addEventListener("change", function (e) {
     var t = e.target;
     if (!t) return;
-    if (t.id === "sim-max-cr") { state.maxCreditos = parseInt(t.value, 10) || 0; guardarEstado(); render(); }
+    if (t.hasAttribute("data-max-cr-sel")) { state.maxCreditos = parseInt(t.value, 10) || 0; guardarEstado(); render(); }
     else if (t.id === "sim-flex") { state.ignorarSeriacion = !!t.checked; guardarEstado(); render(); }
     else if (t.id === "sim-sem") { ui.sem = t.value; render(); }
     else if (t.id === "sim-turno") { ui.turno = t.value; render(); }
     else if (t.id === "sim-orden") { ui.orden = t.value; render(); }
     else if (t.id === "sim-no-conflict") { ui.ocultarEmpalmes = !!t.checked; render(); }
+    else if (t.id === "sim-auto-goal") { ui.autoGoal = t.value; ui.autoResults = ejecutarAutoArmador(lastEvalMap); render(); }
+    else if (t.id === "sim-auto-target") { ui.autoTarget = parseInt(t.value, 10) || 6; ui.autoResults = ejecutarAutoArmador(lastEvalMap); render(); }
+    else if (t.id === "sim-auto-keep") { ui.autoKeepCurrent = !!t.checked; ui.autoResults = ejecutarAutoArmador(lastEvalMap); render(); }
     else if (t.id === "sim-import-json") { importarJSON(t.files && t.files[0]); t.value = ""; }
     else if (t.dataset && t.dataset.segaDone) {
       if (t.checked) state.segaHechas[t.dataset.segaDone] = true;

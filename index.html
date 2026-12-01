@@ -6,16 +6,18 @@
 <title>LexMind · Inicio</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;var w=parseInt(localStorage.getItem("lx-side-w"),10);if(w>=200&&w<=480)document.documentElement.style.setProperty("--side-w",w+"px")}catch(e){}document.documentElement.classList.add("js")</script>
+<script>try{var t=localStorage.getItem("lexmind_theme")||localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;var w=parseInt(localStorage.getItem("lx-side-w"),10);if(w>=200&&w<=480)document.documentElement.style.setProperty("--side-w",w+"px")}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body data-page="home">
 <div class="app">
   <aside class="side" id="side"></aside>
   <div class="main">
     <div class="content">
+      <section class="home-sec" id="home-semestre"></section>
+
       <section class="home-sec">
         <div class="ed-head">
           <div>
@@ -24,7 +26,7 @@
           </div>
           <a class="btn btn-primary btn-sm" href="materia.html">Ver materias</a>
         </div>
-        <div class="kpis" id="kpis"></div>
+        <div class="kpis kpis-4" id="kpis"></div>
         <div class="charts">
           <div class="card">
             <h3>Cobertura de guías</h3>
@@ -42,42 +44,44 @@
       <section class="home-sec">
         <div class="sec-title"><h2>Qué incluye</h2></div>
         <div class="info-grid">
-          <a class="card info" href="materia.html">
-            <h3>Materias por semestre</h3>
-            <p>Las 58 materias del plan 2024 organizadas por semestre, con filtro por nombre o clave. Cada materia con contenido tiene su propia portada.</p>
-          </a>
-          <div class="card info">
-            <h3>Guías interactivas por parcial</h3>
-            <p>Tarjetas de repaso, simuladores de examen, mapas visuales, ejercicios prácticos y visor de diapositivas, según la materia.</p>
-          </div>
-          <a class="card info" href="horarios.html">
-            <h3>Horarios de reingreso</h3>
-            <p>Acceso directo a la oferta académica oficial de la FCA UACH: grupos, materias, horarios, salones y docentes por semestre.</p>
+          <a class="card info" href="mi-semestre.html">
+            <h3>Mi semestre</h3>
+            <p>Tu horario semanal activo, clases de hoy, acceso directo a las fichas y guías de tus materias inscritas y respaldo JSON.</p>
           </a>
           <a class="card info" href="simulador.html">
             <h3>Simula tu horario</h3>
-            <p>Marca lo que ya cursaste, valida seriación y créditos, elige docentes sin empalmes, guarda 3 horarios en caché y obtén qué materias corretear primero en SEGA.</p>
+            <p>Marca tus cursadas, valida seriación y créditos, usa el auto-armador, guarda 3 horarios y obtén tu orden de prioridad SEGA.</p>
+          </a>
+          <a class="card info" href="calendario.html">
+            <h3>Calendario UACH</h3>
+            <p>Fechas oficiales del ciclo, cuentas regresivas a parciales, bajas e inscripciones, con exportación directa en .ics.</p>
           </a>
           <a class="card info" href="evaluacion.html">
             <h3>Evaluación docente oficial</h3>
-            <p>Reportes oficiales de los periodos de 2025 indexados por docente, con promedio, número de encuestas y acceso directo al PDF.</p>
+            <p>Reportes oficiales de 2025 indexados por docente, con promedio semafórico, comparativa entre periodos y enlace al simulador.</p>
+          </a>
+          <a class="card info" href="materia.html">
+            <h3>Materias y guías por parcial</h3>
+            <p>Las 58 materias del plan 2024 con descripción, temario, programa completo y guías interactivas de estudio.</p>
           </a>
           <a class="card info" href="carrera.html">
-            <h3>Carrera y programas</h3>
-            <p>Datos del plan de estudios, mapa curricular y programas académicos completos de cada materia.</p>
+            <h3>Carrera y mapa de seriación</h3>
+            <p>Plan de estudios, mapa curricular oficial y ruta crítica interactiva para ver qué materias desbloquea cada asignatura.</p>
           </a>
         </div>
       </section>
 
       <section class="home-sec">
-        <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas</a></div>
+        <div class="sec-title"><h2>Materias con guías</h2><a class="lnk-ico" href="materia.html">Ver todas</a></div>
         <div class="grid" id="lista"></div>
       </section>
     </div>
   </div>
 </div>
-<script src="js/data.js?v=6"></script>
-<script src="js/perfiles.js?v=6"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/store.js?v=1"></script>
+<script src="js/perfiles.js?v=8"></script>
+<script src="js/oferta-horarios.js?v=1"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>
