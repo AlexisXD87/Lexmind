@@ -512,8 +512,8 @@
   if (page === "carrera") {
     $("#carreras").innerHTML = D.carreras.map(function (c) {
       return c.activa
-        ? '<a class="ed-row" href="materia.html"><div><strong>' + esc(c.nombre) + '</strong></div><span class="tag ok">Disponible</span></a>'
-        : '<div class="ed-row static mute-cr"><div><strong>' + esc(c.nombre) + '</strong></div><span class="tag mute">Sin contenido</span></div>';
+        ? '<a class="card cr on-cr" href="materia.html"><strong>' + esc(c.nombre) + '</strong><span class="tag ok">Disponible</span></a>'
+        : '<div class="card cr mute-cr"><strong>' + esc(c.nombre) + '</strong><span class="tag mute">Sin contenido</span></div>';
     }).join("");
     var c = D.carrera;
     $("#ficha").innerHTML =
