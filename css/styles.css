@@ -1128,13 +1128,25 @@ body.menu-open{overflow:hidden}
 }
 .sim-tab:hover{background:var(--mute);color:var(--text)}
 .sim-tab.on{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 32%,transparent);color:var(--accent)}
+.sim-tab.locked{opacity:.52;cursor:not-allowed}
+.sim-tab.locked:hover{background:transparent;color:var(--text2)}
+.sim-lock{font-size:.7rem !important;font-weight:700;opacity:.75}
 .sim-step-n{
   width:20px;height:20px;border-radius:999px;display:grid;place-items:center;
   font-size:.74rem;font-weight:800;background:var(--mute);color:var(--text2);
 }
 .sim-tab.on .sim-step-n{background:var(--accent);color:#fff}
+.sim-tab.done .sim-step-n{background:var(--okbg);color:var(--ok)}
 :root[data-theme="dark"] .sim-tab.on .sim-step-n{color:#0A0E1A}
 .sim-tab small{font-size:.76rem;font-weight:700;opacity:.75}
+.sim-app .chip.on{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+
+/* Barra inferior de avance entre pasos */
+.sim-step-footer{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);
+}
+.sim-step-hint{font-size:.84rem;color:var(--text2);flex:1 1 260px}
 .sim-progress-pill{
   display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
   background:var(--mute);font-size:.82rem;color:var(--text2);
@@ -1364,37 +1376,50 @@ body.menu-open{overflow:hidden}
 }
 .sim-rm-btn:hover{border-color:var(--sim-danger);background:var(--sim-danger-bg);color:var(--sim-danger)}
 
-/* Paso 3: Prioridad SEGA y exportación */
-.sim-ex-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.sim-ex-row h2,.sim-prio-top h2,.sim-comp-sec h2{font-size:1.05rem;margin:0 0 2px}
-.sim-ex-btns{display:flex;flex-wrap:wrap;gap:8px}
+/* Paso 3: Recomendación global SEGA */
+.sim-prio-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 16px}
+.sim-prio-top{flex:1 1 380px}
+.sim-prio-top h2,.sim-comp-top h2{font-size:1.08rem;margin:0 0 3px}
+.sim-global-actions{display:flex;flex-wrap:wrap;gap:8px;flex:none}
 .sim-file-btn{cursor:pointer}
 
-.sim-prio-sec{display:flex;flex-direction:column;gap:12px}
-.sim-prio-list{display:flex;flex-direction:column;gap:9px}
+.sim-prio-sec{display:flex;flex-direction:column;gap:14px}
+.sim-prio-list{display:flex;flex-direction:column;gap:11px}
 .sim-prio-card{
-  display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:start;
-  padding:13px 15px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--accent);
+  display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:14px;align-items:start;
+  padding:15px 16px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--accent);
   background:var(--bg);
 }
 .sim-prio-card.critica{border-left-color:var(--sim-danger)}
 .sim-prio-card.alta{border-left-color:var(--c3)}
 .sim-prio-card.done{opacity:.54}
-.sim-prio-rank{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
-.sim-rank-num{font-size:1.15rem;font-weight:800;color:var(--text);line-height:1.1}
-.sim-rank-lbl{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.sim-prio-rank{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center}
+.sim-rank-num{font-size:1.2rem;font-weight:800;color:var(--text);line-height:1.1}
+.sim-rank-score{font-size:.7rem;font-weight:700;color:var(--text3)}
+.sim-rank-lbl{font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);line-height:1.2;margin-top:2px}
 .sim-rank-lbl.critica{color:var(--sim-danger)}
 .sim-rank-lbl.alta{color:var(--sim-warn)}
 .sim-prio-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:3px}
-.sim-prio-head h3{font-size:.95rem;margin:0;color:var(--text)}
-.sim-prio-prof{font-size:.82rem;color:var(--text2);margin:0 0 7px}
-.sim-prio-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.sim-prio-chips span{
-  font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;
-  background:var(--card);border:1px solid var(--line);color:var(--text2);
+.sim-prio-head h3{font-size:.98rem;margin:0;color:var(--text)}
+.sim-prio-prof{font-size:.83rem;color:var(--text2);margin:0 0 8px}
+.sim-prio-prof strong{color:var(--text)}
+.sim-plan-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.sim-plan-tag{
+  font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:7px;
+  background:var(--tint);color:var(--accent);
 }
-.sim-backup{font-size:.79rem;color:var(--text2);line-height:1.45}
+.sim-why-box{
+  padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  margin-bottom:8px;
+}
+.sim-why-box small{
+  display:block;font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--text3);margin-bottom:5px;
+}
+.sim-why-list{margin:0 0 0 16px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--text);line-height:1.48}
+.sim-backup{font-size:.8rem;color:var(--text2);line-height:1.48}
 .sim-backup strong{color:var(--text)}
+.sim-backup em{font-style:normal;color:var(--accent);font-weight:600}
 .sim-prio-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .sim-check-sega{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--text2);cursor:pointer}
 .sim-check-sega input{width:15px;height:15px;accent-color:var(--ok)}
