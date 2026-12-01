@@ -783,6 +783,21 @@ a.ed-row:hover h3,a.ed-row:hover strong{color:var(--accent)}
 .ed-row.mute-cr strong{color:var(--text2);font-weight:600}
 .ed-go{color:var(--accent);font-weight:700;font-size:.9rem;white-space:nowrap;flex:none}
 
+/* Ficha compacta de Carrera (sin espacio desperdiciado) */
+.ficha-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:18px 22px;border-bottom:1px solid var(--line);
+}
+.ficha-head h2{font-size:1.1rem}
+.ficha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.fg-item{
+  padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:4px;
+}
+.fg-item small{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.fg-item strong{font-size:1rem;color:var(--text);line-height:1.3}
+.fg-item .lnk{font-size:.92rem}
+
 /* Objetos dentro de card unificada en programa.html */
 .obj-item{padding:20px 0;border-top:1px solid var(--line)}
 .obj-item:first-of-type{border-top:0;padding-top:6px}

@@ -517,11 +517,13 @@
     }).join("");
     var c = D.carrera;
     $("#ficha").innerHTML =
-      "<dt>Grado</dt><dd>" + esc(c.grado) + "</dd><dt>Plan de estudios</dt><dd>" + esc(c.plan) + "</dd>" +
-      "<dt>Duración</dt><dd>" + c.semestres + " semestres</dd><dt>Créditos</dt><dd>" + c.creditos + "</dd>" +
-      "<dt>Materias</dt><dd>" + c.materias + "</dd>" +
-      '<dt>Mapa curricular oficial</dt><dd><a class="lnk" href="' + esc(c.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">Abrir mapa curricular (PDF)</a></dd>' +
-      '<dt>Horarios de reingreso</dt><dd><a class="lnk" href="horarios.html">Consultar oferta académica y salones</a></dd>';
+      '<div class="fg-item"><small>Grado</small><strong>' + esc(c.grado) + "</strong></div>" +
+      '<div class="fg-item"><small>Plan de estudios</small><strong>' + esc(c.plan) + "</strong></div>" +
+      '<div class="fg-item"><small>Duración</small><strong>' + c.semestres + " semestres</strong></div>" +
+      '<div class="fg-item"><small>Créditos</small><strong>' + c.creditos + "</strong></div>" +
+      '<div class="fg-item"><small>Materias</small><strong>' + c.materias + "</strong></div>" +
+      '<div class="fg-item fg-link"><small>Mapa curricular</small><a class="lnk" href="' + esc(c.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">Abrir PDF oficial ↗</a></div>' +
+      '<div class="fg-item fg-link"><small>Horarios de reingreso</small><a class="lnk" href="horarios.html">Consultar oferta y salones →</a></div>';
   }
 
   /* ---------- Horarios de reingreso ---------- */
