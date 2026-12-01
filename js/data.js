@@ -1,36 +1,51 @@
 /* Datos del sitio. Fuente del plan: uach.mx · Plan de Estudios Contador Público (2024).
-   Para activar una materia o agregar un parcial, edita solo el bloque "activas". */
+   Por motivos legales y de derechos de autor, no se alojan PDFs de la UACH en el repositorio:
+   todos los documentos oficiales redirigen a los servidores oficiales de la universidad. */
 window.LEX = {
   /* Milisegundos que se muestra el esqueleto al abrir cada apartado (0 para quitarlo) */
   demora: 700,
 
+  /* Genera dinámicamente la URL oficial de la carta descriptiva (cdn.uach.mx) */
+  buildSubjectPdfUrl: function (career, subjectCode) {
+    var faculty = String(career.faculty).trim().toLowerCase();
+    var code = String(subjectCode).trim().toUpperCase();
+    return "https://cdn.uach.mx/pe/" + career.planYear + "/" + faculty + "/" + career.uachCareerId + "/" + code + ".pdf";
+  },
+
   carrera: {
+    id: "fca-cp-2024",
     nombre: "Contador Público",
     grado: "Licenciatura",
+    faculty: "fca",
+    planYear: 2024,
+    uachCareerId: "1325",
     plan: "Mapa curricular 2024",
     semestres: 9,
     creditos: 341,
     materias: 58,
-    pdf: "assets/mapa-curricular/fca-cp-2024.pdf"
+    curriculumMapUrl: "https://uach.mx/assets/media/publications/2024/9/8130_licenciatura-como-contador-publico/fca-cp-2024.pdf",
+    schedulesPageUrl: "https://uach.mx/fca/reingreso-de-licenciatura/",
+    currentSchedulePdfUrl: "https://uach.mx/assets/media/publications/2023/6/5902_reingreso-de-licenciatura/Grupo_Reingreso_PRESENCIAL_A-D-26.pdf",
+    currentScheduleLabel: "Semestre Ago–Dic 2026 (Presencial)"
   },
 
-  /* Pregrado de la FCA. Solo Contador Público tiene plan y guías cargados. */
+  /* Pregrado de la FCA (catálogo con IDs conocidos del Plan 2024). Solo Contador Público tiene plan y guías cargados. */
   carreras: [
-    { nombre: "Contador Público", activa: true },
-    { nombre: "Licenciatura en Administración de Empresas" },
-    { nombre: "Licenciatura en Administración Financiera" },
-    { nombre: "Licenciatura en Administración y Gestión Pública" },
-    { nombre: "Licenciatura en Inteligencia de Negocios" },
-    { nombre: "Licenciatura en Negocios Internacionales" }
+    { id: "fca-cp-2024", nombre: "Contador Público", faculty: "fca", planYear: 2024, uachCareerId: "1325", activa: true },
+    { id: "fca-lae-2024", nombre: "Licenciatura en Administración de Empresas", faculty: "fca", planYear: 2024, uachCareerId: "1326" },
+    { nombre: "Licenciatura en Administración Financiera", faculty: "fca", planYear: 2024 },
+    { nombre: "Licenciatura en Administración y Gestión Pública", faculty: "fca", planYear: 2024 },
+    { id: "fca-in-2024", nombre: "Licenciatura en Inteligencia de Negocios", faculty: "fca", planYear: 2024, uachCareerId: "1322" },
+    { id: "fca-ni-2024", nombre: "Licenciatura en Negocios Internacionales", faculty: "fca", planYear: 2024, uachCareerId: "1351" }
   ],
 
-  /* Evaluación docente oficial (PDF indexados; los archivos van en assets/evaluacion-docente/) */
+  /* Evaluación docente oficial (enlaces directos a Transparencia UACH) */
   evaluacion: {
     fuente: "Sistema Integral de Evaluación a la Docencia por Competencias, UACH",
     unidad: "Facultad de Contaduría y Administración",
     periodos: [
-      { id: "ej", nombre: "Enero – Junio 2025", ciclo: "2025-SEM-ENE/JUN", impresion: "24 de noviembre de 2025", pdf: "assets/evaluacion-docente/ene_jun_2025.pdf" },
-      { id: "ad", nombre: "Agosto – Diciembre 2025", ciclo: "2025-SEM-AGO/DIC", impresion: "27 de enero de 2026", pdf: "assets/evaluacion-docente/ago_dic_2025.pdf" }
+      { id: "ej", nombre: "Enero – Junio 2025", ciclo: "2025-SEM-ENE/JUN", impresion: "24 de noviembre de 2025", pdf: "https://transparencia.uach.mx/evaluaciondoc/conta/ene_jun_2025.pdf" },
+      { id: "ad", nombre: "Agosto – Diciembre 2025", ciclo: "2025-SEM-AGO/DIC", impresion: "27 de enero de 2026", pdf: "https://transparencia.uach.mx/evaluaciondoc/conta/ago_dic_2025.pdf" }
     ]
   },
 
@@ -87,7 +102,7 @@ window.LEX = {
     ]}
   ],
 
-  /* Estructura de carpetas: guias/<sem>/<slug>/programa/<CLAVE>.pdf (pdf:false = aun sin programa) */
+  /* Mapa de slug y disponibilidad de programa oficial en cdn.uach.mx (sin URLs hardcodeadas) */
   estructura: {
     "CD-24": { sem: "semestre-1", slug: "cultura-digital", pdf: true },
     "EAC103": { sem: "semestre-1", slug: "contabilidad-i", pdf: true },
@@ -149,10 +164,10 @@ window.LEX = {
     "CPO906": { sem: "optativas", slug: "normas-internacionales-de-informacion-financiera", pdf: false }
   },
 
-  /* Materias con guías publicadas (clave → datos) */
+  /* Materias con guías interactivas propias publicadas (clave → datos) */
   activas: {
     EAC313: { slug: "derecho-mercantil", ruta: "guias/semestre-3/derecho-mercantil/",
-              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }], programa: "programa/EAC313.pdf",
+              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }],
               descripcion: "Introduce el marco jurídico mercantil que regula a las empresas y sus operaciones: desde los actos de comercio y las sociedades hasta los títulos de crédito y las operaciones bancarias. Busca que el estudiante aplique estas disposiciones en la práctica profesional.",
               competencias: [
                 { t: "P1. Marco Legal de las Organizaciones", d: "Interpreta y aplica las disposiciones legales atribuibles a las organizaciones, tanto para su creación como para su operación, contribuyendo al logro de sus objetivos." },
@@ -161,22 +176,22 @@ window.LEX = {
               unidades: ["Aspectos generales del derecho mercantil", "La empresa y los auxiliares mercantiles", "Generalidades y constitución de las sociedades mercantiles", "Sociedades mercantiles", "Sociedad anónima", "Fusión y disolución de sociedades mercantiles", "Contratos y obligaciones mercantiles", "Títulos de crédito: letra de cambio, pagaré y cheque", "El sistema financiero mexicano y la función bancaria", "Operaciones bancarias pasivas: el depósito bancario", "Operaciones de crédito bancarias activas: apertura de crédito, habilitación o avío y refaccionario", "Operaciones de crédito bancarias activas: crédito documentario y descuento", "Operaciones de crédito de doble efecto: cuenta corriente y reporto", "Servicios bancarios: el fideicomiso"],
               area: "derecho",
               recursos: [
-                { t: "Código de Comercio", u: "http://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf" },
-                { t: "Ley General de Sociedades Mercantiles", u: "http://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf" }
+                { t: "Código de Comercio", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf" },
+                { t: "Ley General de Sociedades Mercantiles", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf" }
               ],
               foto: { id: "photo-1767972159871-b9f5d320be2b", autor: "Sasun Bughdaryan" } },
     I301:   { slug: "ingles-3", ruta: "guias/semestre-3/ingles-3/",
-              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }], programa: "programa/I301.pdf",
+              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }],
               descripcion: "Materia teórico-práctica basada en el Marco Común Europeo de Referencia. Busca alcanzar un nivel A2+/B1: comprender textos sencillos, expresarse en situaciones cotidianas y comunicarse en un entorno internacional.",
               competencias: [
-                { t: "Excelencia y Desarrollo Humano", d: "Desarrollo humano integral, identidades personales y profesionales, diversidad y equidad, pensamiento crítico, creativo y emprendedor." },
-                { t: "Transformación Digital", d: "Herramientas y habilidades digitales y éticas, colaboración digital, pensamiento crítico, creatividad e innovación digital y autodesarrollo profesional." }
+                { t: "B1. Excelencia y Desarrollo Humano", d: "Desarrollo humano integral, identidades personales y profesionales, diversidad y equidad, pensamiento crítico, creativo y emprendedor." },
+                { t: "B4. Transformación Digital", d: "Herramientas y habilidades digitales y éticas, colaboración digital, pensamiento crítico, creatividad e innovación digital y autodesarrollo profesional." }
               ],
               unidades: ["Unidad A: adjetivos comparativos y superlativos, as… as, futuro con will y going to", "Unidad B: pasado simple, verbos modales, voz pasiva, used to y would, presente perfecto, condicionales cero y primero"],
               area: "idiomas",
               foto: { id: "photo-1543109740-4bdb38fda756", autor: "Ivan Shilov" } },
     EAC414: { slug: "desarrollo-de-habilidades-gerenciales", ruta: "guias/semestre-4/desarrollo-de-habilidades-gerenciales/",
-              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }], programa: "programa/EAC414.pdf",
+              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }],
               descripcion: "Forma competencias de liderazgo, toma de decisiones, comunicación organizacional y resolución de conflictos para gestionar equipos y procesos en contextos reales, combinando teoría con dinámicas, análisis de casos y simulaciones.",
               competencias: [
                 { t: "P4. Creatividad, Innovación y Gestión" },
