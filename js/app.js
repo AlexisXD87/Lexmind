@@ -487,7 +487,7 @@
         "<p>" + plural(m.guias.length, "guía disponible", "guías disponibles") + "</p></div></a>";
     }).join("");
     var k = function (lbl, n, sub, col) {
-      return '<div class="kpi" style="--k:' + col + '"><small>' + lbl + '</small><b data-count="' + n + '">0</b><span>' + sub + "</span></div>";
+      return '<div class="card kpi" style="--k:' + col + '"><small>' + lbl + '</small><b data-count="' + n + '">0</b><span>' + sub + "</span></div>";
     };
     $("#kpis").innerHTML =
       k("Materias con guías", act.length, "de " + D.materias.length + " del plan 2024", "var(--accent)") +

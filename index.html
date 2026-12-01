@@ -9,7 +9,7 @@
 <script>try{var t=localStorage.getItem("lx-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=2">
+<link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body data-page="home">
 <div class="app">
@@ -22,74 +22,58 @@
             <h2>Guías de estudio y consulta académica para Contador Público</h2>
             <p class="ed-sub">Plan 2024 · Facultad de Contaduría y Administración, UACH</p>
           </div>
-          <a class="btn btn-primary btn-sm" href="materia.html">Explorar materias</a>
+          <a class="btn btn-primary btn-sm" href="materia.html">Ver materias</a>
         </div>
-        <div class="card uni-panel">
-          <div class="kpi-strip" id="kpis"></div>
-          <div class="charts-strip">
-            <div class="chart-col">
-              <h3>Cobertura de guías</h3>
-              <p class="sub">Materias del plan 2024 con guías publicadas</p>
-              <div class="cov" id="cov"></div>
-            </div>
-            <div class="chart-col">
-              <h3>Materias por semestre</h3>
-              <p class="sub">Número de materias; en color, las que ya tienen guías</p>
-              <div class="bars" id="bars"></div>
-            </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="charts">
+          <div class="card">
+            <h3>Cobertura de guías</h3>
+            <p class="sub">Materias del plan 2024 con guías publicadas</p>
+            <div class="cov" id="cov"></div>
+          </div>
+          <div class="card">
+            <h3>Materias por semestre</h3>
+            <p class="sub">Número de materias; en color, las que ya tienen guías</p>
+            <div class="bars" id="bars"></div>
           </div>
         </div>
       </section>
 
       <section class="home-sec">
         <div class="sec-title"><h2>Qué incluye</h2></div>
-        <div class="card list-card">
-          <a class="ed-row" href="materia.html">
-            <div>
-              <h3>Materias por semestre</h3>
-              <p>Las 58 materias del plan 2024 organizadas por semestre, con filtro por nombre o clave y su programa completo.</p>
-            </div>
-            <span class="ed-go" aria-hidden="true">→</span>
+        <div class="info-grid">
+          <a class="card info" href="materia.html">
+            <h3>Materias por semestre</h3>
+            <p>Las 58 materias del plan 2024 organizadas por semestre, con filtro por nombre o clave. Cada materia con contenido tiene su propia portada.</p>
           </a>
-          <div class="ed-row static">
-            <div>
-              <h3>Guías interactivas por parcial</h3>
-              <p>Tarjetas de repaso, simuladores de examen, mapas visuales, ejercicios prácticos y visor de diapositivas.</p>
-            </div>
+          <div class="card info">
+            <h3>Guías interactivas por parcial</h3>
+            <p>Tarjetas de repaso, simuladores de examen, mapas visuales, ejercicios prácticos y visor de diapositivas, según la materia.</p>
           </div>
-          <a class="ed-row" href="horarios.html">
-            <div>
-              <h3>Horarios de reingreso</h3>
-              <p>Oferta académica de la FCA UACH: grupos, materias, horarios, salones y docentes por semestre.</p>
-            </div>
-            <span class="ed-go" aria-hidden="true">→</span>
+          <a class="card info" href="horarios.html">
+            <h3>Horarios de reingreso</h3>
+            <p>Acceso directo a la oferta académica oficial de la FCA UACH: grupos, materias, horarios, salones y docentes por semestre.</p>
           </a>
-          <a class="ed-row" href="evaluacion.html">
-            <div>
-              <h3>Evaluación docente</h3>
-              <p>Reportes de 2025 indexados por profesor, con promedio, número de encuestas y acceso directo al reporte PDF.</p>
-            </div>
-            <span class="ed-go" aria-hidden="true">→</span>
+          <a class="card info" href="evaluacion.html">
+            <h3>Evaluación docente oficial</h3>
+            <p>Reportes oficiales de los periodos de 2025 indexados por docente, con promedio, número de encuestas y acceso directo al PDF.</p>
           </a>
-          <a class="ed-row" href="carrera.html">
-            <div>
-              <h3>Carrera y programas</h3>
-              <p>Datos del plan de estudios, mapa curricular y programas académicos detallados de cada materia.</p>
-            </div>
-            <span class="ed-go" aria-hidden="true">→</span>
+          <a class="card info" href="carrera.html">
+            <h3>Carrera y programas</h3>
+            <p>Datos del plan de estudios, mapa curricular y programas académicos completos de cada materia.</p>
           </a>
         </div>
       </section>
 
       <section class="home-sec">
-        <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas →</a></div>
+        <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas</a></div>
         <div class="grid" id="lista"></div>
       </section>
     </div>
   </div>
 </div>
-<script src="js/data.js?v=2"></script>
-<script src="js/perfiles.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/perfiles.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
