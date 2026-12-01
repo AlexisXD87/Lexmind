@@ -16,48 +16,22 @@
   <aside class="side" id="side"></aside>
   <div class="main">
     <div class="content">
-      <section class="banner">
-        <h2>Guías de estudio y consulta académica para Contador Público</h2>
-        <p>Repositorio de la Facultad de Contaduría y Administración de la UACH con guías por parcial, programas oficiales y evaluación docente en un solo lugar.</p>
-        <a class="btn btn-light" href="materia.html">Ver materias</a>
-      </section>
-
-      <section class="home-sec">
-        <div class="sec-title"><h2>Qué incluye</h2></div>
-        <div class="info-grid">
-          <a class="card info" href="materia.html">
-            <h3>Materias por semestre</h3>
-            <p>Las 58 materias del plan 2024 organizadas por semestre, con filtro por nombre o clave. Cada materia con contenido tiene su propia portada.</p>
-          </a>
-          <div class="card info">
-            <h3>Guías interactivas por parcial</h3>
-            <p>Tarjetas de repaso, simuladores de examen, mapas visuales, ejercicios prácticos y visor de diapositivas, según la materia.</p>
+      <section class="home-sec home-lead">
+        <div class="ed-head">
+          <div>
+            <h2>Guías de estudio y consulta académica para Contador Público</h2>
+            <p class="ed-sub">Plan 2024 · Facultad de Contaduría y Administración, UACH</p>
           </div>
-          <a class="card info" href="horarios.html">
-            <h3>Horarios de reingreso</h3>
-            <p>Acceso directo a la oferta académica oficial de la FCA UACH: grupos, materias, horarios, salones y docentes por semestre.</p>
-          </a>
-          <a class="card info" href="evaluacion.html">
-            <h3>Evaluación docente oficial</h3>
-            <p>Reportes oficiales de los periodos de 2025 indexados por docente, con promedio, número de encuestas y enlace directo a Transparencia UACH.</p>
-          </a>
-          <a class="card info" href="carrera.html">
-            <h3>Carrera y programas</h3>
-            <p>Datos del plan de estudios, mapa curricular y programas académicos completos de cada materia.</p>
-          </a>
+          <a class="btn btn-primary btn-sm" href="materia.html">Explorar materias</a>
         </div>
-      </section>
-
-      <section class="home-sec">
-        <div class="sec-title"><h2>Estado del contenido</h2></div>
         <div class="kpis" id="kpis"></div>
         <div class="charts">
-          <div class="card">
+          <div class="chart-col">
             <h3>Cobertura de guías</h3>
             <p class="sub">Materias del plan 2024 con guías publicadas</p>
             <div class="cov" id="cov"></div>
           </div>
-          <div class="card">
+          <div class="chart-col">
             <h3>Materias por semestre</h3>
             <p class="sub">Número de materias; en color, las que ya tienen guías</p>
             <div class="bars" id="bars"></div>
@@ -65,19 +39,49 @@
         </div>
       </section>
 
-      <section class="home-sec">
-        <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas</a></div>
-        <div class="grid" id="lista"></div>
+      <section class="home-sec ed-sec">
+        <div class="sec-title"><h2>Qué incluye</h2></div>
+        <div class="ed-list">
+          <a class="ed-row" href="materia.html">
+            <div>
+              <h3>Materias por semestre</h3>
+              <p>Las 58 materias del plan 2024 organizadas por semestre, con filtro por nombre o clave y su programa completo.</p>
+            </div>
+            <span class="ed-go" aria-hidden="true">→</span>
+          </a>
+          <div class="ed-row static">
+            <div>
+              <h3>Guías interactivas por parcial</h3>
+              <p>Tarjetas de repaso, simuladores de examen, mapas visuales, ejercicios prácticos y visor de diapositivas.</p>
+            </div>
+          </div>
+          <a class="ed-row" href="horarios.html">
+            <div>
+              <h3>Horarios de reingreso</h3>
+              <p>Oferta académica de la FCA UACH: grupos, materias, horarios, salones y docentes por semestre.</p>
+            </div>
+            <span class="ed-go" aria-hidden="true">→</span>
+          </a>
+          <a class="ed-row" href="evaluacion.html">
+            <div>
+              <h3>Evaluación docente</h3>
+              <p>Reportes de 2025 indexados por profesor, con promedio, número de encuestas y acceso directo al reporte PDF.</p>
+            </div>
+            <span class="ed-go" aria-hidden="true">→</span>
+          </a>
+          <a class="ed-row" href="carrera.html">
+            <div>
+              <h3>Carrera y programas</h3>
+              <p>Datos del plan de estudios, mapa curricular y programas académicos detallados de cada materia.</p>
+            </div>
+            <span class="ed-go" aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
 
-      <section class="home-sec">
-        <div class="sec-title"><h2>Cómo se usa</h2></div>
-        <ol class="card steps">
-          <li><span><strong>Ubica tu materia.</strong> Usa las tarjetas de Materia, el árbol de la carrera o el buscador (Ctrl + K, o la tecla /).</span></li>
-          <li><span><strong>Abre su portada.</strong> Ahí están de qué trata, las competencias, el temario de evaluación por parcial y el programa oficial.</span></li>
-          <li><span><strong>Estudia la guía.</strong> Se abre dentro del sitio o en una pestaña nueva.</span></li>
-          <li><span><strong>Consulta la evaluación docente</strong> cuando necesites conocer el promedio de un profesor por periodo.</span></li>
-        </ol>
+      <section class="home-sec ed-sec">
+        <div class="sec-title"><h2>Materias con guías</h2><a href="materia.html">Ver todas →</a></div>
+        <div class="grid" id="lista"></div>
       </section>
     </div>
   </div>

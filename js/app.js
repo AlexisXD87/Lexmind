@@ -153,7 +153,10 @@
   var side = $("#side");
   if (side) {
     side.innerHTML =
-      '<a class="brand" href="index.html" aria-label="LexMind, inicio"><img class="brand-iso" src="assets/img/isotipo.svg" alt=""><img class="brand-logo on-dark" src="assets/img/logo.svg" alt="LexMind"><img class="brand-logo on-light" src="assets/img/logo-dark.svg" alt="LexMind"></a>' +
+      '<div class="side-head">' +
+        '<a class="brand" href="index.html" aria-label="LexMind, inicio"><img class="brand-iso" src="assets/img/isotipo.svg" alt=""><img class="brand-logo on-dark" src="assets/img/logo.svg" alt="LexMind"><img class="brand-logo on-light" src="assets/img/logo-dark.svg" alt="LexMind"></a>' +
+        '<button type="button" class="icon-btn side-x" id="menu-close" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      "</div>" +
       '<div class="side-scroll"><div class="sec-label">Principal</div>' +
       '<nav class="nav" aria-label="Principal">' + navItem("home", "index.html", "Inicio") + "</nav>" +
       '<div class="sec-label">Consulta</div><nav class="nav" aria-label="Consulta">' +
@@ -174,6 +177,31 @@
       var on = $("a.on", tree);
       if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
     }
+    var sideBg = document.createElement("div");
+    sideBg.className = "side-bg";
+    sideBg.hidden = true;
+    document.body.appendChild(sideBg);
+    var cerrarMenu = function () {
+      side.classList.remove("open");
+      sideBg.hidden = true;
+      document.body.classList.remove("menu-open");
+      var mb = $("#menu-open");
+      if (mb) mb.setAttribute("aria-expanded", "false");
+    };
+    var abrirMenu = function () {
+      side.classList.add("open");
+      sideBg.hidden = false;
+      document.body.classList.add("menu-open");
+      var mb = $("#menu-open");
+      if (mb) mb.setAttribute("aria-expanded", "true");
+    };
+    sideBg.addEventListener("click", cerrarMenu);
+    var xBtn = $("#menu-close");
+    if (xBtn) xBtn.addEventListener("click", cerrarMenu);
+    side.addEventListener("click", function (e) {
+      if (e.target.closest("a")) cerrarMenu();
+    });
+    window.__lexMenu = { open: abrirMenu, close: cerrarMenu };
   }
 
   /* ---------- Barra superior: cambia según la sección ---------- */
@@ -217,12 +245,30 @@
   }
   var main = $(".main");
   if (main) {
+    var mob = document.createElement("div");
+    mob.className = "mob-bar";
+    mob.innerHTML =
+      '<button type="button" class="icon-btn" id="menu-open" aria-label="Abrir menú" aria-expanded="false">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+      "</button>" +
+      '<a class="mob-brand" href="index.html" aria-label="LexMind, inicio">' +
+        '<img class="brand-iso" src="assets/img/isotipo.svg" alt="">' +
+        '<img class="brand-logo on-dark" src="assets/img/logo.svg" alt="LexMind">' +
+        '<img class="brand-logo on-light" src="assets/img/logo-dark.svg" alt="LexMind">' +
+      "</a>" +
+      '<button type="button" class="icon-btn" id="mob-search" aria-label="Buscar">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      "</button>";
+
     var top = document.createElement("header");
     top.className = "top";
     top.innerHTML = '<div class="top-t"><h1>' + esc(cab.t) + "</h1>" + (cab.s ? "<p>" + esc(cab.s) + "</p>" : "") + "</div>" +
       '<div class="top-a">' + (cab.chip ? '<span class="pill' + (cab.chip === "Sin guías aún" ? " n" : "") + '">' + esc(cab.chip) + "</span>" : "") + (cab.acc || "") +
-      '<button type="button" class="sbtn" id="pal-open"><span class="sbtn-t">Buscar</span><kbd>Ctrl K</kbd></button></div>';
+      '<button type="button" class="sbtn" id="pal-open"><svg class="sbtn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sbtn-t">Buscar</span><kbd>Ctrl K</kbd></button></div>';
     main.insertBefore(top, main.firstChild);
+    main.insertBefore(mob, top);
+    var mOpen = $("#menu-open");
+    if (mOpen && window.__lexMenu) mOpen.addEventListener("click", window.__lexMenu.open);
   }
 
   /* ---------- Buscador global ---------- */
@@ -301,8 +347,11 @@
   var cerrarPal = function () { if (pal) pal.hidden = true; };
   var openBtn = $("#pal-open");
   if (openBtn) openBtn.addEventListener("click", abrirPal);
+  var mobSearch = $("#mob-search");
+  if (mobSearch) mobSearch.addEventListener("click", abrirPal);
   document.addEventListener("keydown", function (e) {
     var enCampo = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "");
+    if (e.key === "Escape" && window.__lexMenu) window.__lexMenu.close();
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); abrirPal(); return; }
     if (e.key === "/" && !enCampo && !(pal && !pal.hidden)) { e.preventDefault(); abrirPal(); return; }
     if (!pal || pal.hidden) return;
@@ -334,14 +383,40 @@
     };
     requestAnimationFrame(paso);
   };
+  var animarCascada = function (els, inicio) {
+    var base = inicio || 0;
+    els.forEach(function (el, k) {
+      el.setAttribute("data-i", "");
+      el.style.setProperty("--i", Math.min(base + k, 14));
+    });
+  };
   var revelar = function () {
     if (!content || !estado.t || !estado.d || content.classList.contains("shown")) return;
     var s = $("#skel"); if (s) s.remove();
     content.classList.add("shown");
-    $$(".content > *").forEach(function (el, k) { el.setAttribute("data-i", Math.min(k, 8)); });
-    $$(".content .grid, .content .info-grid, .content .mini-grid, .content .kpis, .content .charts, .content .two, .content .cr-grid").forEach(function (g) {
-      Array.prototype.forEach.call(g.children, function (c, n) { c.setAttribute("data-i", Math.min(n + 1, 12)); });
+    var idx = 0;
+    var marcarEl = function (el) {
+      if (!el || el.nodeType !== 1 || el.hidden) return;
+      el.setAttribute("data-i", "");
+      el.style.setProperty("--i", Math.min(idx++, 14));
+    };
+    var grupos = ".grid, .info-grid, .mini-grid, .kpis, .charts, .two, .cr-grid, .ed-list, .ed-split, .prog-meta, .dlist";
+    var topNodes = Array.prototype.slice.call(content.children);
+    if (topNodes.length === 1 && topNodes[0].classList.contains("pv")) {
+      topNodes = Array.prototype.slice.call(topNodes[0].children);
+    }
+    topNodes.forEach(function (el) {
+      if (el.matches && el.matches(grupos)) {
+        Array.prototype.forEach.call(el.children, marcarEl);
+      } else {
+        marcarEl(el);
+        $$(grupos, el).forEach(function (g) {
+          Array.prototype.forEach.call(g.children, marcarEl);
+        });
+      }
     });
+    var sf = $("#site-footer");
+    if (sf) marcarEl(sf);
     $$("[data-count]").forEach(contar);
     setTimeout(function () { $$(".cov,.bars").forEach(function (c) { c.classList.add("go"); }); $$(".ring").forEach(function (r) { r.style.setProperty("--p", r.dataset.p); }); }, 120);
     revisar();
@@ -417,7 +492,7 @@
         "<p>" + plural(m.guias.length, "guía disponible", "guías disponibles") + "</p></div></a>";
     }).join("");
     var k = function (lbl, n, sub, col) {
-      return '<div class="card kpi" style="--k:' + col + '"><small>' + lbl + '</small><b data-count="' + n + '">0</b><span>' + sub + "</span></div>";
+      return '<div class="kpi" style="--k:' + col + '"><small>' + lbl + '</small><b data-count="' + n + '">0</b><span>' + sub + "</span></div>";
     };
     $("#kpis").innerHTML =
       k("Materias con guías", act.length, "de " + D.materias.length + " del plan 2024", "var(--accent)") +
@@ -442,15 +517,15 @@
   if (page === "carrera") {
     $("#carreras").innerHTML = D.carreras.map(function (c) {
       return c.activa
-        ? '<a class="card cr on-cr" href="materia.html"><strong>' + esc(c.nombre) + '</strong><span class="tag ok">Disponible</span></a>'
-        : '<div class="card cr mute-cr"><strong>' + esc(c.nombre) + '</strong><span class="tag mute">Sin contenido</span></div>';
+        ? '<a class="ed-row" href="materia.html"><div><strong>' + esc(c.nombre) + '</strong></div><span class="tag ok">Disponible</span></a>'
+        : '<div class="ed-row static mute-cr"><div><strong>' + esc(c.nombre) + '</strong></div><span class="tag mute">Sin contenido</span></div>';
     }).join("");
     var c = D.carrera;
     $("#ficha").innerHTML =
       "<dt>Grado</dt><dd>" + esc(c.grado) + "</dd><dt>Plan de estudios</dt><dd>" + esc(c.plan) + "</dd>" +
       "<dt>Duración</dt><dd>" + c.semestres + " semestres</dd><dt>Créditos</dt><dd>" + c.creditos + "</dd>" +
       "<dt>Materias</dt><dd>" + c.materias + "</dd>" +
-      '<dt>Mapa curricular oficial</dt><dd><a class="lnk" href="' + esc(c.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">Abrir mapa curricular en uach.mx (PDF)</a></dd>' +
+      '<dt>Mapa curricular oficial</dt><dd><a class="lnk" href="' + esc(c.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">Abrir mapa curricular (PDF)</a></dd>' +
       '<dt>Horarios de reingreso</dt><dd><a class="lnk" href="horarios.html">Consultar oferta académica y salones</a></dd>';
   }
 
@@ -459,41 +534,43 @@
     var hv = $("#horarios-vista"), cH = D.carrera;
     if (hv) {
       hv.innerHTML =
-        '<section class="banner">' +
-          "<h2>Horarios de reingreso y oferta académica</h2>" +
-          "<p>Consulta los grupos, materias, horarios, salones y docentes disponibles para el periodo vigente en la FCA UACH.</p>" +
-          '<a class="btn btn-light" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Ir a horarios de reingreso</a>' +
+        '<section class="ed-sec first">' +
+          '<div class="ed-head">' +
+            '<div><h2>Horarios de reingreso y oferta académica</h2>' +
+            '<p class="ed-sub">Grupos, materias, horarios, salones y docentes disponibles para el periodo vigente en la FCA UACH.</p></div>' +
+            '<a class="btn btn-primary btn-sm" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Ir a horarios de reingreso</a>' +
+          "</div>" +
+          '<div class="ed-split">' +
+            '<article class="ed-col">' +
+              '<span class="tag ok">Enlace principal · Recomendado</span>' +
+              "<h3>Página oficial de reingreso (FCA)</h3>" +
+              "<p>La facultad publica y actualiza aquí los horarios de todas las modalidades (presencial y virtual) al inicio de cada semestre.</p>" +
+              '<div class="row"><a class="lnk" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal de reingreso →</a></div>' +
+            "</article>" +
+            (cH.currentSchedulePdfUrl
+              ? '<article class="ed-col">' +
+                  '<span class="tag mute">Acceso directo · Semestral</span>' +
+                  "<h3>PDF vigente: " + esc(cH.currentScheduleLabel || "Semestre en curso") + "</h3>" +
+                  "<p>Documento con grupos, salones y profesores en modalidad presencial. Cambia cada semestre; si deja de abrir, usa el portal principal.</p>" +
+                  '<div class="row"><a class="lnk" href="' + esc(cH.currentSchedulePdfUrl) + '" target="_blank" rel="noopener noreferrer">Abrir PDF de grupos →</a></div>' +
+                "</article>"
+              : "") +
+          "</div>" +
         "</section>" +
-        '<div class="two" style="margin-top:0;margin-bottom:20px">' +
-          '<article class="card block">' +
-            '<span class="tag ok" style="margin-bottom:10px">Enlace principal · Recomendado</span>' +
-            "<h2>Página oficial de reingreso (FCA)</h2>" +
-            "<p>La facultad publica y actualiza aquí los horarios de todas las modalidades (presencial y virtual) al inicio de cada semestre.</p>" +
-            '<div class="row" style="margin-top:16px"><a class="btn btn-primary btn-sm" href="' + esc(cH.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal de reingreso</a></div>' +
-          "</article>" +
-          (cH.currentSchedulePdfUrl
-            ? '<article class="card block">' +
-                '<span class="tag mute" style="margin-bottom:10px">Acceso directo · Actualización semestral</span>' +
-                "<h2>PDF vigente: " + esc(cH.currentScheduleLabel || "Semestre en curso") + "</h2>" +
-                "<p>Documento con grupos, salones y profesores en modalidad presencial. Cambia cada semestre; si deja de abrir, usa el portal principal.</p>" +
-                '<div class="row" style="margin-top:16px"><a class="btn btn-sm" href="' + esc(cH.currentSchedulePdfUrl) + '" target="_blank" rel="noopener noreferrer">Abrir PDF de grupos</a></div>' +
-              "</article>"
-            : "") +
-        "</div>" +
-        '<section class="home-sec">' +
+        '<section class="ed-sec">' +
           '<div class="sec-title"><h2>Herramientas útiles para armar tu horario</h2></div>' +
-          '<div class="info-grid">' +
-            '<a class="card info" href="evaluacion.html">' +
-              "<h3>Evaluación docente oficial</h3>" +
-              "<p>Busca por nombre o clave a los profesores que aparecen en el horario para conocer su promedio y número de encuestas.</p>" +
+          '<div class="ed-list">' +
+            '<a class="ed-row" href="evaluacion.html">' +
+              "<div><h3>Evaluación docente</h3><p>Busca por nombre o clave a los profesores que aparecen en el horario para conocer su promedio y encuestas.</p></div>" +
+              '<span class="ed-go" aria-hidden="true">→</span>' +
             "</a>" +
-            '<a class="card info" href="' + esc(cH.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              "<h3>Mapa curricular oficial (PDF)</h3>" +
-              "<p>Revisa la retícula completa de Contador Público (Plan 2024), créditos y seriación antes de seleccionar tus materias.</p>" +
+            '<a class="ed-row" href="' + esc(cH.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              "<div><h3>Mapa curricular oficial (PDF)</h3><p>Revisa la retícula completa de Contador Público (Plan 2024), créditos y seriación antes de seleccionar tus materias.</p></div>" +
+              '<span class="ed-go" aria-hidden="true">↗</span>' +
             "</a>" +
-            '<a class="card info" href="materia.html">' +
-              "<h3>Catálogo de materias</h3>" +
-              "<p>Explora la descripción, objetos de estudio, cronograma y programa completo de las 58 materias de la carrera.</p>" +
+            '<a class="ed-row" href="materia.html">' +
+              "<div><h3>Catálogo de materias</h3><p>Explora la descripción, objetos de estudio, cronograma y programa completo de las 58 materias de la carrera.</p></div>" +
+              '<span class="ed-go" aria-hidden="true">→</span>' +
             "</a>" +
           "</div>" +
         "</section>";
@@ -556,7 +633,7 @@
         "<h2>" + esc(cur.nombre) + '</h2><div class="hbtns">' + heroBtns + "</div></div>" +
         "</section>";
 
-      h += '<section class="card block uni warm dq">' +
+      h += '<section class="ed-block uni">' +
         '<div class="ub"><h2>Descripción</h2>' +
         (cur.descripcion ? "<p>" + esc(cur.descripcion) + "</p>" : '<p class="muted">La descripción de esta materia se agregará cuando se publique su programa oficial.</p>') + "</div>" +
         '<div class="ub"><h2>Competencias</h2>' +
@@ -571,33 +648,12 @@
           : '<p class="muted">Los objetos de estudio se agregarán cuando se publique el programa de esta materia.</p>') + "</div>" +
         "</section>";
 
-      h += '<div id="temario"><div class="sec-title"><h2>Guías de estudio</h2></div>' +
+      h += '<section class="ed-sec" id="temario"><div class="sec-title"><h2>Guías de estudio</h2></div>' +
         (cur.guias.length
-          ? '<div class="grid">' + cur.guias.map(function (g) {
-              return '<article class="card gcard"><h3>' + esc(g.nombre) + '</h3><a class="btn btn-primary btn-sm" href="' + urlMateria(cur, g) + '">Abrir guía</a></article>';
+          ? '<div class="ed-list">' + cur.guias.map(function (g) {
+              return '<a class="ed-row" href="' + urlMateria(cur, g) + '"><div><h3>' + esc(g.nombre) + '</h3><p>Guía interactiva de estudio</p></div><span class="ed-go" aria-hidden="true">Abrir →</span></a>';
             }).join("") + "</div>"
-          : '<div class="card muted">Esta materia todavía no tiene guías interactivas publicadas.</div>') + "</div>";
-
-      var footLinks = [];
-      if (cur.completo) footLinks.push('<a class="mf-link primary" href="' + urlPrograma(cur) + '">Información completa</a>');
-      if (cur.programaUrl) footLinks.push('<a class="mf-link" href="' + esc(cur.programaUrl) + '" target="_blank" rel="noopener noreferrer">PDF oficial</a>');
-      footLinks.push('<a class="mf-link" href="horarios.html">Horarios de reingreso</a>');
-      footLinks.push('<a class="mf-link" href="evaluacion.html">Evaluación docente</a>');
-      cur.recursos.forEach(function (r) {
-        footLinks.push('<a class="mf-link" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.t) + "</a>");
-      });
-
-      h += '<footer class="mat-foot" id="mat-foot">' +
-        '<div class="mf-bar">' + footLinks.join("") + "</div>" +
-        '<div class="mf-drawers">' +
-          '<details class="mf-det" id="mf-crono"><summary>Cronograma (16 semanas)</summary><div class="mf-body">' +
-            renderCronograma(cur.cronograma) +
-          "</div></details>" +
-          (cur.completo
-            ? '<details class="mf-det" id="mf-fuentes"><summary>Fuentes de información</summary><div class="mf-body" id="mf-fuentes-body"><p class="muted">Cargando fuentes…</p></div></details>' +
-              '<details class="mf-det" id="mf-acad"><summary>Integrantes de la academia</summary><div class="mf-body" id="mf-acad-body"><p class="muted">Cargando integrantes…</p></div></details>'
-            : "") +
-        "</div></footer>";
+          : '<p class="muted">Esta materia todavía no tiene guías interactivas publicadas.</p>') + "</section>";
 
       h += "</div>";
       v.innerHTML = h;
@@ -605,30 +661,6 @@
       if (vu) vu.addEventListener("click", function () {
         $$("#unidades .extra").forEach(function (li) { li.hidden = false; }); vu.remove();
       });
-      if (cur.completo) {
-        var progLoaded = false;
-        var hydrateFooter = function () {
-          if (progLoaded) return;
-          progLoaded = true;
-          cargarProgramas(function (allP) {
-            var P = allP[cur.clave] || {};
-            var fb = $("#mf-fuentes-body");
-            if (fb) fb.innerHTML = renderFuentesTexto(P.fuentes);
-            var ab = $("#mf-acad-body");
-            if (ab) {
-              if (P.academia && P.academia.length) {
-                ab.innerHTML = '<p class="foot-acad">' + P.academia.map(esc).join(" · ") + "</p>";
-              } else {
-                var detA = $("#mf-acad");
-                if (detA) detA.remove();
-              }
-            }
-          });
-        };
-        var detF = $("#mf-fuentes"), detA = $("#mf-acad");
-        if (detF) detF.addEventListener("toggle", function () { if (this.open) hydrateFooter(); });
-        if (detA) detA.addEventListener("toggle", function () { if (this.open) hydrateFooter(); });
-      }
     }
     revisar(v);
   }
@@ -696,25 +728,25 @@
         '<a href="#p-objetos">Objetos de estudio (' + P.objetos.length + ")</a>" +
         '<a href="#p-crono">Cronograma</a>' +
         '<a href="#p-eval">Evaluación</a>' +
-        '<a href="#p-foot">Fuentes y enlaces</a>' +
+        '<a href="#site-footer">Fuentes y enlaces</a>' +
         "</nav>";
 
       /* Ficha técnica */
-      out += '<section class="card block" id="p-ficha"><h2>Ficha técnica</h2><div class="prog-meta">' +
+      out += '<section class="ed-block" id="p-ficha"><h2>Ficha técnica</h2><div class="prog-meta">' +
         fichaRows.map(function (r) {
           return '<div class="pm-item"><small>' + esc(r[0]) + "</small><strong>" + esc(r[1]) + "</strong></div>";
         }).join("") +
         "</div></section>";
 
       /* Descripción completa */
-      out += '<section class="card block warm dq" id="p-desc"><h2>Descripción completa del curso</h2>' +
+      out += '<section class="ed-block" id="p-desc"><h2>Descripción completa del curso</h2>' +
         (P.descripcion && P.descripcion.length
           ? P.descripcion.map(function (par) { return '<p class="prog-p">' + esc(par) + "</p>"; }).join("")
           : '<p class="muted">Sin descripción registrada.</p>') +
         "</section>";
 
       /* Competencias completas */
-      out += '<section class="card block" id="p-comp"><h2>Competencias</h2>' +
+      out += '<section class="ed-block" id="p-comp"><h2>Competencias</h2>' +
         (P.competencias && P.competencias.length
           ? '<ul class="comp">' + P.competencias.map(function (c) {
               return "<li>" + (c.codigo ? '<span class="code">' + esc(c.codigo) + "</span>" : "") +
@@ -724,7 +756,7 @@
         "</section>";
 
       /* Objetos de estudio detallados */
-      out += '<section class="prog-sec" id="p-objetos"><div class="sec-title"><h2>Objetos de estudio detallados</h2><span class="count">' + plural(P.objetos.length, "objeto", "objetos") + "</span></div>";
+      out += '<section class="ed-block prog-sec" id="p-objetos"><div class="sec-title"><h2>Objetos de estudio detallados</h2><span class="count">' + plural(P.objetos.length, "objeto", "objetos") + "</span></div>";
       if (P.objetos && P.objetos.length) {
         out += P.objetos.map(function (o, idx) {
           var subCards = [
@@ -734,7 +766,7 @@
             ["Evidencias de desempeño", o.evidencias]
           ].filter(function (x) { return x[1] && x[1].length; });
 
-          return '<article class="card obj-card">' +
+          return '<article class="obj-item">' +
             '<div class="obj-head"><span class="obj-num">' + (idx + 1) + "</span><h3>" + esc(o.titulo) + "</h3></div>" +
             (o.temas && o.temas.length
               ? '<div class="obj-temas"><h4>Contenidos y subtemas</h4><ul class="det-list">' +
@@ -749,42 +781,20 @@
             "</article>";
         }).join("");
       } else {
-        out += '<div class="card muted">No se registraron objetos de estudio detallados.</div>';
+        out += '<p class="muted">No se registraron objetos de estudio detallados.</p>';
       }
       out += "</section>";
 
       /* Cronograma completo */
-      out += '<section class="card block" id="p-crono"><h2>Cronograma del avance programático</h2>' +
+      out += '<section class="ed-block" id="p-crono"><h2>Cronograma del avance programático</h2>' +
         renderCronograma(P.cronograma) + "</section>";
 
       /* Evaluación */
-      out += '<section class="card block" id="p-eval"><h2>Evaluación de los aprendizajes</h2>' +
+      out += '<section class="ed-block" id="p-eval"><h2>Evaluación de los aprendizajes</h2>' +
         (P.evaluacion && P.evaluacion.length
           ? '<ul class="det-list">' + P.evaluacion.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>"
           : '<p class="muted">Sin criterios de evaluación registrados.</p>') +
         "</section>";
-
-      /* Footer compacto con fuentes (texto simple), academia y enlaces */
-      var pFootLinks = ['<a class="mf-link primary" href="' + urlMateria(cur) + '">Volver a portada</a>'];
-      if (cur.programaUrl) pFootLinks.push('<a class="mf-link" href="' + esc(cur.programaUrl) + '" target="_blank" rel="noopener noreferrer">PDF oficial</a>');
-      pFootLinks.push('<a class="mf-link" href="horarios.html">Horarios de reingreso</a>');
-      pFootLinks.push('<a class="mf-link" href="evaluacion.html">Evaluación docente</a>');
-      cur.recursos.forEach(function (r) {
-        pFootLinks.push('<a class="mf-link" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.t) + "</a>");
-      });
-
-      out += '<footer class="mat-foot" id="p-foot">' +
-        '<div class="mf-bar">' + pFootLinks.join("") + "</div>" +
-        '<div class="mf-drawers">' +
-          '<details class="mf-det"><summary>Fuentes de información</summary><div class="mf-body">' +
-            renderFuentesTexto(P.fuentes) +
-          "</div></details>" +
-          (P.academia && P.academia.length
-            ? '<details class="mf-det"><summary>Integrantes de la academia</summary><div class="mf-body">' +
-                '<p class="foot-acad">' + P.academia.map(esc).join(" · ") + "</p>" +
-              "</div></details>"
-            : "") +
-        "</div></footer>";
 
       out += "</div>";
       pv.innerHTML = out;
@@ -802,9 +812,9 @@
 
     $("#fuente").textContent = E.fuente + ". Unidad académica: " + E.unidad + ".";
     $("#periodos").innerHTML = E.periodos.map(function (p) {
-      return '<article class="card gcard"><small>Ciclo ' + esc(p.ciclo) + "</small><h3>" + esc(p.nombre) + "</h3>" +
+      return '<article class="ed-col"><small class="ed-kicker">Ciclo ' + esc(p.ciclo) + "</small><h3>" + esc(p.nombre) + "</h3>" +
         "<p>Impreso el " + esc(p.impresion) + '. <span id="n-' + p.id + '" class="cnt-sk sk">&nbsp;</span></p>' +
-        '<div class="row"><a class="btn btn-primary btn-sm" href="' + esc(p.pdf) + '" target="_blank" rel="noopener noreferrer">Abrir PDF oficial (UACH)</a></div></article>';
+        '<div class="row"><a class="lnk" href="' + esc(p.pdf) + '" target="_blank" rel="noopener noreferrer">Abrir PDF oficial →</a></div></article>';
     }).join("");
 
     $("#chips").innerHTML = [["todos", "Todos los periodos"]].concat(E.periodos.map(function (p) { return [p.id, p.nombre]; })).map(function (c) {
@@ -854,6 +864,7 @@
         return '<li class="drow"><div class="dn"><strong>' + resaltar(d[1], q) + "</strong><small>Clave " + esc(d[0]) + '</small></div><div class="dv">' +
           ids.map(function (id) { return celda(d, id, d[1]); }).join("") + "</div></li>";
       }).join("") : '<li class="empty">No se encontraron docentes con ese criterio.</li>';
+      animarCascada($$("#res .drow"), 0);
       var resta = rows.length - show.length;
       $("#mas").hidden = resta <= 0;
       $("#mas").textContent = "Mostrar más (" + resta + " restantes)";
@@ -882,6 +893,104 @@
     sc.src = "js/docentes.js"; sc.onload = function () { var sp = document.createElement("script"); sp.src = "js/docentes-paginas.js"; sp.onload = iniciar; sp.onerror = iniciar; document.body.appendChild(sp); };
     sc.onerror = function () { $("#res").innerHTML = '<li class="empty">No se pudo cargar el índice de docentes.</li>'; estado.d = true; revelar(); };
     document.body.appendChild(sc);
+  }
+
+  /* ---------- Footer compacto con todos los enlaces en cada apartado ---------- */
+  if (content && !curG) {
+    var foot = document.createElement("footer");
+    foot.className = "mat-foot";
+    foot.id = "site-footer";
+    var topPills = [];
+    var drawers = "";
+    var isMatView = (page === "materia" && cur) || (page === "programa" && cur);
+
+    if (isMatView) {
+      if (page === "materia" && cur.completo) {
+        topPills.push('<a class="mf-link primary" href="' + urlPrograma(cur) + '">Información completa</a>');
+      } else if (page === "programa") {
+        topPills.push('<a class="mf-link primary" href="' + urlMateria(cur) + '">Volver a portada</a>');
+      }
+      if (cur.programaUrl) topPills.push('<a class="mf-link" href="' + esc(cur.programaUrl) + '" target="_blank" rel="noopener noreferrer">PDF oficial</a>');
+      topPills.push('<a class="mf-link" href="horarios.html">Horarios de reingreso</a>');
+      topPills.push('<a class="mf-link" href="evaluacion.html">Evaluación docente</a>');
+      topPills.push('<a class="mf-link" href="' + esc(D.carrera.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">Mapa curricular (PDF)</a>');
+      cur.recursos.forEach(function (r) {
+        topPills.push('<a class="mf-link" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.t) + "</a>");
+      });
+
+      if (page === "materia") {
+        drawers += '<details class="mf-det" id="mf-crono"><summary>Cronograma (16 semanas)</summary><div class="mf-body">' +
+          renderCronograma(cur.cronograma) + "</div></details>";
+        if (cur.completo) {
+          drawers += '<details class="mf-det" id="mf-fuentes"><summary>Fuentes de información</summary><div class="mf-body" id="mf-fuentes-body"><p class="muted">Cargando fuentes…</p></div></details>' +
+            '<details class="mf-det" id="mf-acad"><summary>Integrantes de la academia</summary><div class="mf-body" id="mf-acad-body"><p class="muted">Cargando integrantes…</p></div></details>';
+        }
+      } else if (page === "programa") {
+        var progData = (window.LEX_PROGRAMAS || {})[cur.clave];
+        if (progData) {
+          drawers += '<details class="mf-det"><summary>Fuentes de información</summary><div class="mf-body">' +
+            renderFuentesTexto(progData.fuentes) + "</div></details>";
+          if (progData.academia && progData.academia.length) {
+            drawers += '<details class="mf-det"><summary>Integrantes de la academia</summary><div class="mf-body">' +
+              '<p class="foot-acad">' + progData.academia.map(esc).join(" · ") + "</p></div></details>";
+          }
+        }
+      }
+    } else {
+      topPills.push('<a class="mf-link" href="index.html">Inicio</a>');
+      topPills.push('<a class="mf-link" href="carrera.html">Carrera</a>');
+      topPills.push('<a class="mf-link" href="materia.html">Materias</a>');
+      topPills.push('<a class="mf-link" href="horarios.html">Horarios de reingreso</a>');
+      topPills.push('<a class="mf-link" href="evaluacion.html">Evaluación docente</a>');
+      topPills.push('<a class="mf-link" href="' + esc(D.carrera.curriculumMapUrl) + '" target="_blank" rel="noopener noreferrer">Mapa curricular (PDF)</a>');
+      topPills.push('<a class="mf-link" href="' + esc(D.carrera.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Portal de reingreso FCA</a>');
+      topPills.push('<a class="mf-link" href="acerca.html">Acerca de</a>');
+    }
+
+    var siteLinks = isMatView
+      ? '<div class="mf-nav">' +
+          '<a href="index.html">Inicio</a>' +
+          '<a href="carrera.html">Carrera</a>' +
+          '<a href="materia.html">Materias</a>' +
+          '<a href="horarios.html">Horarios</a>' +
+          '<a href="evaluacion.html">Evaluación docente</a>' +
+          '<a href="' + esc(D.carrera.schedulesPageUrl) + '" target="_blank" rel="noopener noreferrer">Portal FCA</a>' +
+          '<a href="acerca.html">Acerca de</a>' +
+        "</div>"
+      : "";
+
+    foot.innerHTML =
+      '<div class="mf-bar">' + topPills.join("") + "</div>" +
+      (drawers ? '<div class="mf-drawers">' + drawers + "</div>" : "") +
+      siteLinks +
+      '<p class="mf-copy">LexMind · Contador Público (Plan 2024) · FCA UACH</p>';
+
+    content.appendChild(foot);
+
+    if (page === "materia" && cur && cur.completo) {
+      var progLoaded = false;
+      var hydrateFooter = function () {
+        if (progLoaded) return;
+        progLoaded = true;
+        cargarProgramas(function (allP) {
+          var P = allP[cur.clave] || {};
+          var fb = $("#mf-fuentes-body");
+          if (fb) fb.innerHTML = renderFuentesTexto(P.fuentes);
+          var ab = $("#mf-acad-body");
+          if (ab) {
+            if (P.academia && P.academia.length) {
+              ab.innerHTML = '<p class="foot-acad">' + P.academia.map(esc).join(" · ") + "</p>";
+            } else {
+              var detA = $("#mf-acad");
+              if (detA) detA.remove();
+            }
+          }
+        });
+      };
+      var detF = $("#mf-fuentes"), detA = $("#mf-acad");
+      if (detF) detF.addEventListener("toggle", function () { if (this.open) hydrateFooter(); });
+      if (detA) detA.addEventListener("toggle", function () { if (this.open) hydrateFooter(); });
+    }
   }
 
   revisar();
