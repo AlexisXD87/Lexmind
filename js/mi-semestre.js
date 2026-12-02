@@ -449,7 +449,7 @@
           '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="horario">Listo, ver mi horario (' + sum.items.length + ")" + ICO.chevR + "</button>" +
         "</div>" +
         '<div class="sim-filters" style="margin-bottom:14px">' +
-          '<div class="sim-filter-row" style="grid-template-columns:minmax(0,1fr) 180px">' +
+          '<div class="sim-filter-row ms-filter-row">' +
             '<input type="search" id="ms-q" class="sim-input" placeholder="Buscar materia, clave o docente…" value="' + esc(ui.q) + '" aria-label="Buscar materia">' +
             '<select id="ms-sem" aria-label="Filtrar semestre">' +
               '<option value="all">Todos los semestres</option>' +
@@ -553,9 +553,9 @@
             }).join("") +
           "</select>" +
         "</div>" +
-        '<div class="sim-steps" role="tablist" aria-label="Vistas de Mi semestre">' +
+        '<div class="sim-steps ms-steps-3" role="tablist" aria-label="Vistas de Mi semestre">' +
           '<button type="button" role="tab" class="sim-tab' + (ui.tab === "horario" ? " on" : "") + '" aria-selected="' + (ui.tab === "horario") + '" data-ms-tab="horario"><span>Mi horario</span><small>' + sum.items.length + "</small></button>" +
-          '<button type="button" role="tab" class="sim-tab' + (ui.tab === "inscribir" ? " on" : "") + '" aria-selected="' + (ui.tab === "inscribir") + '" data-ms-tab="inscribir"><span>Materias en curso</span></button>' +
+          '<button type="button" role="tab" class="sim-tab' + (ui.tab === "inscribir" ? " on" : "") + '" aria-selected="' + (ui.tab === "inscribir") + '" data-ms-tab="inscribir"><span>En curso</span></button>' +
           '<button type="button" role="tab" class="sim-tab' + (ui.tab === "avance" ? " on" : "") + '" aria-selected="' + (ui.tab === "avance") + '" data-ms-tab="avance"><span>Aprobadas</span><small>' + nAprob + "</small></button>" +
         "</div>" +
       "</section>";
