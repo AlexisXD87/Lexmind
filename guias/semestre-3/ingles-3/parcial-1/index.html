@@ -3,217 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Written Test – Comprehensive Exam Simulator · Prof. Cruz Raúl García Coronado</title>
+<title>Inglés · Cuaderno de práctica gramatical | LexMind</title>
 <style>
-:root{--ink:#14248f;--red:#e0144c;--hand:"Ink Free","Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;}
+:root{
+  --bg:#F5F6FA;--surface:#FFFFFF;--surface-2:#F8F9FC;--border:#E5E7EB;--text:#111827;--text-muted:#64748B;
+  --primary:#6D28D9;--primary-hover:#5B21B6;--primary-soft:#F3EEFF;
+  --hero-grad:linear-gradient(135deg,#F3EEFF 0%,#EEF4FF 100%);
+  --accent:#2563EB;--accent-soft:rgba(37,99,235,.10);
+  --success:#10B981;--success-soft:#ECFDF5;--warning:#F59E0B;--warning-soft:#FFFBEB;
+  --danger:#EF4444;--danger-soft:#FEF2F2;--info:#3B82F6;--info-soft:#EFF6FF;
+  --radius-card:14px;--radius-control:10px;--radius-pill:999px;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05);--shadow-md:0 6px 18px rgba(15,23,42,.07);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+[data-theme="dark"]{
+  --bg:#0B0F19;--surface:#151B2E;--surface-2:#1C243D;--border:rgba(255,255,255,.09);--text:#F1F5F9;--text-muted:#94A3B8;
+  --primary:#8B5CF6;--primary-hover:#A78BFA;--primary-soft:rgba(139,92,246,.16);
+  --hero-grad:linear-gradient(135deg,rgba(109,40,217,.22) 0%,rgba(30,58,138,.22) 100%);
+  --accent:#60A5FA;--accent-soft:rgba(96,165,250,.14);
+  --success-soft:rgba(16,185,129,.15);--warning-soft:rgba(245,158,11,.15);--danger-soft:rgba(239,68,68,.15);--info-soft:rgba(59,130,246,.15);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.30);--shadow-md:0 8px 24px rgba(0,0,0,.40);
+}
 *{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,Calibri,"Helvetica Neue",Helvetica,sans-serif;color:#000;min-height:100vh;
-  background-color:#4b2f1c;
-  background-image:
-    repeating-linear-gradient(92deg,rgba(0,0,0,.10) 0 2px,transparent 2px 23px),
-    repeating-linear-gradient(88deg,rgba(255,220,170,.05) 0 1px,transparent 1px 11px),
-    repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 60px,rgba(255,255,255,.03) 60px 140px,rgba(0,0,0,.06) 140px 230px),
-    linear-gradient(180deg,#5a3820,#3e2716);
-  background-attachment:fixed;}
-/* ---------- TOOLBAR ---------- */
-.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:rgba(22,22,26,.95);border-bottom:1px solid #000;box-shadow:0 4px 18px rgba(0,0,0,.5)}
-.toolbar button{font:600 13px/1.15 "Segoe UI",Arial,sans-serif;color:#fff;background:#3a3f4b;border:1px solid #586072;border-radius:8px;padding:9px 12px;cursor:pointer;transition:.15s}
-.toolbar button:hover{background:#4c5363;transform:translateY(-1px)}
-.toolbar .primary{background:#7b1fa2;border-color:#ab47bc}
-.toolbar .success{background:#c2185b;border-color:#ec407a}
-.toolbar .ghost{background:transparent}
-.toolbar .on{outline:2px solid #ffd54f}
-.toolbar label{color:#eee;font:13px "Segoe UI",Arial;display:flex;align-items:center;gap:6px}
-.toolbar select{font:13px "Segoe UI",Arial;padding:7px 8px;border-radius:7px;background:#2b2f38;color:#fff;border:1px solid #586072;max-width:330px}
-.badge{font:12px "Segoe UI",Arial;color:#ddd;background:#2a2d35;border:1px solid #444;border-radius:999px;padding:5px 10px}
-/* ---------- PAGES ---------- */
-main{padding:28px 10px 60px}
-.page{width:8.5in;min-height:11in;margin:0 auto 34px;background:#fff;position:relative;padding:.62in .72in .8in .82in;
-  box-shadow:0 2px 4px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55);font-size:10.5pt;line-height:1.5}
-.page.compact{min-height:0}
-.page.hidden,.sec.hidden{display:none}
-.run-head{position:absolute;top:.3in;left:.82in;right:.72in;display:flex;justify-content:space-between;font-size:8pt;color:#666;border-bottom:1px solid #ccc}
-.page-footer{position:absolute;left:.82in;right:.72in;bottom:.35in;display:flex;justify-content:space-between;font-size:8pt;color:#555;border-top:1px solid #bbb;padding-top:3px}
-.page.compact .page-footer{position:static;margin-top:24px}
-/* ---------- HEADER ---------- */
-.inst-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.inst-text{flex:1;text-align:center}
-.inst-text .t1{font-weight:bold;font-size:13.5pt;margin-bottom:5px}
-.inst-text .t2{font-size:10pt;margin:4px 0}
-.fill{border-bottom:1px solid #000;padding:0 5px;font-weight:bold}
-.dbl{border:none;border-top:4px double #000;margin:8px 0 4px}
-.grade-top{position:absolute;top:.06in;right:.5in;font-family:var(--hand);color:var(--red);font-size:25px;font-weight:bold;transform:rotate(-3deg);display:none;text-align:right;line-height:1.05;z-index:3}
-.grade-top small{display:block;font-size:12.5px;font-weight:normal}
-body.graded-on .grade-top{display:block}
-/* ---------- SECTIONS ---------- */
-.sec{margin:12px 0 4px}
-.sec-h{font-weight:bold;position:relative;margin:0 0 6px}
-.sub-h{font-weight:bold;margin:8px 0 4px}
-.instr{margin:4px 0}
-.example{margin:2px 0 6px 22px}
-.sec-score{position:absolute;right:-.66in;top:-12px;width:52px;height:52px;border:2.5px solid var(--red);border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--hand);color:var(--red);font-weight:bold;font-size:15px;transform:rotate(-8deg);background:rgba(255,255,255,.75);z-index:2}
-body.graded-on .sec-score{display:flex}
-.mode-tag{display:inline-block;font:bold 8.5pt Arial;border:1px solid #000;padding:1px 6px;margin:0 0 4px}
-.item{position:relative;margin:3px 0}
-.n{display:inline-block;min-width:20px}
-.row2{display:grid;grid-template-columns:47% 53%;column-gap:12px;align-items:end}
-.row2 .a{display:flex;gap:6px;align-items:baseline}
-.lead{font-weight:normal;white-space:nowrap}
-.line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
-.line>.txt{flex:1}
-.line>.fb,.line>.key{flex-basis:100%}
-.vb{font-weight:bold;white-space:nowrap}
-input.blank{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #000;border-radius:0;padding:0 4px;height:1.45em;outline:none;text-align:center;min-width:30px}
-input.full,input.grow{text-align:left}
-input.full{width:100%}
-input.grow{flex:1}
-.open input.full{margin-left:22px;width:calc(100% - 22px)}
-input.blank:focus{background:#fff8d6}
-input.blank.bad,.cblank.bad{border-bottom:2px solid var(--red)}
-.mark{position:absolute;left:-.46in;top:-.3em;font-family:var(--hand);font-weight:bold;color:var(--red);font-size:23px;display:none;line-height:1}
-.ded{position:absolute;left:-.48in;top:1.15em;font-family:var(--hand);color:var(--red);font-size:11.5px;display:none;font-weight:bold}
-.item.graded>.mark{display:block}
-.item.graded.wrong>.ded{display:block}
-.fb{grid-column:1/-1;display:none;font-family:var(--hand);color:var(--red);font-size:13.5px;line-height:1.3;margin:1px 0 4px 22px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--primary-soft);border-color:var(--primary)!important}
+.mono{font-family:var(--mono)}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:0 20px;min-height:56px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:nowrap}
+.tab{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:38px;padding:0 12px;border:0;background:transparent;color:var(--text-muted);border-radius:var(--radius-pill);font-weight:600;font-size:14px;transition:all 150ms ease}
+.tab:hover{background:var(--surface-2);color:var(--text)}
+.tab.on{background:var(--primary-soft);color:var(--primary)}
+.tab svg{width:16px;height:16px;flex:none}
+.themebtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border);background:var(--surface-2);border-radius:var(--radius-control);transition:all 150ms ease}
+.themebtn:hover{border-color:var(--primary)}
+.themebtn[hidden]{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+.panel{display:none}.panel.on{display:block}
+/* generic */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:40px;padding:0 16px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);font-weight:600;transition:all 150ms ease}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-hover);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.btn.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 10px;border-radius:var(--radius-pill);background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-muted)}
+.pill.primary{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.sel{min-height:40px;padding:0 10px;border-radius:var(--radius-control);border:1px solid var(--border);background:var(--surface);max-width:100%}
+.bar{height:6px;background:var(--surface-2);border-radius:var(--radius-pill);overflow:hidden;border:1px solid var(--border)}
+.bar>span{display:block;height:100%;background:var(--primary);border-radius:var(--radius-pill);transition:width 300ms ease}
+/* portada */
+.hero{background:var(--hero-grad);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px}
+.hero h1{margin:10px 0 4px;font-size:28px;line-height:1.2;font-weight:800}
+.hero p{margin:0 0 18px;color:var(--text-muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:var(--radius-card);padding:12px 14px}
+.kpi:nth-child(2){border-top-color:var(--success)}.kpi:nth-child(3){border-top-color:var(--accent)}.kpi:nth-child(4){border-top-color:var(--warning)}
+.kpi small{display:block;color:var(--text-muted);font-size:12px;font-weight:600}
+.kpi b{font-size:22px;font-family:var(--mono)}
+.kpi .bar{margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.unit{cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:all 150ms ease}
+.unit:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+.unit-top{display:flex;gap:12px;align-items:flex-start}
+.badge-n{flex:none;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.unit h3{margin:0;font-size:16px}
+.unit p{margin:2px 0 0;color:var(--text-muted);font-size:13px}
+.unit-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.unit-foot .pill{cursor:pointer}.unit-foot .pill:hover{color:var(--primary);border-color:var(--primary)}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.sechead h2{margin:0;font-size:18px}
+/* cuaderno */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools .grow{flex:1}
+#result{display:none;margin:14px 0;border-color:var(--primary);background:var(--primary-soft)}
+#result.on{display:block}
+#result .big{font-size:26px;font-weight:800;font-family:var(--mono)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.blk{margin-top:22px}.blk.hide{display:none}
+.blk-h{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:700;font-size:16px}
+.sec{margin-bottom:14px}
+.sec-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:10px}
+.sec-no{display:inline-flex;font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:var(--radius-pill);background:var(--primary-soft);color:var(--primary);margin-right:6px;white-space:nowrap}
+.sec-score{display:none;white-space:nowrap;font-family:var(--mono);font-weight:700;padding:3px 10px;border-radius:var(--radius-pill);background:var(--info-soft);color:var(--info)}
+body.graded-on .sec-score{display:inline-flex}
+.sub-h{font-weight:700;margin:12px 0 6px;color:var(--text-muted);font-size:13px}
+.example{color:var(--text-muted);font-size:13px;margin:0 0 8px;padding:6px 10px;background:var(--surface-2);border-radius:8px}
+.item{position:relative;padding:7px 0;border-bottom:1px dashed var(--border)}
+.item:last-child{border-bottom:0}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px}
+.n{font-family:var(--mono);color:var(--text-muted);margin-right:4px}
+.vb{font-family:var(--mono);color:var(--primary);font-weight:600;white-space:nowrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-items:center}
+.row2 .a{display:flex;gap:6px;align-items:center}
+.lead{font-weight:600;white-space:nowrap}
+input.blank{height:36px;padding:0 10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;max-width:100%;min-width:60px}
+input.full,input.grow{flex:1;width:100%}
+.open input.full{margin-top:4px}
+.item.right input.blank{border-color:var(--success);background:var(--success-soft)}
+.item.wrong input.blank.bad{border-color:var(--danger);background:var(--danger-soft)}
+.mark{display:none;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;margin-left:4px}
+.item.graded .mark{display:inline-flex}
+.item.right .mark{background:var(--success)}.item.wrong .mark{background:var(--danger)}
+td.cell .mark{position:absolute;top:2px;right:2px;width:16px;height:16px;font-size:10px;margin:0}
+.fb{display:none;margin-top:6px;padding:8px 12px;border-radius:8px;background:var(--danger-soft);border-left:3px solid var(--danger);font-size:13px}
 .item.graded.wrong>.fb{display:block}
-.fb .ans{font-weight:bold}
-.fb .ans:before{content:"✎ "}
-.fb .rule{font-size:12.5px}
-.key{grid-column:1/-1;display:none;font-size:9pt;color:#0a7a4d;margin:0 0 3px 22px;font-style:italic}
+.fb .ans{font-weight:700;font-family:var(--mono)}
+.key{display:none;margin-top:4px;padding:3px 10px;border-radius:8px;background:var(--success-soft);color:var(--success);font-family:var(--mono);font-size:12px;width:fit-content;max-width:100%}
 body.show-key .key{display:block}
-/* choices */
-.cblank{display:inline-block;border-bottom:1px solid #000;text-align:center;color:var(--ink);padding:0 4px;min-height:1.3em;vertical-align:bottom;line-height:1.3}
-.opts{white-space:nowrap}
-.opt{font:inherit;background:none;border:2px solid transparent;border-radius:50%;padding:0 5px;cursor:pointer;color:#000;line-height:1.25}
-.opt:hover{border-color:#c9d1ff}
-.opt.sel{border-color:var(--ink);color:var(--ink)}
-.opts-line{margin:1px 0 3px 26px}
-.wordbank{text-align:center;font-weight:bold;border:1px solid #000;padding:4px;margin:2px auto 8px;width:72%;letter-spacing:.4px}
-.reading{border:1px solid #000;padding:7px 10px;margin:4px 0 6px;text-align:justify;background:#fcfcfc}
-/* tables */
-table.chart{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:10pt}
-.chart th,.chart td{border:1px solid #000;padding:2px 6px;height:25px;text-align:center;position:relative;vertical-align:middle}
-.chart th{background:#efefef}
-.chart td.inf{text-align:left;font-weight:bold}
-.chart tr.example td{font-style:italic;background:#f7f7f7}
-.chart td.cell input{width:100%;border:0;text-align:center}
-.cell .cn{position:absolute;left:3px;top:1px;font-size:7.5pt;color:#555}
-.chart td.cell .mark{left:auto;right:1px;top:-5px;font-size:17px}
-.chart td.cell .ded{display:none!important}
-.chart td.cell .fb{margin:0;font-size:11.5px;text-align:center}
-.chart td.cell .key{margin:0;text-align:center}
-.vt td,.vt th{height:27px}
-.sec-notes{display:none;font-family:var(--hand);color:var(--red);font-size:13px;border:1.5px dashed var(--red);border-radius:6px;padding:6px 10px;margin:6px 0;line-height:1.35}
-.sec-notes.on{display:block}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(140px);background:#222;color:#fff;padding:12px 18px;border-radius:10px;font:14px "Segoe UI",Arial;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.opts-line{margin:4px 0 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.opt{min-height:32px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);transition:all 150ms ease}
+.opt:hover{border-color:var(--primary)}.opt.sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600}
+.wordbank{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+.reading{padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin:6px 0 10px}
+.tbl-wrap{overflow-x:auto}
+table.chart{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:14px}
+.chart th,.chart td{border:1px solid var(--border);padding:4px 8px;text-align:center;position:relative;height:42px}
+.chart th{background:var(--surface-2);font-size:12px;color:var(--text-muted)}
+.chart td.inf{text-align:left;font-weight:700;font-family:var(--mono)}
+.chart tr.example td{background:var(--surface-2);color:var(--text-muted);font-style:italic}
+.chart td.cell input.blank{width:100%;text-align:center;min-width:0;height:32px}
+.chart td.cell .cn{position:absolute;left:4px;top:1px;font-size:10px;color:var(--text-muted);font-family:var(--mono)}
+.chart td.cell .key{margin:2px auto 0}
+.notes{display:none;margin:6px 0;padding:10px 12px;border-radius:8px;background:var(--danger-soft);border-left:3px solid var(--danger);font-size:13px}
+.notes.on{display:block}
+/* referencia */
+.refgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.ref h3{margin:0 0 8px;font-size:16px}
+.ref ul{margin:6px 0;padding-left:18px}.ref li{margin:3px 0}
+.ref .pk{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--primary-soft);font-size:13px}
+.ref .pk b{color:var(--primary)}
+.ref code,.ref .ex{font-family:var(--mono);font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:6px}
+.ref table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.ref th,.ref td{border:1px solid var(--border);padding:4px 8px;text-align:left}.ref th{background:var(--surface-2)}
+.ref.hide{display:none}
+.search{min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);flex:1;min-width:160px}
+.vtable-wrap{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.vtable-wrap table{margin:0}.vtable-wrap th{position:sticky;top:0}
+/* tarjetas */
+.fc-wrap{max-width:560px;margin:18px auto}
+.fc{perspective:1000px;width:100%;height:260px;border:0;background:none;padding:0;display:block}
+.fc-in{position:relative;width:100%;height:100%;transition:transform 450ms ease;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius-card);border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--surface-2)}
+.face .big{font-size:38px;font-weight:800;font-family:var(--mono)}
+.face .es{color:var(--text-muted)}
+.forms{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;font-size:17px}
+.forms span{color:var(--text-muted);font-size:13px;align-self:center}.forms b{font-family:var(--mono)}
+.rate{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.rate .btn[data-r="1"].on{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.rate .btn[data-r="2"].on{background:var(--warning-soft);border-color:var(--warning);color:var(--warning)}
+.rate .btn[data-r="3"].on{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.kbd{text-align:center;color:var(--text-muted);font-size:12px;margin-top:12px}
+.kbd kbd{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 6px}
+.print-title{display:none}
+.foot{display:flex;justify-content:flex-end;margin:28px 0 8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;transition:.3s;z-index:99;max-width:90vw;text-align:center;box-shadow:var(--shadow-md)}
 #toast.on{transform:translateX(-50%) translateY(0)}
-@media (max-width:860px){.page{width:100%;min-height:auto;padding:40px 18px 60px 46px}.sec-score{right:-12px}.row2{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wrap{padding:14px}.topbar-in{padding:0 10px;gap:8px}.brand span{display:none}
+  .tab{padding:0 9px;font-size:13px}.tab span{display:none}.tab.on span{display:inline}
+  .kpis{grid-template-columns:1fr 1fr}.grid2,.refgrid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}
+  .hero h1{font-size:23px}
+}
 @media print{
-  @page{size:letter;margin:0}
-  body{background:none!important}
-  main{padding:0}
-  .toolbar,#toast{display:none!important}
-  .page{box-shadow:none;margin:0;width:8.5in;min-height:10.95in;break-after:page;page-break-after:always}
-  .page:last-of-type{break-after:auto;page-break-after:auto}
-  input.blank:focus{background:none}
+  :root,[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface-2:#fff;--border:#bbb;--text:#000;--text-muted:#444;--primary-soft:#fff;--success-soft:#fff;--danger-soft:#fff;--info-soft:#fff}
+  body{background:#fff;color:#000;font-size:11pt}
+  .topbar,#toast,.tools,#result,.foot,.panel:not(#panel-cuaderno){display:none!important}
+  #panel-cuaderno{display:block!important}
+  .print-title{display:block;font-weight:800;font-size:16pt;margin-bottom:8px;border-bottom:2px solid #000}
+  .card{box-shadow:none;break-inside:avoid}
+  .blk{break-inside:auto}.blk.hide{display:none}
+  .opt{border-color:#999}.sec-score{display:none!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
-<div class="toolbar">
-  <button id="btnGen" class="primary" type="button">🎲 Generar Examen Aleatorio</button>
-  <button id="btnVerbs" type="button">🔁 Alternar Tabla de Verbos (20 Fijos del Profe vs. 60 Aleatorios)</button>
-  <button id="btnGrade" class="success" type="button">✅ Calificar Examen</button>
-  <button id="btnKey" type="button">👀 Mostrar / Ocultar Respuestas Correctas</button>
-  <button id="btnPrint" type="button">🖨️ Imprimir / Guardar en PDF</button>
-  <label>📚 Modo Estudio: <select id="filter"></select></label>
-  <button id="btnClear" class="ghost" type="button">🧽 Borrar respuestas</button>
-  <span class="badge" id="badgeExam"></span>
-  <span class="badge" id="badgeVerbs"></span>
-</div>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><i></i><span>Inglés · Práctica gramatical</span></div>
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <button class="tab on" data-tab="portada" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Portada</span></button>
+    <button class="tab" data-tab="cuaderno" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Cuaderno</span></button>
+    <button class="tab" data-tab="referencia" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg><span>Referencia</span></button>
+    <button class="tab" data-tab="tarjetas" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Tarjetas</span></button>
+  </nav>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Cambiar modo oscuro" hidden>◐</button>
+</div></header>
 
-<main id="exam">
-  <section class="page" data-page="1">
-    <div id="grade" class="grade-top"></div>
-    <div class="inst-head">
-      <div class="crest">
-        <svg viewBox="0 0 100 120" width="74" height="88" aria-label="Escudo escolar">
-          <path d="M50 4 L94 18 V58 C94 88 72 106 50 116 C28 106 6 88 6 58 V18 Z" fill="#fff" stroke="#000" stroke-width="3"/>
-          <path d="M50 12 L86 23 V58 C86 83 68 98 50 107 C32 98 14 83 14 58 V23 Z" fill="none" stroke="#000" stroke-width="1.2"/>
-          <line x1="14" y1="54" x2="86" y2="54" stroke="#000" stroke-width="1.2"/>
-          <polygon points="50,22 53.5,31.5 63.5,31.5 55.5,37.5 58.5,47 50,41.5 41.5,47 44.5,37.5 36.5,31.5 46.5,31.5" fill="#000"/>
-          <path d="M26 68 Q38 62 50 68 Q62 62 74 68 V86 Q62 80 50 86 Q38 80 26 86 Z" fill="none" stroke="#000" stroke-width="2"/>
-          <line x1="50" y1="68" x2="50" y2="86" stroke="#000" stroke-width="1.5"/>
-          <text x="50" y="99" font-size="7" font-family="Georgia,serif" text-anchor="middle" font-weight="bold">SCIENTIA</text>
-        </svg>
-      </div>
-      <div class="inst-text">
-        <div class="t1">Written Test - Comprehensive Exam Simulator</div>
-        <div class="t2">Student's name: <span class="fill">Irving Alexis Dominguez Villa</span> &nbsp; DATE: <span class="fill" id="today"></span></div>
-        <div class="t2">English Group: <span class="fill">311B</span> &nbsp; Professor: <span class="fill">Cruz Raúl García Coronado</span></div>
-      </div>
-      <div class="crest">
-        <svg viewBox="0 0 100 100" width="84" height="84" aria-label="Sello del departamento">
-          <defs>
-            <path id="arcTop" d="M 13 50 A 37 37 0 0 1 87 50"/>
-            <path id="arcBot" d="M 8 50 A 42 42 0 0 0 92 50"/>
-          </defs>
-          <circle cx="50" cy="50" r="47" fill="#fff" stroke="#000" stroke-width="3"/>
-          <circle cx="50" cy="50" r="33" fill="none" stroke="#000" stroke-width="1.2"/>
-          <text font-size="8.5" font-weight="bold" font-family="Arial" letter-spacing="1"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ENGLISH DEPARTMENT</textPath></text>
-          <text font-size="7.5" font-family="Arial"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">★ GROUP 311B ★</textPath></text>
-          <text x="50" y="58" text-anchor="middle" font-size="22" font-weight="bold" font-family="Georgia,serif">EN</text>
-        </svg>
-      </div>
+<div class="wrap">
+<!-- PORTADA -->
+<section class="panel on" id="panel-portada">
+  <div class="hero">
+    <span class="pill primary">Guía interactiva · Inglés gramatical</span>
+    <h1>Domina los tiempos verbales con práctica real</h1>
+    <p>Present Simple, Progressive, Past, Present Perfect y condicionales, con series aleatorias infinitas.</p>
+    <div class="cta">
+      <button class="btn primary" id="ctaStart" type="button">Iniciar práctica</button>
+      <button class="btn" id="ctaVerbs" type="button">Repasar verbos</button>
     </div>
-    <hr class="dbl">
-    <div class="sec" id="sec-I"></div>
-    <div class="sec" id="sec-II"></div>
-    <div class="sec" id="sec-III"></div>
-    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 1 of 6</span></div>
-  </section>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="sechead"><h2>Bloques del cuaderno</h2><span class="pill" id="structPill"></span></div>
+  <div class="grid2" id="units"></div>
+  <div class="foot"><button class="btn sm" id="resetBtn" type="button">Reiniciar progreso</button></div>
+</section>
 
-  <section class="page" data-page="2">
-    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Pronouns &amp; Present Progressive</span></div>
-    <div class="sec" id="sec-IV"></div>
-    <div class="sec" id="sec-V"></div>
-    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 2 of 6</span></div>
-  </section>
+<!-- CUADERNO -->
+<section class="panel" id="panel-cuaderno">
+  <div class="print-title">Cuaderno de práctica · Inglés gramatical</div>
+  <div class="card tools">
+    <button class="btn primary" id="btnGen" type="button">Nueva serie aleatoria</button>
+    <span class="pill" id="badgeSeries"></span>
+    <label class="pill">Enfoque <select class="sel" id="focus" style="min-height:30px"></select></label>
+    <label class="pill">Verbos <select class="sel" id="verbBank" style="min-height:30px"><option value="core">Base esencial (20)</option><option value="ext">Banco extendido (20 de 60)</option></select></label>
+    <span class="grow"></span>
+    <button class="btn" id="btnGrade" type="button">Verificar respuestas</button>
+    <button class="btn" id="btnKey" type="button">Mostrar / ocultar soluciones</button>
+    <button class="btn" id="btnClear" type="button">Limpiar</button>
+    <button class="btn" id="btnPrint" type="button">Imprimir / Guardar PDF</button>
+  </div>
+  <div class="card" id="result"></div>
+  <div id="sheet"></div>
+</section>
 
-  <section class="page" data-page="3">
-    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Past Simple &amp; Past Progressive</span></div>
-    <div class="sec" id="sec-VI"></div>
-    <div class="sec" id="sec-VII"></div>
-    <div class="sec" id="sec-VIII"></div>
-    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 3 of 6</span></div>
-  </section>
+<!-- REFERENCIA -->
+<section class="panel" id="panel-referencia">
+  <div class="sechead"><h2>Referencia de reglas</h2></div>
+  <div class="tools" id="refChips"></div>
+  <div class="refgrid" id="refgrid">
+    <article class="card ref" data-block="1"><h3>To Be y Present Simple</h3>
+      <table><tr><th>Presente</th><th>Pasado</th></tr><tr><td>I <b>am</b> · he/she/it <b>is</b> · we/you/they <b>are</b></td><td>I/he/she/it <b>was</b> · we/you/they <b>were</b></td></tr></table>
+      <ul><li>Nacimiento: <span class="ex">I was born</span>, <span class="ex">When were you born?</span></li>
+      <li>3ª persona: agrega <code>-s</code>; <code>-es</code> tras -ch, -sh, -s, -x, -o; consonante + y → <code>-ies</code>; <code>have → has</code>.</li>
+      <li>Negativo: <span class="ex">don't / doesn't + verbo base</span>. Pregunta: <span class="ex">Do / Does + sujeto + verbo base</span>.</li></ul>
+      <div class="pk"><b>Punto clave:</b> con <i>does / doesn't</i> el verbo principal pierde la -s (<span class="ex">doesn't have</span>, nunca <i>doesn't has</i>).</div></article>
+    <article class="card ref" data-block="2"><h3>Pronombres y posesivos</h3>
+      <table><tr><th>Sujeto</th><th>Objeto</th><th>Adj. pos.</th><th>Pron. pos.</th></tr>
+      <tr><td>I</td><td>me</td><td>my</td><td>mine</td></tr><tr><td>you</td><td>you</td><td>your</td><td>yours</td></tr>
+      <tr><td>he</td><td>him</td><td>his</td><td>his</td></tr><tr><td>she</td><td>her</td><td>her</td><td>hers</td></tr>
+      <tr><td>it</td><td>it</td><td>its</td><td>its</td></tr><tr><td>we</td><td>us</td><td>our</td><td>ours</td></tr>
+      <tr><td>they</td><td>them</td><td>their</td><td>theirs</td></tr></table>
+      <div class="pk"><b>Punto clave:</b> el adjetivo posesivo va antes de un sustantivo; el pronombre posesivo cierra la oración sin sustantivo. <i>its</i> no lleva apóstrofe.</div></article>
+    <article class="card ref" data-block="2"><h3>Present Progressive</h3>
+      <p><span class="ex">am / is / are + verbo-ing</span> para acciones en este momento.</p>
+      <ul><li>Termina en -e muda: se elimina (<span class="ex">bake → baking</span>, <span class="ex">come → coming</span>).</li>
+      <li>CVC con acento final: se duplica la consonante (<span class="ex">run → running</span>, <span class="ex">begin → beginning</span>).</li>
+      <li>Termina en -y: se conserva (<span class="ex">study → studying</span>). Nunca se duplica <i>x</i> (<span class="ex">relaxing</span>).</li>
+      <li>Doble vocal: no se duplica (<span class="ex">sleeping</span>).</li></ul></article>
+    <article class="card ref" data-block="3"><h3>Past Simple</h3>
+      <ul><li>Regulares: <code>-ed</code> (<span class="ex">worked</span>; <span class="ex">study → studied</span>; <span class="ex">plan → planned</span>).</li>
+      <li>Irregulares: se memorizan (<span class="ex">go → went</span>, <span class="ex">buy → bought</span>).</li>
+      <li>Negativo: <span class="ex">didn't + base</span>. Pregunta: <span class="ex">Did + sujeto + base</span>.</li></ul>
+      <div class="pk"><b>Punto clave:</b> tras <i>did / didn't</i> el verbo vuelve a su forma base (<span class="ex">didn't come</span>, no <i>didn't came</i>).</div></article>
+    <article class="card ref" data-block="3"><h3>Past Progressive vs. Past Simple</h3>
+      <p><span class="ex">was / were + verbo-ing</span> describe una acción en curso en el pasado.</p>
+      <ul><li><b>while</b> + acción en progreso o simultánea.</li><li><b>when</b> + acción corta que interrumpe (Past Simple).</li>
+      <li>Hora exacta en el pasado → Past Progressive.</li></ul>
+      <p><span class="ex">I was sleeping when the phone rang.</span></p></article>
+    <article class="card ref" data-block="4"><h3>Present Perfect</h3>
+      <p><span class="ex">have / has + participio</span>.</p>
+      <table><tr><th>Marcador</th><th>Uso</th></tr><tr><td>ever</td><td>preguntas: "alguna vez"</td></tr><tr><td>never</td><td>con verbo afirmativo: "nunca"</td></tr>
+      <tr><td>for</td><td>duración (<i>for two hours</i>)</td></tr><tr><td>since</td><td>punto de inicio (<i>since 2018</i>)</td></tr>
+      <tr><td>already</td><td>entre have/has y el participio: "ya"</td></tr><tr><td>yet</td><td>final de negativas y preguntas</td></tr></table></article>
+    <article class="card ref" data-block="4"><h3>Present Perfect vs. Past Simple</h3>
+      <ul><li>Tiempo terminado y específico (<i>yesterday, last night, in 2024, ago</i>) → <b>Past Simple</b>.</li>
+      <li>Periodo no concluido (<i>today, this month</i>), experiencias, resultado presente (<i>since, already</i>) → <b>Present Perfect</b>.</li>
+      <li>Personajes ya fallecidos → Past Simple.</li></ul>
+      <div class="pk"><b>Punto clave:</b> tras <i>did</i> siempre verbo base.</div></article>
+    <article class="card ref" data-block="5"><h3>Zero y First Conditional</h3>
+      <ul><li><b>Zero</b> (hechos y leyes): <span class="ex">If + Present Simple, Present Simple</span>.</li>
+      <li><b>First</b> (futuro posible): <span class="ex">If + Present Simple, will + base</span>.</li></ul>
+      <div class="pk"><b>Punto clave:</b> jamás uses <i>will</i> en la cláusula con <i>if</i>.</div></article>
+    <article class="card ref" data-block="5"><h3>Respuestas completas</h3>
+      <p>Estructura <span class="ex">SUJETO + VERBO + COMPLEMENTO</span>. Responde con el mismo tiempo de la pregunta.</p>
+      <ul><li><span class="ex">What are you doing? → I am taking a class.</span></li><li><span class="ex">Did he go? → No, he didn't.</span></li></ul></article>
+    <article class="card ref" data-block="6" style="grid-column:1/-1"><h3>Tabla de 60 verbos</h3>
+      <div class="tools" style="margin-bottom:8px"><input class="search" id="vsearch" type="search" placeholder="Buscar verbo (inglés o español)…" aria-label="Buscar verbo"></div>
+      <div class="vtable-wrap"><table id="vtable"></table></div></article>
+  </div>
+</section>
 
-  <section class="page" data-page="4">
-    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Present Perfect</span></div>
-    <div class="sec" id="sec-IX"></div>
-    <div class="sec" id="sec-X"></div>
-    <div class="sec" id="sec-XI"></div>
-    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 4 of 6</span></div>
-  </section>
-
-  <section class="page" data-page="5">
-    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Conditionals &amp; Reading</span></div>
-    <div class="sec" id="sec-XII"></div>
-    <div class="sec" id="sec-XIII"></div>
-    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 5 of 6</span></div>
-  </section>
-
-  <section class="page" data-page="6">
-    <div class="run-head"><span>Written Test - Comprehensive Exam Simulator</span><span>Verb Chart</span></div>
-    <div class="sec" id="sec-XIV"></div>
-    <div class="page-footer"><span>Prof. Cruz Raúl García Coronado · English 311B</span><span>Page 6 of 6</span></div>
-  </section>
-</main>
-<div id="toast"></div>
+<!-- TARJETAS -->
+<section class="panel" id="panel-tarjetas">
+  <div class="sechead"><h2>Tarjetas de verbos</h2><span class="pill primary" id="fcStat"></span></div>
+  <div class="tools">
+    <select class="sel" id="fcBank"><option value="core">Base esencial (20 verbos)</option><option value="all">Banco completo (60 verbos)</option></select>
+    <button class="btn sm" id="fcPending" type="button">Solo pendientes</button>
+    <button class="btn sm" id="fcShuffle" type="button">Mezclar</button>
+    <span class="pill" id="fcCount"></span>
+  </div>
+  <div class="fc-wrap" id="fcWrap"></div>
+  <div class="kbd"><kbd>Espacio</kbd> girar · <kbd>1</kbd>–<kbd>3</kbd> calificar · <kbd>←</kbd>/<kbd>→</kbd> navegar</div>
+</section>
+</div>
+<div id="toast" role="status"></div>
 
 <script>
+/* ============================ BANCO DE REACTIVOS ============================ */
 const BANK = {
   secI: [
     { q: "She are 16 years old.", a: ["She is 16 years old", "She's 16 years old", "She is sixteen years old"], rule: "Para tercera persona singular (He/She/It) el verbo To Be en presente es 'is', nunca 'are'." },
@@ -263,9 +361,9 @@ const BANK = {
     { q: "John works every day.", a: ["John doesn't work every day", "John does not work every day"], rule: "En negativo de 3ª persona usa 'doesn't' y quita la '-s' del verbo principal ('work')." },
     { q: "My brother studies architecture at university.", a: ["My brother doesn't study architecture at university", "My brother does not study architecture at university"], rule: "Usa 'doesn't' y regresa el verbo 'studies' a su forma base 'study'." },
     { q: "We don't live in a big apartment.", a: ["We live in a big apartment"], rule: "Para pasar a afirmativo con 'We', elimina 'don't' y conserva el verbo base 'live'." },
-    { q: "Alice has two brothers and one sister.", a: ["Alice doesn't have two brothers and one sister", "Alice does not have two brothers and one sister"], rule: "¡Clásico error de examen! El negativo de 'has' es 'doesn't have' (nunca 'doesn't has')." },
+    { q: "Alice has two brothers and one sister.", a: ["Alice doesn't have two brothers and one sister", "Alice does not have two brothers and one sister"], rule: "¡Error muy común! El negativo de 'has' es 'doesn't have' (nunca 'doesn't has')." },
     { q: "They play basketball on Tuesday afternoons.", a: ["They don't play basketball on Tuesday afternoons", "They do not play basketball on Tuesday afternoons"], rule: "Con el pronombre plural 'They', agrega 'don't' antes del verbo base." },
-    { q: "Mr. Garcia doesn't teach French on Mondays.", a: ["Mr. Garcia teaches French on Mondays"], rule: "Al pasar a afirmativo en 3ª persona, quita 'doesn't' y agrega '-es' a 'teach' -> 'teaches'." },
+    { q: "Mr. Torres doesn't teach French on Mondays.", a: ["Mr. Torres teaches French on Mondays"], rule: "Al pasar a afirmativo en 3ª persona, quita 'doesn't' y agrega '-es' a 'teach' -> 'teaches'." },
     { q: "She goes to the gym before work.", a: ["She doesn't go to the gym before work", "She does not go to the gym before work"], rule: "Con 'She', usa 'doesn't' y regresa 'goes' a su forma base 'go'." },
     { q: "You don't need a dictionary for this class.", a: ["You need a dictionary for this class"], rule: "Elimina el auxiliar negativo 'don't' y deja el verbo en forma base 'need'." },
     { q: "The museum opens at ten o'clock.", a: ["The museum doesn't open at ten o'clock", "The museum does not open at ten o'clock"], rule: "'The museum' (It) niega con 'doesn't' + verbo base sin '-s' ('open')." },
@@ -278,14 +376,8 @@ const BANK = {
     { q: "He doesn't do his laundry on Sundays.", a: ["He does his laundry on Sundays"], rule: "Al quitar 'doesn't', el verbo principal 'do' debe conjugarse en 3ª persona: 'does'." }
   ],
   secIV_rows: [
-    ["I", "me", "my", "mine"],
-    ["You", "you", "your", "yours"],
-    ["He", "him", "his", "his"],
-    ["She", "her", "her", "hers"],
-    ["It", "it", "its", "its"],
-    ["We", "us", "our", "ours"],
-    ["You (plural)", "you", "your", "yours"],
-    ["They", "them", "their", "theirs"]
+    ["I", "me", "my", "mine"], ["You", "you", "your", "yours"], ["He", "him", "his", "his"], ["She", "her", "her", "hers"],
+    ["It", "it", "its", "its"], ["We", "us", "our", "ours"], ["You (plural)", "you", "your", "yours"], ["They", "them", "their", "theirs"]
   ],
   secIV_B: [
     { s: ["This is not my car, it is ", "."], opts: ["her", "hers", "she"], a: "hers", rule: "Al final de la oración sin sustantivo después se requiere un Possessive Pronoun ('hers')." },
@@ -302,13 +394,13 @@ const BANK = {
     { s: ["These seats are not ", "; ours are in row five."], opts: ["their", "theirs", "them"], a: "theirs", rule: "Para reemplazar 'their seats' sin repetir el sustantivo se usa 'theirs'." },
     { s: ["The cat is drinking ", " milk in the kitchen."], opts: ["it", "its", "it's"], a: "its", rule: "El adjetivo posesivo de 'It' antes de un sustantivo ('milk') es 'its' (sin apóstrofe)." },
     { s: ["Can you help ", " with these heavy boxes, please?"], opts: ["we", "us", "ours"], a: "us", rule: "Después del verbo 'help' se requiere el Object Pronoun 'us'." },
-    { s: ["Mr. Coronado is ", " English professor this semester."], opts: ["we", "our", "ours"], a: "our", rule: "Antes del sustantivo 'English professor' va el adjetivo posesivo 'our'." },
-    { s: ["I don't eat Peanuts because I am allergic to ", "."], opts: ["they", "their", "them"], a: "them", rule: "Después de la preposición 'to' va el Object Pronoun 'them'." }
+    { s: ["Mr. Lopez is ", " English teacher this year."], opts: ["we", "our", "ours"], a: "our", rule: "Antes del sustantivo 'English teacher' va el adjetivo posesivo 'our'." },
+    { s: ["I don't eat peanuts because I am allergic to ", "."], opts: ["they", "their", "them"], a: "them", rule: "Después de la preposición 'to' va el Object Pronoun 'them'." }
   ],
   secV: [
     { s: ["Look! The children ", " ", " football in the yard."], v: "play", a1: ["are"], a2: ["playing"], rule: "'The children' (They) usa 'are' + 'playing' (play solo agrega -ing)." },
     { s: ["Quiet please! I ", " ", " for my final exam right now."], v: "study", a1: ["am"], a2: ["studying"], rule: "'I' usa 'am' + 'studying' (¡nunca quites la 'y' antes de agregar -ing!)." },
-    { s: ["My mother ", " ", " a delicious cake in the kitchen."], v: "bake", a1: ["is"], a2: ["baking"], rule: "'My mother' (She) usa 'is' + 'baking' (verbos terminados en '-e' muda la eliminan antes de -ing)." },
+    { s: ["My mother ", " ", " a delicious cake in the kitchen."], v: "bake", a1: ["is"], a2: ["baking"], rule: "'My mother' (She) usa 'is' + 'baking' (los verbos terminados en '-e' muda la eliminan antes de -ing)." },
     { s: ["We ", " ", " a trip to Oaxaca for next month."], v: "plan", a1: ["are"], a2: ["planning"], rule: "'We' usa 'are' + 'planning' (verbo CVC de una sílaba duplica la consonante final 'n')." },
     { s: ["The secretary ", " ", " an important email at the moment."], v: "write", a1: ["is"], a2: ["writing"], rule: "'The secretary' usa 'is' + 'writing' (quita la '-e' final y usa una sola 't')." },
     { s: ["Look at Pedro! He ", " ", " very fast in the park."], v: "run", a1: ["is"], a2: ["running"], rule: "'He' usa 'is' + 'running' (CVC: duplica la 'n' antes de -ing)." },
@@ -411,7 +503,7 @@ const BANK = {
     { s: ["I have ", " eaten sushi; I don't like raw fish."], a: ["never"], rule: "'never' se usa con el auxiliar afirmativo ('have never eaten') para expresar 'nunca'." },
     { s: ["She has ", " finished her exam, so she can go home now."], a: ["already"], rule: "'already' (ya) va entre have/has y el participio en oraciones afirmativas." },
     { s: ["Has the plane landed at the airport ", "?"], a: ["yet"], rule: "Al final de una pregunta en Present Perfect ('¿ya...?') se usa 'yet'." },
-    { s: ["Mr. Coronado has taught English ", " more than ten years."], a: ["for"], rule: "'more than ten years' es una cantidad de tiempo (duración) -> usa 'for'." },
+    { s: ["Mr. Lopez has taught English ", " more than ten years."], a: ["for"], rule: "'more than ten years' es una cantidad de tiempo (duración) -> usa 'for'." },
     { s: ["I haven't seen my cousins ", " last Christmas."], a: ["since"], rule: "'last Christmas' marca el momento exacto en que inició la acción -> usa 'since'." },
     { s: ["Have your parents ", " traveled by boat?"], a: ["ever"], rule: "En preguntas sobre experiencias de vida ('alguna vez') se coloca 'ever' antes del participio." },
     { s: ["Don't buy tickets! I have ", " bought them for us."], a: ["already"], rule: "Acción afirmativa que ya ocurrió antes de lo esperado -> 'already'." },
@@ -430,7 +522,7 @@ const BANK = {
     { s: ["Leonardo da Vinci ", " the Mona Lisa."], opts: ["painted", "has painted"], a: "painted", rule: "Acción realizada por un personaje histórico ya fallecido -> Simple Past ('painted')." },
     { s: ["I ", " my keys! I can't open the door right now."], opts: ["lost", "have lost"], a: "have lost", rule: "Acción pasada con resultado directo en el presente y sin fecha -> Present Perfect ('have lost')." },
     { s: ["We ", " a great movie on Netflix last night."], opts: ["have seen", "saw"], a: "saw", rule: "'last night' especifica cuándo ocurrió en el pasado -> Simple Past ('saw')." },
-    { s: ["Mr. Garcia ", " here since 2019."], opts: ["worked", "has worked"], a: "has worked", rule: "'since 2019' conecta el pasado con el presente -> Present Perfect ('has worked')." },
+    { s: ["Mr. Torres ", " here since 2019."], opts: ["worked", "has worked"], a: "has worked", rule: "'since 2019' conecta el pasado con el presente -> Present Perfect ('has worked')." },
     { s: ["Where did you ", " that jacket?"], opts: ["bought", "buy"], a: "buy", rule: "Después del auxiliar 'did' el verbo siempre va en forma base ('buy')." },
     { s: ["She ", " sushi before; this is her first time."], opts: ["didn't try", "has never tried"], a: "has never tried", rule: "Experiencia de vida hasta el momento actual ('before') -> Present Perfect ('has never tried')." },
     { s: ["They ", " from university two years ago."], opts: ["graduated", "have graduated"], a: "graduated", rule: "'two years ago' marca un punto cerrado en el pasado -> Simple Past ('graduated')." },
@@ -460,60 +552,46 @@ const BANK = {
     { s: ["If she eats too much chocolate, she ", " sick."], v: "feel", a: ["will feel", "'ll feel"], rule: "Consecuencia futura probable en First Conditional: 'will feel'." }
   ],
   secXIII_readings: [
-    {
-      text: "Yesterday at the office, everyone was very busy at 11:00 a.m. Laura was typing a financial report while Carlos was talking to an important client on the phone. Suddenly, the lights went out and the computers stopped working, so the manager sent everyone home early.",
+    { text: "Yesterday at the office, everyone was very busy at 11:00 a.m. Laura was typing a financial report while Carlos was talking to an important client on the phone. Suddenly, the lights went out and the computers stopped working, so the manager sent everyone home early.",
       qs: [
-        { q: "What was Laura doing at 11:00 a.m. yesterday?", rx: /^(laura|she)\s+was\s+(typing|writing)\s+(a\s+)?(financial\s+)?report/i, sample: "She was typing a financial report at 11:00 a.m.", rule: "Responde con SUBJECT + VERB + COMPLEMENT en Past Progressive: 'She was typing a financial report.'" },
+        { q: "What was Laura doing at 11:00 a.m. yesterday?", rx: /^(laura|she)\s+was\s+(typing|writing)\s+(a\s+)?(financial\s+)?report/i, sample: "She was typing a financial report at 11:00 a.m.", rule: "Responde con SUJETO + VERBO + COMPLEMENTO en Past Progressive: 'She was typing a financial report.'" },
         { q: "Who was Carlos talking to on the phone?", rx: /^(carlos|he)\s+was\s+(talking|speaking)\s+to\s+(an\s+important\s+client|a\s+client)/i, sample: "He was talking to an important client on the phone.", rule: "Oración completa en Past Progressive: 'Carlos / He was talking to an important client.'" },
-        { q: "What happened suddenly at the office?", rx: /^(suddenly\s*,?\s*)?(the\s+lights\s+went\s+out|the\s+computers\s+stopped\s+working)/i, sample: "The lights went out and the computers stopped working.", rule: "Usa SUBJECT + VERB en Past Simple: 'The lights went out (and the computers stopped working).'" },
+        { q: "What happened suddenly at the office?", rx: /^(suddenly\s*,?\s*)?(the\s+lights\s+went\s+out|the\s+computers\s+stopped\s+working)/i, sample: "The lights went out and the computers stopped working.", rule: "Usa SUJETO + VERBO en Past Simple: 'The lights went out (and the computers stopped working).'" },
         { q: "What did the manager do after the lights went out?", rx: /^(the\s+manager|he|she)\s+sent\s+everyone\s+home(\s+early)?/i, sample: "The manager sent everyone home early.", rule: "Oración completa en Past Simple: 'The manager / He sent everyone home early.'" }
-      ]
-    },
-    {
-      text: "Last Friday afternoon at the university library, Sofia was studying for her English exam while her friends were reading history books at the big table. Suddenly, the fire alarm rang loudly, so all the students left the building immediately.",
+      ] },
+    { text: "Last Friday afternoon at the university library, Sofia was studying for her English exam while her friends were reading history books at the big table. Suddenly, the fire alarm rang loudly, so all the students left the building immediately.",
       qs: [
-        { q: "Where was Sofia studying last Friday afternoon?", rx: /^(sofia|she)\s+was\s+studying\s+(at|in)\s+the\s+(university\s+)?library/i, sample: "She was studying at the university library.", rule: "Oración completa (SUBJECT + VERB + COMPLEMENT): 'She was studying at the university library.'" },
+        { q: "Where was Sofia studying last Friday afternoon?", rx: /^(sofia|she)\s+was\s+studying\s+(at|in)\s+the\s+(university\s+)?library/i, sample: "She was studying at the university library.", rule: "Oración completa (SUJETO + VERBO + COMPLEMENTO): 'She was studying at the university library.'" },
         { q: "What were her friends reading at the big table?", rx: /^(her\s+friends|they)\s+were\s+reading\s+history\s+books/i, sample: "They were reading history books at the big table.", rule: "Oración completa en Past Progressive plural: 'They were reading history books.'" },
         { q: "What happened suddenly in the library?", rx: /^(suddenly\s*,?\s*)?the\s+(fire\s+)?alarm\s+rang(\s+loudly)?/i, sample: "The fire alarm rang loudly.", rule: "Oración completa en Past Simple: 'The fire alarm rang loudly.'" },
         { q: "What did the students do when the alarm rang?", rx: /^((all\s+)?the\s+students|they)\s+left\s+the\s+(building|library)(\s+immediately)?/i, sample: "All the students left the building immediately.", rule: "Oración completa con el pasado de leave ('left'): 'They left the building immediately.'" }
-      ]
-    },
-    {
-      text: "Two days ago at the airport, Mr. Davis was drinking a cup of coffee while his wife was buying magazines at the bookshop. Suddenly, the airline canceled their flight to Madrid because of a snowstorm, so they stayed at a hotel near the terminal.",
+      ] },
+    { text: "Two days ago at the airport, Mr. Davis was drinking a cup of coffee while his wife was buying magazines at the bookshop. Suddenly, the airline canceled their flight to Madrid because of a snowstorm, so they stayed at a hotel near the terminal.",
       qs: [
-        { q: "What was Mr. Davis drinking at the airport?", rx: /^(mr\.?\s+davis|he)\s+was\s+drinking\s+(a\s+cup\s+of\s+)?coffee/i, sample: "He was drinking a cup of coffee at the airport.", rule: "Oración completa (SUBJECT + VERB + COMPLEMENT): 'He was drinking a cup of coffee.'" },
+        { q: "What was Mr. Davis drinking at the airport?", rx: /^(mr\.?\s+davis|he)\s+was\s+drinking\s+(a\s+cup\s+of\s+)?coffee/i, sample: "He was drinking a cup of coffee at the airport.", rule: "Oración completa (SUJETO + VERBO + COMPLEMENTO): 'He was drinking a cup of coffee.'" },
         { q: "What was his wife buying at the bookshop?", rx: /^(his\s+wife|mrs\.?\s+davis|she)\s+was\s+buying\s+magazines/i, sample: "She was buying magazines at the bookshop.", rule: "Oración completa en Past Progressive: 'She was buying magazines at the bookshop.'" },
         { q: "Why did the airline cancel their flight to Madrid?", rx: /^((the\s+airline|it|they)\s+canceled\s+(their|the)\s+flight\s+because\s+of\s+(a\s+)?snowstorm|because\s+there\s+was\s+a\s+snowstorm|(the\s+airline|they)\s+canceled\s+it\s+because\s+of\s+(a\s+)?snowstorm)/i, sample: "The airline canceled their flight because of a snowstorm.", rule: "Responde con estructura completa: 'The airline canceled their flight because of a snowstorm.'" },
         { q: "Where did they stay after the flight was canceled?", rx: /^(they|mr\.?\s+davis\s+and\s+his\s+wife)\s+stayed\s+(at|in)\s+a\s+hotel(\s+near\s+the\s+terminal)?/i, sample: "They stayed at a hotel near the terminal.", rule: "Oración completa en Past Simple: 'They stayed at a hotel near the terminal.'" }
-      ]
-    }
+      ] }
   ],
   secXIII_open: [
     { q: "Where were you born?", rx: /^i\s+was\s+born\s+in\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I was born in Tampico, Tamaulipas.", rule: "Debes responder con oración completa en pasado: 'I was born in [tu ciudad/país].' (Nunca 'I am born')." },
     { q: "What did you eat for lunch yesterday?", rx: /^i\s+(ate|had)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I ate chicken tacos for lunch yesterday.", rule: "La pregunta está en Past Simple ('did you eat'), responde con 'I ate [comida]...' o 'I had [comida]...'." },
-    { q: "Does AMLO speak German?", rx: /^(no\s*,?\s*he\s+(doesn't|does\s+not)(\s+speak\s+german)?|he\s+(doesn't|does\s+not)\s+speak\s+german)/i, sample: "No, he doesn't speak German.", rule: "Pregunta capciosa del profesor en 3ª persona singular: 'No, he doesn't.' o 'No, he doesn't speak German.'" },
+    { q: "Does a cat speak German?", rx: /^(no\s*,?\s*(it|a\s+cat)\s+(doesn't|does\s+not)(\s+speak\s+german)?|(it|a\s+cat)\s+(doesn't|does\s+not)\s+speak\s+german)/i, sample: "No, it doesn't speak German.", rule: "Pregunta capciosa en 3ª persona singular: 'No, it doesn't.' o 'No, it doesn't speak German.'" },
     { q: "Have you ever traveled to Mars?", rx: /^(no\s*,?\s*i\s+(haven't|have\s+not)|no\s*,?\s*i\s+have\s+never\s+traveled\s+to\s+mars|i\s+have\s+never\s+traveled\s+to\s+mars)/i, sample: "No, I have never traveled to Mars.", rule: "Pregunta en Present Perfect ('Have you ever...'): responde con el mismo auxiliar: 'No, I haven't.' o 'No, I have never traveled to Mars.'" },
-    { q: "What are you doing right now?", rx: /^i\s*(am|'m)\s+(taking|doing|answering|solving|studying|writing|completing)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I am taking an English exam right now.", rule: "Pregunta en Present Progressive: responde con 'I am + verbo -ing + complemento' (ej. 'I am taking an English exam right now')." },
+    { q: "What are you doing right now?", rx: /^i\s*(am|'m)\s+(taking|doing|answering|solving|studying|writing|completing)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "I am studying English right now.", rule: "Pregunta en Present Progressive: responde con 'I am + verbo -ing + complemento' (ej. 'I am studying English right now')." },
     { q: "What will you do if it rains this weekend?", rx: /^(if\s+it\s+rains(\s+this\s+weekend)?\s*,?\s*i\s+(will|'ll)\s+[a-z]{2,}.+|i\s+(will|'ll)\s+[a-z]{2,}.+)/i, sample: "If it rains this weekend, I will stay at home and watch movies.", rule: "Pregunta en First Conditional: responde con 'I will + verbo base + complemento' (ej. 'I will stay at home if it rains')." },
-    { q: "Does Claudia Sheinbaum live in Japan?", rx: /^(no\s*,?\s*she\s+(doesn't|does\s+not)(\s+live\s+in\s+japan)?|she\s+(doesn't|does\s+not)\s+live\s+in\s+japan)/i, sample: "No, she doesn't live in Japan. She lives in Mexico.", rule: "Tercera persona femenina en Present Simple: 'No, she doesn't live in Japan.'" },
-    { q: "What time did you wake up today?", rx: /^i\s+(woke\s+up|waked\s+up|got\s+up)\s+(at|around)\s+[a-z0-9:.\s]{1,}/i, sample: "I woke up at 6:30 a.m. today.", rule: "Usa SUBJECT + VERB en Past Simple ('woke up') + 'at [hora]': 'I woke up at 7:00 a.m. today.'" },
+    { q: "Does a penguin live in the desert?", rx: /^(no\s*,?\s*(it|a\s+penguin)\s+(doesn't|does\s+not)(\s+live\s+in\s+the\s+desert)?|(it|a\s+penguin)\s+(doesn't|does\s+not)\s+live\s+in\s+the\s+desert)/i, sample: "No, it doesn't live in the desert. It lives in cold places.", rule: "Tercera persona en Present Simple: 'No, it doesn't live in the desert.'" },
+    { q: "What time did you wake up today?", rx: /^i\s+(woke\s+up|waked\s+up|got\s+up)\s+(at|around)\s+[a-z0-9:.\s]{1,}/i, sample: "I woke up at 6:30 a.m. today.", rule: "Usa SUJETO + VERBO en Past Simple ('woke up') + 'at [hora]': 'I woke up at 7:00 a.m. today.'" },
     { q: "Have you already finished university?", rx: /^(no\s*,?\s*i\s+(haven't|have\s+not)(\s+finished\s+university(\s+yet)?)?|yes\s*,?\s*i\s+have(\s+already\s+finished\s+university)?)/i, sample: "No, I haven't finished university yet.", rule: "Pregunta con 'Have you...': responde usando 'No, I haven't finished university yet' o 'Yes, I have'." },
-    { q: "Where does your English professor work?", rx: /^(he|my\s+(english\s+)?professor|prof\.?\s+cruz\s+ra[uú]l\s*([a-z\s]*)?)\s+works\s+(at|in)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "He works at the university.", rule: "En 3ª persona del Present Simple recuerda agregar '-s' al verbo: 'He works at the university.'" },
+    { q: "Where does your English teacher work?", rx: /^(he|she|my\s+(english\s+)?(teacher|professor))\s+works\s+(at|in)\s+[a-z0-9\u00C0-\u017F\s,.'-]{2,}/i, sample: "She works at a language school.", rule: "En 3ª persona del Present Simple recuerda agregar '-s' al verbo: 'She works at a language school.'" },
     { q: "Did Christopher Columbus discover America in 2020?", rx: /^(no\s*,?\s*he\s+(didn't|did\s+not)(\s+discover\s+america\s+in\s+2020)?|he\s+(didn't|did\s+not)\s+discover\s+america\s+in\s+2020)/i, sample: "No, he didn't discover America in 2020. He discovered it in 1492.", rule: "Pregunta capciosa en Past Simple: responde con 'No, he didn't (discover America in 2020).'" },
     { q: "What were you doing at 10:00 p.m. last night?", rx: /^i\s+was\s+[a-z]+ing\s+.+/i, sample: "I was sleeping in my bedroom at 10:00 p.m. last night.", rule: "La pregunta está en Past Progressive ('What were you doing...'): responde con 'I was + verbo-ing + complemento'." }
   ]
 };
 
-// =========================================================================
-// BANCO DE 60 VERBOS (Fiel a la lista oficial del Prof. Cruz Raúl García Coronado)
-// =========================================================================
-const PROF_20_ORDER = [
-  "work","drink","come","play","do","go","take","study","read","love",
-  "dance","write","see","sleep","relax","speak","watch","have","begin","finish"
-];
-
+const PROF_20_ORDER = ["work","drink","come","play","do","go","take","study","read","love","dance","write","see","sleep","relax","speak","watch","have","begin","finish"];
 const VERBS_60 = [
-  // Los 20 favoritos del profe
   { inf:"work", past:["worked"], part:["worked"], ger:["working"], es:"trabajar" },
   { inf:"drink", past:["drank"], part:["drunk"], ger:["drinking"], es:"beber" },
   { inf:"come", past:["came"], part:["come"], ger:["coming"], es:"venir" },
@@ -534,7 +612,6 @@ const VERBS_60 = [
   { inf:"have", past:["had"], part:["had"], ger:["having"], es:"tener, haber" },
   { inf:"begin", past:["began"], part:["begun"], ger:["beginning"], es:"empezar" },
   { inf:"finish", past:["finished"], part:["finished"], ger:["finishing"], es:"terminar" },
-  // 40 verbos adicionales de la hoja oficial del profesor
   { inf:"buy", past:["bought"], part:["bought"], ger:["buying"], es:"comprar" },
   { inf:"bring", past:["brought"], part:["brought"], ger:["bringing"], es:"traer" },
   { inf:"catch", past:["caught"], part:["caught"], ger:["catching"], es:"atrapar" },
@@ -578,885 +655,473 @@ const VERBS_60 = [
 ];
 const VERB_MAP = Object.fromEntries(VERBS_60.map(v => [v.inf, v]));
 
-// =========================================================================
-// UTILIDADES Y DIAGNÓSTICO INTELIGENTE DE ORTOGRAFÍA
-// =========================================================================
-const STATE = {
-  verbMode: "prof20", // "prof20" | "random60"
-  examSeed: 1,
-  current: {},
-  tasks: []
-};
+/* ============================ ESTRUCTURA ============================ */
+const BLOCKS = [
+  { id:1, title:"Present Simple y To Be", desc:"Corrección de oraciones, tercera persona y afirmativo/negativo", secs:["I","II","III"] },
+  { id:2, title:"Pronombres y Present Progressive", desc:"Pronombres personales y posesivos, to be + gerundio", secs:["IV","V"] },
+  { id:3, title:"Past Simple y Past Progressive", desc:"Pasados regulares e irregulares, acciones en progreso e interrupciones", secs:["VI","VII","VIII"] },
+  { id:4, title:"Present Perfect", desc:"Participios, ever/never/for/since/already/yet y contraste con el pasado", secs:["IX","X","XI"] },
+  { id:5, title:"Condicionales y lectura", desc:"Zero y First Conditional, comprensión lectora y respuestas completas", secs:["XII","XIII"] },
+  { id:6, title:"Tabla de verbos", desc:"Past Simple, Past Participle y gerundio de 20 verbos", secs:["XIV"] }
+];
+const SEC_BLOCK = {};
+BLOCKS.forEach(b => b.secs.forEach(s => SEC_BLOCK[s] = b.id));
 
-function pick(arr, n) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy.slice(0, n);
+/* ============================ UTILIDADES ============================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pick(arr, n){ const c=[...arr]; for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];} return c.slice(0,n); }
+function norm(str, keep=false){ let s=(str||"").toLowerCase().replace(/[’‘`]/g,"'").trim(); if(!keep) s=s.replace(/[.?!,;]+$/g,""); return s.replace(/\s+/g," ").trim(); }
+function expandContractions(s){
+  return s.replace(/\bcan't\b/g,"cannot").replace(/\bwon't\b/g,"will not").replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not")
+    .replace(/\bdidn't\b/g,"did not").replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not").replace(/\bwasn't\b/g,"was not")
+    .replace(/\bweren't\b/g,"were not").replace(/\bhaven't\b/g,"have not").replace(/\bhasn't\b/g,"has not").replace(/\bhadn't\b/g,"had not")
+    .replace(/\bi'm\b/g,"i am").replace(/\byou're\b/g,"you are").replace(/\bwe're\b/g,"we are").replace(/\bthey're\b/g,"they are")
+    .replace(/\bhe's\b/g,"he is").replace(/\bshe's\b/g,"she is").replace(/\bit's\b/g,"it is").replace(/\bi'll\b/g,"i will")
+    .replace(/\byou'll\b/g,"you will").replace(/\bhe'll\b/g,"he will").replace(/\bshe'll\b/g,"she will").replace(/\bwe'll\b/g,"we will")
+    .replace(/\bthey'll\b/g,"they will").replace(/\b0([1-9]:[0-5][0-9])\b/g,"$1");
 }
-
-function norm(str, keepPunct = false) {
-  let s = (str || "").toLowerCase().replace(/[’‘`]/g, "'").trim();
-  if (!keepPunct) s = s.replace(/[.?!,;]+$/g, "");
-  return s.replace(/\s+/g, " ").trim();
+function matchAnswer(userRaw, list){
+  const u1=norm(userRaw), u2=expandContractions(u1);
+  if(!u1) return false;
+  return list.some(v => { const t1=norm(v), t2=expandContractions(t1); return u1===t1 || u2===t2; });
 }
-
-function expandContractions(s) {
-  return s
-    .replace(/\bcan't\b/g, "cannot")
-    .replace(/\bwon't\b/g, "will not")
-    .replace(/\bshan't\b/g, "shall not")
-    .replace(/\bdon't\b/g, "do not")
-    .replace(/\bdoesn't\b/g, "does not")
-    .replace(/\bdidn't\b/g, "did not")
-    .replace(/\bisn't\b/g, "is not")
-    .replace(/\baren't\b/g, "are not")
-    .replace(/\bwasn't\b/g, "was not")
-    .replace(/\bweren't\b/g, "were not")
-    .replace(/\bhaven't\b/g, "have not")
-    .replace(/\bhasn't\b/g, "has not")
-    .replace(/\bhadn't\b/g, "had not")
-    .replace(/\bi'm\b/g, "i am")
-    .replace(/\byou're\b/g, "you are")
-    .replace(/\bwe're\b/g, "we are")
-    .replace(/\bthey're\b/g, "they are")
-    .replace(/\bhe's\b/g, "he is")
-    .replace(/\bshe's\b/g, "she is")
-    .replace(/\bit's\b/g, "it is")
-    .replace(/\bi'll\b/g, "i will")
-    .replace(/\byou'll\b/g, "you will")
-    .replace(/\bhe'll\b/g, "he will")
-    .replace(/\bshe'll\b/g, "she will")
-    .replace(/\bwe'll\b/g, "we will")
-    .replace(/\bthey'll\b/g, "they will")
-    .replace(/\b0([1-9]:[0-5][0-9])\b/g, "$1");
-}
-
-function matchAnswer(userRaw, validList) {
-  const u1 = norm(userRaw);
-  const u2 = expandContractions(u1);
-  if (!u1) return false;
-  return validList.some(v => {
-    const t1 = norm(v);
-    const t2 = expandContractions(t1);
-    return u1 === t1 || u2 === t2;
-  });
-}
-
-function diagnoseVerbError(verbObj, col, userVal) {
-  const u = norm(userVal);
-  const inf = verbObj.inf;
-  if (!u) return `Celda vacía. Forma correcta de "${inf}": ${verbObj[col][0]}.`;
-
-  if (col === "ger") {
-    const target = verbObj.ger[0];
-    if (inf.endsWith("e") && !inf.endsWith("ee") && u === inf + "ing") {
-      return `¡Ojo con la 'e' muda! En verbos terminados en '-e' como "${inf}", debes eliminar la 'e' antes de agregar '-ing' → "${target}" (nunca "${u}").`;
-    }
-    if (inf === "come" && (u === "comming" || u === "comeing")) {
-      return `¡Error clásico en "${inf}"! Elimina la '-e' y NO dupliques la 'm' → "coming".`;
-    }
-    if (inf === "write" && (u === "writting" || u === "writeing")) {
-      return `¡Cuidado con "${inf}"! En el gerundio "writing" solo va UNA 't' (a diferencia del participio "written").`;
-    }
-    if (inf.endsWith("y") && u === inf.slice(0, -1) + "ing") {
-      return `¡Nunca elimines la 'y' en el gerundio! Conserva la 'y' y agrega '-ing': "${inf}" → "${target}" (nunca "${u}").`;
-    }
-    const doubleGerunds = ["beginning","running","swimming","cutting","sitting","putting","getting","forgetting","planning","stopping","winning"];
-    if (doubleGerunds.includes(target) && u === inf + "ing") {
-      const last = inf[inf.length - 1];
-      return `¡Regla CVC! En "${inf}" debes duplicar la consonante final '${last.toUpperCase()}' antes de agregar '-ing' → "${target}".`;
-    }
-    if (inf === "relax" && u === "relaxxing") {
-      return `En inglés jamás se duplica la letra 'x': el gerundio de "relax" es "relaxing".`;
-    }
+function diagnoseVerbError(verbObj, col, userVal){
+  const u=norm(userVal), inf=verbObj.inf;
+  if(!u) return `Celda vacía. Forma correcta de "${inf}": ${verbObj[col][0]}.`;
+  if(col==="ger"){
+    const target=verbObj.ger[0];
+    if(inf.endsWith("e") && !inf.endsWith("ee") && u===inf+"ing") return `¡Ojo con la 'e' muda! En verbos terminados en '-e' como "${inf}", elimina la 'e' antes de '-ing' → "${target}".`;
+    if(inf==="come" && (u==="comming"||u==="comeing")) return `En "${inf}" elimina la '-e' y NO dupliques la 'm' → "coming".`;
+    if(inf==="write" && (u==="writting"||u==="writeing")) return `En el gerundio "writing" solo va UNA 't' (a diferencia del participio "written").`;
+    if(inf.endsWith("y") && u===inf.slice(0,-1)+"ing") return `Nunca elimines la 'y' en el gerundio: "${inf}" → "${target}".`;
+    const dbl=["beginning","running","swimming","cutting","sitting","putting","getting","forgetting","planning","stopping","winning"];
+    if(dbl.includes(target) && u===inf+"ing") return `Regla CVC: en "${inf}" duplica la consonante final '${inf[inf.length-1].toUpperCase()}' antes de '-ing' → "${target}".`;
+    if(inf==="relax" && u==="relaxxing") return `En inglés no se duplica la 'x': el gerundio de "relax" es "relaxing".`;
     return `Gerundio incorrecto para "${inf}". Debe ser "${target}".`;
   }
-
-  if (col === "past") {
-    const target = verbObj.past[0];
-    if (u === inf + "ed" && target !== inf + "ed") {
-      if (inf === "study") return `"study" termina en consonante + 'y': cambia la 'y' por '-ied' → "studied".`;
-      if (inf === "plan" || inf === "stop") return `Verbo CVC: duplica la consonante final antes de '-ed' → "${target}".`;
+  if(col==="past"){
+    const target=verbObj.past[0];
+    if(u===inf+"ed" && target!==inf+"ed"){
+      if(inf==="study") return `"study" termina en consonante + 'y': cambia la 'y' por '-ied' → "studied".`;
+      if(inf==="plan"||inf==="stop") return `Verbo CVC: duplica la consonante final antes de '-ed' → "${target}".`;
       return `"${inf}" es un verbo IRREGULAR; no agrega '-ed'. Su pasado simple es "${target}".`;
     }
-    if (verbObj.part.includes(u) && !verbObj.past.includes(u)) {
-      return `Escribiste el Past Participle ("${u}"). El Past Simple de "${inf}" es "${target}".`;
-    }
+    if(verbObj.part.includes(u) && !verbObj.past.includes(u)) return `Escribiste el Past Participle ("${u}"). El Past Simple de "${inf}" es "${target}".`;
     return `Past Simple de "${inf}": "${target}".`;
   }
-
-  if (col === "part") {
-    const target = verbObj.part[0];
-    if (verbObj.past.includes(u) && !verbObj.part.includes(u)) {
-      return `¡No confundas columnas! "${u}" es el Past Simple; el Past Participle de "${inf}" es "${target}".`;
-    }
-    if (inf === "write" && u === "writen") {
-      return `El participio de "write" se escribe con DOBLE 't': "written".`;
-    }
-    if (inf === "come" && u === "came") {
-      return `¡Trampa clásica! En "come", el Past Participle vuelve a ser "come" (eat | ate | eaten, pero come | came | come).`;
-    }
-    if (inf === "run" && u === "ran") {
-      return `En "run", el Past Participle vuelve a ser "run" (run | ran | run).`;
-    }
+  if(col==="part"){
+    const target=verbObj.part[0];
+    if(verbObj.past.includes(u) && !verbObj.part.includes(u)) return `"${u}" es el Past Simple; el Past Participle de "${inf}" es "${target}".`;
+    if(inf==="write" && u==="writen") return `El participio de "write" lleva DOBLE 't': "written".`;
+    if(inf==="come" && u==="came") return `En "come", el Past Participle vuelve a ser "come" (come | came | come).`;
+    if(inf==="run" && u==="ran") return `En "run", el Past Participle vuelve a ser "run" (run | ran | run).`;
     return `Past Participle de "${inf}": "${target}".`;
   }
   return `Respuesta correcta: ${verbObj[col][0]}`;
 }
+function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),3000); }
 
-function toast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("on");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove("on"), 3400);
+/* ============================ PERSISTENCIA ============================ */
+const SLUG = "ingles-practica-gramatical";
+const KEY = "lexmind_guide_" + SLUG + "_v2";
+let P = loadP();
+function loadP(){
+  const d = { cards:{}, runs:0, best:{}, last:null };
+  try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if(r && typeof r==="object") return Object.assign(d, r); } catch(e){}
+  return d;
+}
+function saveP(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} }
+
+/* ============================ TEMA ============================ */
+const isEmbedded = window.self !== window.top;
+function readTheme(){
+  try { const q=new URLSearchParams(location.search).get("theme"); if(q==="dark"||q==="light") return q; } catch(e){}
+  try { for(const k of ["lexmind-theme","lexmind_theme","theme","darkMode"]){ const v=localStorage.getItem(k); if(v==="dark"||v==="true") return "dark"; if(v==="light"||v==="false") return "light"; } } catch(e){}
+  return (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
+function setTheme(t){ document.documentElement.setAttribute("data-theme", t); }
+setTheme(readTheme());
+window.addEventListener("storage", () => setTheme(readTheme()));
+window.addEventListener("message", e => { const d=e.data; if(d && d.type==="lexmind-theme" && (d.theme==="dark"||d.theme==="light")) setTheme(d.theme); });
+
+/* ============================ ESTADO DEL CUADERNO ============================ */
+const STATE = { verbMode:"core", seed:1, current:{}, tasks:[], focus:"all" };
+
+function secHead(sec, title){
+  return `<div class="sec-h"><div><span class="sec-no">${sec}</span>${title}</div><span class="sec-score" data-sec="${sec}"></span></div>`;
+}
+function itemShell(id, inner, keyText){
+  return `<div class="item" id="wrap_${id}">${inner}<span class="mark"></span><div class="fb"><span class="ans"></span> — <span class="rule"></span></div><div class="key">Solución: ${esc(keyText)}</div></div>`;
+}
+function inp(id, w, ph){ return `<input id="${id}" class="blank" style="width:${w}px" type="text" autocomplete="off" spellcheck="false"${ph?` placeholder="${esc(ph)}"`:""}>`; }
+
+/* ítem en línea con 1..n huecos */
+function lineItem(o){
+  const n = o.accs.length;
+  let html = `<span class="n">${o.num}.</span> `;
+  for(let i=0;i<n;i++){ html += esc(o.parts[i]) + inp(`${o.id}_${i}`, o.widths[i], o.ph && o.ph[i]); }
+  html += esc(o.parts[n]);
+  const body = `<div class="line"><div>${html}</div>${o.hint?`<span class="vb">(${esc(o.hint)})</span>`:""}</div>`;
+  STATE.tasks.push({ sec:o.sec, pts:o.pts, id:o.id, grade:()=>{
+    const ins = o.accs.map((_,i)=>document.getElementById(`${o.id}_${i}`));
+    const oks = ins.map((el,i)=>matchAnswer(el.value, o.accs[i]));
+    const ok = oks.every(Boolean);
+    return { ok, inputs:ins, bad:ins.filter((_,i)=>!oks[i]), ans:o.ans, rule:o.diag ? o.diag(ins,oks) : o.rule };
+  }});
+  return itemShell(o.id, body, o.ans);
+}
+/* ítem pregunta/respuesta (I, II, III) */
+function rowItem(o){
+  const body = `<div class="row2"><div><span class="n">${o.num}.</span> ${esc(o.q)}</div><div class="a">${o.lead?`<span class="lead">${esc(o.lead)}</span>`:""}<input id="${o.id}" class="blank ${o.lead?"grow":"full"}" type="text" autocomplete="off" spellcheck="false"></div></div>`;
+  STATE.tasks.push({ sec:o.sec, pts:1, id:o.id, grade:()=>{
+    const el=document.getElementById(o.id); const ok=matchAnswer(el.value, o.acc);
+    let rule=o.rule; if(!ok && o.warn) rule=o.warn(el.value);
+    return { ok, inputs:[el], bad:[el], ans:o.ans, rule };
+  }});
+  return itemShell(o.id, body, o.ans);
+}
+/* ítem con opciones */
+function choiceItem(o){
+  const w = Math.max(125, o.a.length*9);
+  const opts = o.opts.map(x=>`<button type="button" class="opt" data-target="${o.id}" data-val="${esc(x)}">${esc(x)}</button>`).join("");
+  const body = `<div><span class="n">${o.num}.</span> ${esc(o.s[0])}${inp(o.id,w)}${esc(o.s[1])}</div><div class="opts-line">${opts}</div>`;
+  STATE.tasks.push({ sec:o.sec, pts:o.pts, id:o.id, grade:()=>{
+    const el=document.getElementById(o.id); const ok=matchAnswer(el.value,[o.a]);
+    return { ok, inputs:[el], bad:[el], ans:o.a, rule:o.rule };
+  }});
+  return itemShell(o.id, body, o.a);
+}
+/* ítem de respuesta abierta */
+function openItem(o){
+  const body = `<div class="open"><span class="n">${o.num}.</span> ${esc(o.q.q)}<input id="${o.id}" class="blank full" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe una oración completa (sujeto + verbo + complemento)…"></div>`;
+  STATE.tasks.push({ sec:o.sec, pts:o.pts, id:o.id, grade:()=>{
+    const el=document.getElementById(o.id); const val=expandContractions(norm(el.value));
+    const ok = o.q.rx.test(val) && val.split(" ").length>=3;
+    return { ok, inputs:[el], bad:[el], ans:o.q.sample, rule:o.q.rule };
+  }});
+  return itemShell(o.id, body, o.q.sample);
 }
 
-// =========================================================================
-// GENERACIÓN Y RENDERIZADO DEL EXAMEN
-// =========================================================================
-function buildExam() {
-  document.body.classList.remove("graded-on", "show-key");
-  document.getElementById("btnKey").classList.remove("on");
+function buildSeries(){
+  document.body.classList.remove("graded-on","show-key");
+  $("#result").classList.remove("on");
   STATE.tasks = [];
+  const C = STATE.current;
+  C.secI=pick(BANK.secI,6); C.secII=pick(BANK.secII,6); C.secIII=pick(BANK.secIII,6);
+  C.secIV_B=pick(BANK.secIV_B,4); C.secV=pick(BANK.secV,10);
+  C.secVI=[...pick(BANK.secVI_aff,2).map(x=>({...x,kind:"aff"})),...pick(BANK.secVI_neg,2).map(x=>({...x,kind:"neg"})),...pick(BANK.secVI_q,1).map(x=>({...x,kind:"q"}))];
+  const s71=pick(BANK.secVII.filter(x=>x.type===1),4), s72=pick(BANK.secVII.filter(x=>x.type===2),1);
+  C.secVII=[...s71.slice(0,3), s72[0], s71[3]];
+  C.secVIII=[...pick(BANK.secVIII_prac,3), ...pick(BANK.secVIII_theo,2)];
+  C.secIX=pick(BANK.secIX,5); C.secX=pick(BANK.secX,5); C.secXI=pick(BANK.secXI,5);
+  C.secXII=[...pick(BANK.secXII_zero,3), ...pick(BANK.secXII_first,3)];
+  C.reading=pick(BANK.secXIII_readings,1)[0]; C.open=pick(BANK.secXIII_open,5);
+  renderAll(); renderVerbSection(); updateBadges(); applyFocus(); renderPortada();
+}
 
-  STATE.current.secI = pick(BANK.secI, 6);
-  STATE.current.secII = pick(BANK.secII, 6);
-  STATE.current.secIII = pick(BANK.secIII, 6);
-  STATE.current.secIV_B = pick(BANK.secIV_B, 4);
-  STATE.current.secV = pick(BANK.secV, 10);
-  STATE.current.secVI = [
-    ...pick(BANK.secVI_aff, 2).map(x => ({ ...x, kind: "aff" })),
-    ...pick(BANK.secVI_neg, 2).map(x => ({ ...x, kind: "neg" })),
-    ...pick(BANK.secVI_q, 1).map(x => ({ ...x, kind: "q" }))
-  ];
-  const s7_1 = pick(BANK.secVII.filter(x => x.type === 1), 4);
-  const s7_2 = pick(BANK.secVII.filter(x => x.type === 2), 1);
-  STATE.current.secVII = [...s7_1.slice(0, 3), s7_2[0], s7_1[3]];
+function renderAll(){
+  const C = STATE.current;
+  $("#sec-I").innerHTML = secHead("I","Correct the sentences. Rewrite them in the blanks on the right. (6 points · 1 pt each)") +
+    C.secI.map((it,i)=>rowItem({sec:"I",id:`s1_${i}`,num:i+1,q:it.q,acc:it.a,ans:it.a[0]+".",rule:it.rule})).join("");
 
-  STATE.current.secVIII = [
-    ...pick(BANK.secVIII_prac, 3),
-    BANK.secVIII_theo[0],
-    BANK.secVIII_theo[1]
-  ];
+  $("#sec-II").innerHTML = secHead("II","Rewrite these sentences about Anna / John using the third person. (6 points · 1 pt each)") +
+    C.secII.map((it,i)=>rowItem({sec:"II",id:`s2_${i}`,num:i+1,q:it.q,lead:it.lead,acc:[...it.a,...it.a.map(x=>`${it.lead} ${x}`)],ans:`${it.lead} ${it.a[0]}.`,rule:it.rule,
+      warn:v=>/\bmy\b/i.test(v)?"¡No cambiaste 'my'! En 3ª persona usa 'her' (Anna/She) o 'his' (John/He). "+it.rule:it.rule})).join("");
 
-  STATE.current.secIX = pick(BANK.secIX, 5);
-  STATE.current.secX = pick(BANK.secX, 5);
-  STATE.current.secXI = pick(BANK.secXI, 5);
-  STATE.current.secXII = [
-    ...pick(BANK.secXII_zero, 3),
-    ...pick(BANK.secXII_first, 3)
-  ];
-  STATE.current.reading = pick(BANK.secXIII_readings, 1)[0];
-  STATE.current.open = pick(BANK.secXIII_open, 5);
+  $("#sec-III").innerHTML = secHead("III","Change positive sentences into negatives and negative sentences into positives. (6 points · 1 pt each)") +
+    C.secIII.map((it,i)=>rowItem({sec:"III",id:`s3_${i}`,num:i+1,q:it.q,acc:it.a,ans:it.a[0]+".",rule:it.rule})).join("");
 
-  renderAllSections();
-  renderVerbSection();
+  // IV
+  const colNames=["Subject Pronoun","Object Pronoun","Possessive Adjective","Possessive Pronoun"];
+  const blankCols=[1,2,3,2,3,1,3,2].map(c=>(c+Math.floor(Math.random()*3))%4);
+  let rowsHtml="";
+  BANK.secIV_rows.forEach((row,r)=>{
+    const bc=blankCols[r], id=`s4_a_${r}`, exp=row[bc].replace(/\s*\(plural\)/i,"");
+    const acc = (bc===0 && r===6) ? ["you","you (plural)"] : [exp];
+    STATE.tasks.push({sec:"IV",pts:1,id,grade:()=>{ const el=document.getElementById(id); return {ok:matchAnswer(el.value,acc),inputs:[el],bad:[el],ans:`(${r+1}) ${exp}`,rule:`Fila "${row[0]}" → ${colNames[bc]}: "${exp}".`}; }});
+    rowsHtml += "<tr>"+row.map((val,c)=> c===bc ? `<td class="cell item" id="wrap_${id}"><span class="cn">(${r+1})</span><span class="mark"></span><input id="${id}" class="blank" type="text" autocomplete="off" spellcheck="false" aria-label="Pronombre ${r+1}"><div class="key">${esc(exp)}</div></td>` : `<td>${esc(val)}</td>`).join("")+"</tr>";
+  });
+  $("#sec-IV").innerHTML = secHead("IV","Write the Personal and Possessive Pronouns in the chart and complete the sentences. (12 points)") +
+    `<div class="sub-h">Part A. Complete the missing pronouns (1) to (8). (8 points · 1 pt each)</div>
+     <div class="tbl-wrap"><table class="chart"><thead><tr>${colNames.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>
+     <div id="notes-IV" class="notes"></div>
+     <div class="sub-h">Part B. Choose or write the correct pronoun. (4 points · 1 pt each)</div>` +
+    C.secIV_B.map((it,i)=>choiceItem({sec:"IV",pts:1,id:`s4_b_${i}`,num:i+1,s:it.s,opts:it.opts,a:it.a,rule:it.rule})).join("");
+
+  // V
+  $("#sec-V").innerHTML = secHead("V","Fill in the blanks with the verb to be and the gerund to form the Present Progressive. (10 points · 1 pt each)") +
+    `<div class="example"><b>Example:</b> Alice <u>is</u> <u>playing</u> tennis in the park now. (play)</div>` +
+    C.secV.map((it,i)=>lineItem({sec:"V",pts:1,id:`s5_${i}`,num:i+1,parts:it.s,accs:[it.a1,it.a2],widths:[70,125],ph:["am/is/are","verb+ing"],hint:it.v,ans:`${it.a1[0]} ${it.a2[0]}`,rule:it.rule,
+      diag:(ins,oks)=> (!oks[1] && VERB_MAP[it.v]) ? diagnoseVerbError(VERB_MAP[it.v],"ger",ins[1].value)+" ("+it.rule+")" : it.rule})).join("");
+
+  // VI
+  $("#sec-VI").innerHTML = secHead("VI","Past Simple: complete and transform the sentences. (10 points · 2 pts each)") +
+    C.secVI.map((it,i)=> it.kind==="aff"
+      ? lineItem({sec:"VI",pts:2,id:`s6_${i}`,num:i+1,parts:it.s,accs:[it.a],widths:[130],hint:it.v,ans:it.a[0],rule:it.rule})
+      : lineItem({sec:"VI",pts:2,id:`s6_${i}`,num:i+1,parts:it.s,accs:[it.a1,it.a2],widths:[88,110],hint:it.v,ans:`${it.a1[0]} / ${it.a2[0]}`,rule:it.rule})).join("");
+
+  // VII
+  $("#sec-VII").innerHTML = secHead("VII","Write the correct form of the verb in parentheses. Past Simple vs. Past Progressive. (10 points · 2 pts each)") +
+    C.secVII.map((it,i)=> it.type===1
+      ? lineItem({sec:"VII",pts:2,id:`s7_${i}`,num:i+1,parts:it.s,accs:[it.a],widths:[165],hint:it.v,ans:it.a[0],rule:it.rule})
+      : lineItem({sec:"VII",pts:2,id:`s7_${i}`,num:i+1,parts:it.s,accs:[it.a1,it.a2],widths:[74,120],hint:it.v,ans:`${it.a1[0]} / ${it.a2[0]}`,rule:it.rule})).join("");
+
+  // VIII
+  $("#sec-VIII").innerHTML = secHead("VIII","Write the correct answer in the blanks from the options. (10 points · 2 pts each)") +
+    C.secVIII.map((it,i)=>choiceItem({sec:"VIII",pts:2,id:`s8_${i}`,num:i+1,s:it.s,opts:it.opts,a:it.a,rule:it.rule})).join("");
+
+  // IX
+  $("#sec-IX").innerHTML = secHead("IX","Present Perfect: complete the sentences by conjugating the verb on the right. (10 points · 2 pts each)") +
+    C.secIX.map((it,i)=>lineItem({sec:"IX",pts:2,id:`s9_${i}`,num:i+1,parts:it.s,accs:[it.a1,it.a2],widths:[74,120],hint:it.v,ans:`${it.a1[0]} ... ${it.a2[0]}`,rule:it.rule})).join("");
+
+  // X
+  $("#sec-X").innerHTML = secHead("X","Write the correct word to complete the sentence. (10 points · 2 pts each)") +
+    `<div class="wordbank">${["ever","never","for","since","already","yet"].map(w=>`<span class="pill primary">${w}</span>`).join("")}</div>` +
+    C.secX.map((it,i)=>lineItem({sec:"X",pts:2,id:`s10_${i}`,num:i+1,parts:it.s,accs:[it.a],widths:[105],ans:it.a[0],rule:it.rule})).join("");
+
+  // XI
+  $("#sec-XI").innerHTML = secHead("XI","Present Perfect vs. Simple Past: write the correct form of the verb. (10 points · 2 pts each)") +
+    C.secXI.map((it,i)=>choiceItem({sec:"XI",pts:2,id:`s11_${i}`,num:i+1,s:it.s,opts:it.opts,a:it.a,rule:it.rule})).join("");
+
+  // XII
+  $("#sec-XII").innerHTML = secHead("XII","Zero Conditional vs. First Conditional: complete with the correct form of the verbs. (12 points · 2 pts each)") +
+    C.secXII.map((it,i)=>lineItem({sec:"XII",pts:2,id:`s12_${i}`,num:i+1,parts:it.s,accs:[it.a],widths:[145],hint:it.v,ans:it.a[0],rule:it.rule})).join("");
+
+  // XIII
+  const rd=C.reading;
+  $("#sec-XIII").innerHTML = secHead("XIII","Reading Comprehension & Complete Answers (14 points)") +
+    `<div class="sub-h">Part A. Read the text and answer with complete sentences (SUBJECT + VERB + COMPLEMENT). (4 points · 1 pt each)</div>
+     <div class="reading">${esc(rd.text)}</div>` +
+    rd.qs.map((q,i)=>openItem({sec:"XIII",pts:1,id:`s13_a_${i}`,num:i+1,q})).join("") +
+    `<div class="sub-h">Part B. Answer with complete sentences (SUBJECT + VERB + COMPLEMENT). (10 points · 2 pts each)</div>
+     <div class="example"><b>Example:</b> What is Alice doing now? <u>She is taking an English test now.</u></div>` +
+    C.open.map((q,i)=>openItem({sec:"XIII",pts:2,id:`s13_b_${i}`,num:i+1,q})).join("");
+}
+
+function renderVerbSection(){
+  STATE.tasks = STATE.tasks.filter(t=>t.sec!=="XIV");
+  const list = STATE.verbMode==="core" ? PROF_20_ORDER.map(k=>VERB_MAP[k]) : pick(VERBS_60,20);
+  STATE.current.verbs = list;
+  const label = STATE.verbMode==="core" ? "Base esencial · 20 verbos" : "Banco extendido · 20 de 60 verbos";
+  let rows="";
+  list.forEach((v,idx)=>{
+    const cells = ["past","part","ger"].map(c=>{
+      const id=`s14_${idx}_${c}`;
+      STATE.tasks.push({sec:"XIV",pts:1,id,grade:()=>{ const el=document.getElementById(id); const ok=matchAnswer(el.value,v[c]); return {ok,inputs:[el],bad:[el],ans:`${v.inf} → ${v[c].join(" / ")}`,rule:ok?"":diagnoseVerbError(v,c,el.value)}; }});
+      return `<td class="cell item" id="wrap_${id}"><span class="mark"></span><input id="${id}" class="blank" type="text" autocomplete="off" spellcheck="false" aria-label="${v.inf} ${c}"><div class="key">${esc(v[c][0])}</div></td>`;
+    }).join("");
+    rows += `<tr><td class="inf">${idx+1}. ${v.inf}</td>${cells}</tr>`;
+  });
+  $("#sec-XIV").innerHTML = secHead("XIV","Classify and write the following verbs according to their tense. (60 points · 1 pt per cell)") +
+    `<span class="pill primary">${label}</span>
+     <div class="tbl-wrap"><table class="chart"><thead><tr><th style="width:25%">Infinitive</th><th style="width:25%">Past Simple</th><th style="width:25%">Past Participle</th><th style="width:25%">Gerund (-ing)</th></tr></thead>
+     <tbody><tr class="example"><td class="inf">Example: eat</td><td>ate</td><td>eaten</td><td>eating</td></tr>${rows}</tbody></table></div>
+     <div id="notes-XIV" class="notes"></div>`;
+  clearGrading(false);
   updateBadges();
 }
 
-function renderAllSections() {
-  // ---------------- SECTION I (6 pts) ----------------
-  const secI = document.getElementById("sec-I");
-  secI.innerHTML = `
-    <div class="sec-h">Section I. Correct the sentences. Rewrite the sentences in the blanks on the right. (6 points - 1 pt each)<span class="sec-score" data-sec="I"></span></div>
-    ${STATE.current.secI.map((it, idx) => {
-      const id = `s1_${idx}`;
-      STATE.tasks.push({
-        sec: "I", pts: 1, id,
-        grade: () => {
-          const inp = document.getElementById(id);
-          const ok = matchAnswer(inp.value, it.a);
-          return { ok, inputs: [inp], ans: it.a[0] + ".", rule: it.rule };
-        }
-      });
-      return `
-        <div class="item row2" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-1</span>
-          <div class="q"><span class="n">${idx + 1}.</span> ${it.q}</div>
-          <div class="a"><input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false"></div>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.a[0]}.</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION II (6 pts) ----------------
-  const secII = document.getElementById("sec-II");
-  secII.innerHTML = `
-    <div class="sec-h">Section II. Rewrite these sentences about Anna / John using the third person. (6 points - 1 pt each)<span class="sec-score" data-sec="II"></span></div>
-    ${STATE.current.secII.map((it, idx) => {
-      const id = `s2_${idx}`;
-      const fullTargets = it.a.map(x => `${it.lead} ${x}`);
-      const allAccepted = [...it.a, ...fullTargets];
-      STATE.tasks.push({
-        sec: "II", pts: 1, id,
-        grade: () => {
-          const inp = document.getElementById(id);
-          const ok = matchAnswer(inp.value, allAccepted);
-          let warn = it.rule;
-          if (!ok && /\bmy\b/i.test(inp.value)) {
-            warn = "¡Perdiste el punto por no cambiar 'my'! En 3ª persona debes cambiar 'my' por 'her' (Anna/She) o 'his' (John/He). " + it.rule;
-          }
-          return { ok, inputs: [inp], ans: `${it.lead} ${it.a[0]}.`, rule: warn };
-        }
-      });
-      return `
-        <div class="item row2" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-1</span>
-          <div class="q"><span class="n">${idx + 1}.</span> ${it.q}</div>
-          <div class="a"><span class="lead">${it.lead}</span><input id="${id}" class="blank grow" type="text" autocomplete="off" spellcheck="false"></div>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.lead} ${it.a[0]}.</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION III (6 pts) ----------------
-  const secIII = document.getElementById("sec-III");
-  secIII.innerHTML = `
-    <div class="sec-h">Section III. Change the (positive sentences into negatives) and (the negative sentences into positives). (6 points - 1 pt each)<span class="sec-score" data-sec="III"></span></div>
-    ${STATE.current.secIII.map((it, idx) => {
-      const id = `s3_${idx}`;
-      STATE.tasks.push({
-        sec: "III", pts: 1, id,
-        grade: () => {
-          const inp = document.getElementById(id);
-          const ok = matchAnswer(inp.value, it.a);
-          return { ok, inputs: [inp], ans: it.a[0] + ".", rule: it.rule };
-        }
-      });
-      return `
-        <div class="item row2" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-1</span>
-          <div class="q"><span class="n">${idx + 1}.</span> ${it.q}</div>
-          <div class="a"><input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false"></div>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.a[0]}.</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION IV (12 pts: 8 chart + 4 sentences) ----------------
-  const secIV = document.getElementById("sec-IV");
-  const colNames = ["Subject Pronoun", "Object Pronoun", "Possessive Adjective", "Possessive Pronoun"];
-  const blankCols = [1, 2, 3, 2, 3, 1, 3, 2].map(c => (c + Math.floor(Math.random() * 3)) % 4);
-
-  let chartRowsHtml = "";
-  BANK.secIV_rows.forEach((row, rIdx) => {
-    const bCol = blankCols[rIdx];
-    const id = `s4_a_${rIdx}`;
-    const expectedRaw = row[bCol].replace(/\s*\(plural\)/i, "");
-    const accepted = bCol === 0 && rIdx === 6 ? ["you", "you (plural)"] : [expectedRaw];
-    STATE.tasks.push({
-      sec: "IV", pts: 1, id,
-      grade: () => {
-        const inp = document.getElementById(id);
-        const ok = matchAnswer(inp.value, accepted);
-        return {
-          ok, inputs: [inp],
-          ans: `(${rIdx + 1}) ${expectedRaw}`,
-          rule: `Fila "${row[0]}" → columna ${colNames[bCol]} es "${expectedRaw}".`
-        };
-      }
-    });
-
-    const tds = row.map((val, cIdx) => {
-      if (cIdx === bCol) {
-        return `<td class="cell item" id="wrap_${id}">
-          <span class="cn">(${rIdx + 1})</span>
-          <span class="mark"></span><span class="ded">-1</span>
-          <input id="${id}" class="blank" type="text" autocomplete="off" spellcheck="false">
-          <div class="key">${expectedRaw}</div>
-        </td>`;
-      }
-      return `<td>${val}</td>`;
-    }).join("");
-    chartRowsHtml += `<tr>${tds}</tr>`;
-  });
-
-  const partBHtml = STATE.current.secIV_B.map((it, idx) => {
-    const id = `s4_b_${idx}`;
-    return renderChoiceItem({
-      sec: "IV", pts: 1, id, num: idx + 1,
-      s: it.s, opts: it.opts, a: it.a, rule: it.rule, inlineOpts: true
-    });
-  }).join("");
-
-  secIV.innerHTML = `
-    <div class="sec-h">Section IV. Write the Personal and Possessive Pronouns in the chart below, and complete the sentences. (12 points)<span class="sec-score" data-sec="IV"></span></div>
-    <div class="sub-h">Part A. Complete the missing pronouns (1) to (8) in the chart. (8 points - 1 pt each)</div>
-    <table class="chart">
-      <thead><tr><th>Subject Pronoun</th><th>Object Pronoun</th><th>Possessive Adjective</th><th>Possessive Pronoun</th></tr></thead>
-      <tbody>${chartRowsHtml}</tbody>
-    </table>
-    <div id="notes-IV" class="sec-notes"></div>
-    <div class="sub-h">Part B. Choose or write the correct pronoun from the parentheses. (4 points - 1 pt each)</div>
-    ${partBHtml}
-  `;
-
-  // ---------------- SECTION V (10 pts) ----------------
-  const secV = document.getElementById("sec-V");
-  secV.innerHTML = `
-    <div class="sec-h">Section V. Fill in the blanks with the right verb (to be) and (gerund) to form the Present Progressive in the following sentences. (10 points - 1 pt each)<span class="sec-score" data-sec="V"></span></div>
-    <div class="example"><b>Example:</b> Alice <u>is</u> <u>playing</u> tennis in the park now. <b>(play)</b></div>
-    ${STATE.current.secV.map((it, idx) => {
-      const id = `s5_${idx}`;
-      STATE.tasks.push({
-        sec: "V", pts: 1, id,
-        grade: () => {
-          const i1 = document.getElementById(`${id}_1`);
-          const i2 = document.getElementById(`${id}_2`);
-          const ok1 = matchAnswer(i1.value, it.a1);
-          const ok2 = matchAnswer(i2.value, it.a2);
-          let customRule = it.rule;
-          if (!ok2 && VERB_MAP[it.v]) {
-            customRule = diagnoseVerbError(VERB_MAP[it.v], "ger", i2.value) + " (" + it.rule + ")";
-          }
-          return {
-            ok: ok1 && ok2,
-            inputs: [i1, i2],
-            badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
-            ans: `${it.a1[0]} ${it.a2[0]}`,
-            rule: customRule
-          };
-        }
-      });
-      return `
-        <div class="item line" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-1</span>
-          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:62px" type="text" autocomplete="off" spellcheck="false" placeholder="am/is/are"> <input id="${id}_2" class="blank" style="width:125px" type="text" autocomplete="off" spellcheck="false" placeholder="verb+ing">${it.s[2]}</div>
-          <span class="vb">(${it.v})</span>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.a1[0]} ${it.a2[0]}</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION VI (10 pts - 2 pts each) ----------------
-  const secVI = document.getElementById("sec-VI");
-  secVI.innerHTML = `
-    <div class="sec-h">Section VI. Past Simple Exercises: Complete and transform the sentences in Simple Past. (10 points - 2 pts each)<span class="sec-score" data-sec="VI"></span></div>
-    ${STATE.current.secVI.map((it, idx) => {
-      const id = `s6_${idx}`;
-      if (it.kind === "aff") {
-        STATE.tasks.push({
-          sec: "VI", pts: 2, id,
-          grade: () => {
-            const inp = document.getElementById(id);
-            const ok = matchAnswer(inp.value, it.a);
-            return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
-          }
-        });
-        return `
-          <div class="item line" id="wrap_${id}">
-            <span class="mark"></span><span class="ded">-2</span>
-            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:130px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
-            <span class="vb">(${it.v})</span>
-            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-            <div class="key">Key: ${it.a[0]}</div>
-          </div>`;
-      } else {
-        STATE.tasks.push({
-          sec: "VI", pts: 2, id,
-          grade: () => {
-            const i1 = document.getElementById(`${id}_1`);
-            const i2 = document.getElementById(`${id}_2`);
-            const ok1 = matchAnswer(i1.value, it.a1);
-            const ok2 = matchAnswer(i2.value, it.a2);
-            return {
-              ok: ok1 && ok2,
-              inputs: [i1, i2],
-              badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
-              ans: `${it.a1[0]} / ${it.a2[0]}`,
-              rule: it.rule
-            };
-          }
-        });
-        return `
-          <div class="item line" id="wrap_${id}">
-            <span class="mark"></span><span class="ded">-2</span>
-            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:88px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}<input id="${id}_2" class="blank" style="width:110px" type="text" autocomplete="off" spellcheck="false">${it.s[2]}</div>
-            <span class="vb">(${it.v})</span>
-            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-            <div class="key">Key: ${it.a1[0]} ... ${it.a2[0]}</div>
-          </div>`;
-      }
-    }).join("")}
-  `;
-
-  // ---------------- SECTION VII (10 pts - 2 pts each) ----------------
-  const secVII = document.getElementById("sec-VII");
-  secVII.innerHTML = `
-    <div class="sec-h">Section VII. Write the sentences with the correct form of the verb in parentheses. Past Simple vs. Past Progressive (10 points - 2 pts each)<span class="sec-score" data-sec="VII"></span></div>
-    ${STATE.current.secVII.map((it, idx) => {
-      const id = `s7_${idx}`;
-      if (it.type === 1) {
-        STATE.tasks.push({
-          sec: "VII", pts: 2, id,
-          grade: () => {
-            const inp = document.getElementById(id);
-            const ok = matchAnswer(inp.value, it.a);
-            return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
-          }
-        });
-        return `
-          <div class="item line" id="wrap_${id}">
-            <span class="mark"></span><span class="ded">-2</span>
-            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:165px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
-            <span class="vb">(${it.v})</span>
-            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-            <div class="key">Key: ${it.a[0]}</div>
-          </div>`;
-      } else {
-        STATE.tasks.push({
-          sec: "VII", pts: 2, id,
-          grade: () => {
-            const i1 = document.getElementById(`${id}_1`);
-            const i2 = document.getElementById(`${id}_2`);
-            const ok1 = matchAnswer(i1.value, it.a1);
-            const ok2 = matchAnswer(i2.value, it.a2);
-            return {
-              ok: ok1 && ok2,
-              inputs: [i1, i2],
-              badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
-              ans: `${it.a1[0]} / ${it.a2[0]}`,
-              rule: it.rule
-            };
-          }
-        });
-        return `
-          <div class="item line" id="wrap_${id}">
-            <span class="mark"></span><span class="ded">-2</span>
-            <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:74px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}<input id="${id}_2" class="blank" style="width:120px" type="text" autocomplete="off" spellcheck="false">${it.s[2]}</div>
-            <span class="vb">(${it.v})</span>
-            <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-            <div class="key">Key: ${it.a1[0]} / ${it.a2[0]}</div>
-          </div>`;
-      }
-    }).join("")}
-  `;
-
-  // ---------------- SECTION VIII (10 pts - 2 pts each) ----------------
-  const secVIII = document.getElementById("sec-VIII");
-  secVIII.innerHTML = `
-    <div class="sec-h">Section VIII. Write the correct answer in the blanks from the options below. (10 points - 2 pts each)<span class="sec-score" data-sec="VIII"></span></div>
-    ${STATE.current.secVIII.map((it, idx) => renderChoiceItem({
-      sec: "VIII", pts: 2, id: `s8_${idx}`, num: idx + 1,
-      s: it.s, opts: it.opts, a: it.a, rule: it.rule, inlineOpts: false
-    })).join("")}
-  `;
-
-  // ---------------- SECTION IX (10 pts - 2 pts each) ----------------
-  const secIX = document.getElementById("sec-IX");
-  secIX.innerHTML = `
-    <div class="sec-h">Section IX. Present Perfect: Write to complete the sentences using the Present Perfect. Conjugate the verb on the right. (10 points - 2 pts each)<span class="sec-score" data-sec="IX"></span></div>
-    ${STATE.current.secIX.map((it, idx) => {
-      const id = `s9_${idx}`;
-      STATE.tasks.push({
-        sec: "IX", pts: 2, id,
-        grade: () => {
-          const i1 = document.getElementById(`${id}_1`);
-          const i2 = document.getElementById(`${id}_2`);
-          const ok1 = matchAnswer(i1.value, it.a1);
-          const ok2 = matchAnswer(i2.value, it.a2);
-          return {
-            ok: ok1 && ok2,
-            inputs: [i1, i2],
-            badInputs: [...(!ok1 ? [i1] : []), ...(!ok2 ? [i2] : [])],
-            ans: `${it.a1[0]} ... ${it.a2[0]}`,
-            rule: it.rule
-          };
-        }
-      });
-      return `
-        <div class="item line" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-2</span>
-          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}_1" class="blank" style="width:74px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}<input id="${id}_2" class="blank" style="width:120px" type="text" autocomplete="off" spellcheck="false">${it.s[2]}</div>
-          <span class="vb">(${it.v})</span>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.a1[0]} / ${it.a2[0]}</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION X (10 pts - 2 pts each) ----------------
-  const secX = document.getElementById("sec-X");
-  secX.innerHTML = `
-    <div class="sec-h">Section X. Write the correct word to complete the sentence. (10 points - 2 pts each)<span class="sec-score" data-sec="X"></span></div>
-    <div class="wordbank">( ever / never / for / since / already / yet )</div>
-    ${STATE.current.secX.map((it, idx) => {
-      const id = `s10_${idx}`;
-      STATE.tasks.push({
-        sec: "X", pts: 2, id,
-        grade: () => {
-          const inp = document.getElementById(id);
-          const ok = matchAnswer(inp.value, it.a);
-          return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
-        }
-      });
-      return `
-        <div class="item line" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-2</span>
-          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:105px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.a[0]}</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION XI (10 pts - 2 pts each) ----------------
-  const secXI = document.getElementById("sec-XI");
-  secXI.innerHTML = `
-    <div class="sec-h">Section XI. Present Perfect vs. Simple Past: Write the correct form of the verb. (10 points - 2 pts each)<span class="sec-score" data-sec="XI"></span></div>
-    ${STATE.current.secXI.map((it, idx) => renderChoiceItem({
-      sec: "XI", pts: 2, id: `s11_${idx}`, num: idx + 1,
-      s: it.s, opts: it.opts, a: it.a, rule: it.rule, inlineOpts: true
-    })).join("")}
-  `;
-
-  // ---------------- SECTION XII (12 pts - 2 pts each) ----------------
-  const secXII = document.getElementById("sec-XII");
-  secXII.innerHTML = `
-    <div class="sec-h">Section XII. Zero Conditional vs. First Conditional. Complete the sentences with the correct form of the verbs. (12 points - 2 pts each)<span class="sec-score" data-sec="XII"></span></div>
-    ${STATE.current.secXII.map((it, idx) => {
-      const id = `s12_${idx}`;
-      STATE.tasks.push({
-        sec: "XII", pts: 2, id,
-        grade: () => {
-          const inp = document.getElementById(id);
-          const ok = matchAnswer(inp.value, it.a);
-          return { ok, inputs: [inp], ans: it.a[0], rule: it.rule };
-        }
-      });
-      return `
-        <div class="item line" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-2</span>
-          <div class="txt"><span class="n">${idx + 1}.</span> ${it.s[0]}<input id="${id}" class="blank" style="width:145px" type="text" autocomplete="off" spellcheck="false">${it.s[1]}</div>
-          <span class="vb">(${it.v})</span>
-          <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-          <div class="key">Key: ${it.a[0]}</div>
-        </div>`;
-    }).join("")}
-  `;
-
-  // ---------------- SECTION XIII (14 pts: 4 Reading + 10 General Open) ----------------
-  const secXIII = document.getElementById("sec-XIII");
-  const rd = STATE.current.reading;
-  const rdHtml = rd.qs.map((qObj, idx) => {
-    const id = `s13_a_${idx}`;
-    STATE.tasks.push({
-      sec: "XIII", pts: 1, id,
-      grade: () => {
-        const inp = document.getElementById(id);
-        const val = expandContractions(norm(inp.value));
-        const ok = qObj.rx.test(val) && val.split(" ").length >= 3;
-        return { ok, inputs: [inp], ans: qObj.sample, rule: qObj.rule };
-      }
-    });
-    return `
-      <div class="item open" id="wrap_${id}">
-        <span class="mark"></span><span class="ded">-1</span>
-        <div><span class="n">${idx + 1}.</span> ${qObj.q}</div>
-        <input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false" placeholder="Write a complete sentence (Subject + Verb + Complement)...">
-        <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-        <div class="key">Sample Answer: ${qObj.sample}</div>
-      </div>`;
-  }).join("");
-
-  const openHtml = STATE.current.open.map((qObj, idx) => {
-    const id = `s13_b_${idx}`;
-    STATE.tasks.push({
-      sec: "XIII", pts: 2, id,
-      grade: () => {
-        const inp = document.getElementById(id);
-        const val = expandContractions(norm(inp.value));
-        const ok = qObj.rx.test(val) && val.split(" ").length >= 3;
-        return { ok, inputs: [inp], ans: qObj.sample, rule: qObj.rule };
-      }
-    });
-    return `
-      <div class="item open" id="wrap_${id}">
-        <span class="mark"></span><span class="ded">-2</span>
-        <div><span class="n">${idx + 1}.</span> ${qObj.q}</div>
-        <input id="${id}" class="blank full" type="text" autocomplete="off" spellcheck="false" placeholder="Write a complete answer (Subject + Verb + Complement)...">
-        <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-        <div class="key">Sample Answer: ${qObj.sample}</div>
-      </div>`;
-  }).join("");
-
-  secXIII.innerHTML = `
-    <div class="sec-h">Section XIII. Reading Comprehension &amp; Complete Answers (14 points)<span class="sec-score" data-sec="XIII"></span></div>
-    <div class="sub-h">Part A. Read the text and answer the questions giving complete answers (SUBJECT + VERB + COMPLEMENT). (4 points - 1 pt each)</div>
-    <div class="reading">${rd.text}</div>
-    ${rdHtml}
-    <div class="sub-h" style="margin-top:10px">Part B. Answer the following questions giving complete answers (SUBJECT + VERB + COMPLEMENT). (10 points - 2 pts each)</div>
-    <div class="example"><b>Example:</b> What is Alice doing now? <u>She is taking an English test now.</u></div>
-    ${openHtml}
-  `;
+/* ============================ SKELETON ============================ */
+function buildSkeleton(){
+  $("#sheet").innerHTML = BLOCKS.map(b=>`<section class="blk" data-block="${b.id}"><div class="blk-h"><span class="badge-n">0${b.id}</span>${esc(b.title)}</div>${b.secs.map(s=>`<div class="card sec" id="sec-${s}" data-sec="${s}"></div>`).join("")}</section>`).join("");
+  $("#focus").innerHTML = `<option value="all">Práctica completa (6 bloques)</option>` + BLOCKS.map(b=>`<option value="${b.id}">0${b.id} · ${esc(b.title)}</option>`).join("");
 }
-
-function renderChoiceItem({ sec, pts, id, num, s, opts, a, rule, inlineOpts }) {
-  STATE.tasks.push({
-    sec, pts, id,
-    grade: () => {
-      const inp = document.getElementById(id);
-      const ok = matchAnswer(inp.value, [a]);
-      return { ok, inputs: [inp], ans: a, rule };
-    }
-  });
-  const optsHtml = `<span class="opts">( ${opts.map(o => `<button type="button" class="opt" data-target="${id}" data-val="${o}">${o}</button>`).join(" / ")} )</span>`;
-  return `
-    <div class="item" id="wrap_${id}">
-      <span class="mark"></span><span class="ded">-${pts}</span>
-      <div><span class="n">${num}.</span> ${s[0]}<input id="${id}" class="blank" style="width:${Math.max(125, a.length * 9)}px" type="text" autocomplete="off" spellcheck="false">${s[1]} ${inlineOpts ? optsHtml : ""}</div>
-      ${!inlineOpts ? `<div class="opts-line">${optsHtml}</div>` : ""}
-      <div class="fb"><span class="ans"></span> — <span class="rule"></span></div>
-      <div class="key">Key: ${a}</div>
-    </div>`;
+function applyFocus(){
+  const f = $("#focus").value; STATE.focus = f;
+  $$(".blk").forEach(b=>b.classList.toggle("hide", f!=="all" && b.dataset.block!==f));
 }
+function updateBadges(){ $("#badgeSeries").textContent = `Versión #${STATE.seed}`; }
 
-// ---------------- SECTION XIV: TABLA DE VERBOS DE 60 PUNTOS ----------------
-function renderVerbSection() {
-  STATE.tasks = STATE.tasks.filter(t => t.sec !== "XIV");
-
-  let verbsList = [];
-  if (STATE.verbMode === "prof20") {
-    verbsList = PROF_20_ORDER.map(inf => VERB_MAP[inf]);
-  } else {
-    verbsList = pick(VERBS_60, 20);
-  }
-  STATE.current.verbs = verbsList;
-
-  const secXIV = document.getElementById("sec-XIV");
-  const modeLabel = STATE.verbMode === "prof20"
-    ? "Modo Activo: ★ Los 20 Favoritos del Profe (Orden Oficial Semestral)"
-    : "Modo Activo: 🎲 Selección Aleatoria (20 de 60 Verbos Esenciales)";
-
-  let rowsHtml = "";
-  verbsList.forEach((v, idx) => {
-    const cols = ["past", "part", "ger"];
-    const cellsHtml = cols.map(c => {
-      const id = `s14_${idx}_${c}`;
-      STATE.tasks.push({
-        sec: "XIV", pts: 1, id,
-        grade: () => {
-          const inp = document.getElementById(id);
-          const ok = matchAnswer(inp.value, v[c]);
-          return {
-            ok,
-            inputs: [inp],
-            ans: `${v.inf} → ${v[c].join(" / ")}`,
-            rule: ok ? "" : diagnoseVerbError(v, c, inp.value)
-          };
-        }
-      });
-      return `
-        <td class="cell item" id="wrap_${id}">
-          <span class="mark"></span><span class="ded">-1</span>
-          <input id="${id}" class="blank" type="text" autocomplete="off" spellcheck="false">
-          <div class="key">${v[c][0]}</div>
-        </td>`;
-    }).join("");
-
-    rowsHtml += `
-      <tr>
-        <td class="inf">${idx + 1}. ${v.inf}</td>
-        ${cellsHtml}
-      </tr>`;
-  });
-
-  secXIV.innerHTML = `
-    <div class="sec-h">Section XIV. Classify and write the following verbs according to their tense action. (60 points - 1 pt per cell)<span class="sec-score" data-sec="XIV"></span></div>
-    <div class="mode-tag">${modeLabel}</div>
-    <table class="chart vt">
-      <thead>
-        <tr>
-          <th style="width:25%">Infinitive</th>
-          <th style="width:25%">Past Simple</th>
-          <th style="width:25%">Past Participle</th>
-          <th style="width:25%">Gerund (-ing)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="example">
-          <td class="inf">Example: eat</td>
-          <td>ate</td>
-          <td>eaten</td>
-          <td>eating</td>
-        </tr>
-        ${rowsHtml}
-      </tbody>
-    </table>
-    <div id="notes-XIV" class="sec-notes"></div>
-  `;
-  updateBadges();
+/* ============================ CALIFICACIÓN ============================ */
+function clearGrading(clearInputs){
+  if(clearInputs){ $$("input.blank").forEach(i=>i.value=""); $$(".opt.sel").forEach(b=>b.classList.remove("sel")); }
+  $$(".item.graded").forEach(w=>w.classList.remove("graded","wrong","right"));
+  $$("input.bad").forEach(i=>i.classList.remove("bad"));
+  $$(".notes").forEach(n=>{n.classList.remove("on");n.innerHTML="";});
+  document.body.classList.remove("graded-on");
+  $("#result").classList.remove("on");
 }
-
-// =========================================================================
-// MOTOR DE CALIFICACIÓN Y RETROALIMENTACIÓN ESTILO PROFESOR
-// =========================================================================
-function gradeExam() {
-  const secTotals = {};
-  const secNotes = { IV: [], XIV: [] };
-  let earned = 0;
-  let total = 0;
-
-  STATE.tasks.forEach(t => {
-    if (!secTotals[t.sec]) secTotals[t.sec] = { e: 0, m: 0 };
-    secTotals[t.sec].m += t.pts;
-    total += t.pts;
-
-    const res = t.grade();
-    const wrap = document.getElementById(`wrap_${t.id}`);
-    const mark = wrap.querySelector(".mark");
-    res.inputs.forEach(inp => inp.classList.remove("bad"));
-
+function gradeSeries(){
+  const f = STATE.focus;
+  const secTot = {}, notes = {IV:[],XIV:[]};
+  let earned=0,total=0;
+  STATE.tasks.forEach(t=>{
+    const blk = SEC_BLOCK[t.sec];
+    if(f!=="all" && String(blk)!==f) return;
+    secTot[t.sec] = secTot[t.sec] || {e:0,m:0,b:blk};
+    secTot[t.sec].m += t.pts; total += t.pts;
+    const res = t.grade(), wrap = document.getElementById(`wrap_${t.id}`), mark = wrap.querySelector(".mark");
+    res.inputs.forEach(i=>i.classList.remove("bad"));
     wrap.classList.add("graded");
-    if (res.ok) {
-      secTotals[t.sec].e += t.pts;
-      earned += t.pts;
-      wrap.classList.remove("wrong");
-      wrap.classList.add("right");
-      mark.textContent = "✓";
-    } else {
-      wrap.classList.remove("right");
-      wrap.classList.add("wrong");
-      mark.textContent = "✗";
-      const bads = res.badInputs || res.inputs;
-      bads.forEach(inp => inp.classList.add("bad"));
-
+    if(res.ok){ secTot[t.sec].e += t.pts; earned += t.pts; wrap.classList.remove("wrong"); wrap.classList.add("right"); mark.textContent="✓"; }
+    else {
+      wrap.classList.remove("right"); wrap.classList.add("wrong"); mark.textContent="✗";
+      (res.bad||res.inputs).forEach(i=>i.classList.add("bad"));
       const fb = wrap.querySelector(".fb");
-      if (fb) {
-        fb.querySelector(".ans").textContent = res.ans;
-        fb.querySelector(".rule").textContent = res.rule;
-      } else if (secNotes[t.sec]) {
-        secNotes[t.sec].push(`• ${res.ans} — ${res.rule}`);
-      }
+      if(fb){ fb.querySelector(".ans").textContent=res.ans; fb.querySelector(".rule").textContent=res.rule; }
+      if(notes[t.sec]) notes[t.sec].push(`• ${res.ans} — ${res.rule}`);
     }
   });
-
-  document.querySelectorAll(".sec-score").forEach(el => {
-    const s = el.getAttribute("data-sec");
-    if (secTotals[s]) {
-      el.textContent = `${secTotals[s].e}/${secTotals[s].m}`;
-    }
+  $$(".sec-score").forEach(el=>{ const s=secTot[el.dataset.sec]; el.textContent = s ? `${s.e}/${s.m}` : ""; });
+  ["IV","XIV"].forEach(s=>{
+    const box=$(`#notes-${s}`); if(!box) return;
+    if(notes[s].length){ box.innerHTML = `<b>Correcciones de tabla (sección ${s}):</b><br>` + notes[s].slice(0,12).map(esc).join("<br>") + (notes[s].length>12?`<br><i>…y ${notes[s].length-12} más (usa «Mostrar / ocultar soluciones»).</i>`:""); box.classList.add("on"); }
+    else { box.classList.remove("on"); box.innerHTML=""; }
   });
-
-  ["IV", "XIV"].forEach(s => {
-    const box = document.getElementById(`notes-${s}`);
-    if (!box) return;
-    if (secNotes[s].length) {
-      box.innerHTML = `<b>✎ Correcciones del Profesor en Tabla (Sección ${s}):</b><br>` + secNotes[s].slice(0, 12).join("<br>") + (secNotes[s].length > 12 ? `<br><i>...y ${secNotes[s].length - 12} correcciones más (pulsa "👀 Mostrar Respuestas" para ver cada celda).</i>` : "");
-      box.classList.add("on");
-    } else {
-      box.classList.remove("on");
-      box.innerHTML = "";
-    }
-  });
-
-  const pct = ((earned / total) * 100).toFixed(2);
-  const gradeBox = document.getElementById("grade");
-  gradeBox.innerHTML = `${earned} / ${total} = ${pct}%<small>Checked by Prof. Cruz Raúl G.C.</small>`;
-
+  // progreso por bloque
+  const blkTot = {};
+  Object.values(secTot).forEach(s=>{ blkTot[s.b]=blkTot[s.b]||{e:0,m:0}; blkTot[s.b].e+=s.e; blkTot[s.b].m+=s.m; });
+  Object.entries(blkTot).forEach(([b,v])=>{ const pct=Math.round(v.e/v.m*100); P.best[b]=Math.max(P.best[b]||0,pct); });
+  const pct = total ? Math.round(earned/total*1000)/10 : 0;
+  P.runs++; P.last = pct; saveP();
   document.body.classList.add("graded-on");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  toast(`Calificación final: ${earned} / ${total} = ${pct}%`);
+  const chips = Object.entries(secTot).map(([s,v])=>`<span class="pill">${s} · ${v.e}/${v.m}</span>`).join("");
+  const r = $("#result");
+  r.innerHTML = `<div class="tools"><div><div class="pill primary">Resultado de la serie #${STATE.seed}</div><div class="big">${earned} / ${total} = ${pct}%</div></div><span class="grow"></span><button class="btn" id="btnNew" type="button">Nueva serie aleatoria</button></div><div class="chips">${chips}</div>`;
+  r.classList.add("on");
+  $("#btnNew").addEventListener("click", newSeries);
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast(`Puntaje: ${earned} / ${total} = ${pct}%`);
+  renderPortada();
+}
+function newSeries(){ STATE.seed++; buildSeries(); toast("Nueva serie aleatoria generada."); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* ============================ PORTADA ============================ */
+function renderPortada(){
+  const mastered = VERBS_60.filter(v=>P.cards[v.inf]===3).length;
+  const dom = Math.round(mastered/VERBS_60.length*100);
+  const total = STATE.tasks.reduce((a,t)=>a+t.pts,0);
+  $("#kpis").innerHTML = `
+    <div class="kpi"><small>Dominio de verbos</small><b>${dom}%</b><div class="bar"><span style="width:${dom}%"></span></div></div>
+    <div class="kpi"><small>Verbos dominados</small><b>${mastered} / ${VERBS_60.length}</b></div>
+    <div class="kpi"><small>Series verificadas</small><b>${P.runs}</b>${P.last!==null?`<small>Última: ${P.last}%</small>`:""}</div>
+    <div class="kpi"><small>Estructura del temario</small><b>${BLOCKS.length} bloques</b><small>${total} pts por serie completa</small></div>`;
+  $("#structPill").textContent = `${BLOCKS.length} bloques · ${BLOCKS.reduce((a,b)=>a+b.secs.length,0)} secciones`;
+  $("#units").innerHTML = BLOCKS.map(b=>{
+    const pc = P.best[b.id]||0;
+    return `<article class="card unit" data-open="${b.id}" tabindex="0" role="button" aria-label="Abrir bloque ${b.id}">
+      <div class="unit-top"><span class="badge-n">0${b.id}</span><div><h3>${esc(b.title)}</h3><p>${esc(b.desc)}</p></div></div>
+      <div class="bar"><span style="width:${pc}%"></span></div>
+      <div class="unit-foot"><span class="pill">${b.secs.length} secciones · mejor ${pc}%</span>
+        <span><span class="pill" data-go="cuaderno" data-b="${b.id}">Cuaderno</span> <span class="pill" data-go="referencia" data-b="${b.id}">Referencia</span>${b.id===6?` <span class="pill" data-go="tarjetas" data-b="${b.id}">Tarjetas</span>`:""}</span></div></article>`;
+  }).join("");
 }
 
-// =========================================================================
-// FILTRO DE MODO ESTUDIO E INTERACCIONES
-// =========================================================================
-const FILTER_OPTIONS = [
-  { val: "ALL", label: "📄 Examen Completo (6 Páginas · 170 pts)" },
-  { val: "P1", label: "Página 1: Present Simple & To Be (Secciones I–III)" },
-  { val: "P2", label: "Página 2: Pronouns & Present Progressive (Secciones IV–V)" },
-  { val: "P3", label: "Página 3: Past Simple vs. Past Progressive (Secciones VI–VIII)" },
-  { val: "P4", label: "Página 4: Present Perfect vs. Simple Past (Secciones IX–XI)" },
-  { val: "P5", label: "Página 5: Zero/First Conditional & Reading (Secciones XII–XIII)" },
-  { val: "P6", label: "Página 6: Tabla de 20 Verbos (Sección XIV · 60 pts)" }
-];
-
-function applyFilter(val) {
-  const pages = document.querySelectorAll(".page");
-  pages.forEach(p => {
-    const pNum = "P" + p.getAttribute("data-page");
-    if (val === "ALL" || val === pNum) {
-      p.classList.remove("hidden");
-      p.classList.toggle("compact", val !== "ALL");
-    } else {
-      p.classList.add("hidden");
-    }
-  });
+/* ============================ NAVEGACIÓN ============================ */
+function showTab(t){
+  $$(".panel").forEach(p=>p.classList.toggle("on", p.id==="panel-"+t));
+  $$(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab===t));
+  window.scrollTo({top:0});
+  if(t==="portada") renderPortada();
+  if(t==="tarjetas") fcBuild(false);
+}
+function openBlock(b, tab){
+  if(tab==="cuaderno"){ $("#focus").value=String(b); applyFocus(); }
+  if(tab==="referencia"){ setRefFilter(String(b)); }
+  showTab(tab);
 }
 
-function updateBadges() {
-  document.getElementById("badgeExam").textContent = `Versión #${STATE.examSeed}`;
-  document.getElementById("badgeVerbs").textContent = STATE.verbMode === "prof20" ? "Verbos: 20 del Profe" : "Verbos: 60 Aleatorios";
+/* ============================ REFERENCIA ============================ */
+let refFilter="all";
+function setRefFilter(f){
+  refFilter=f;
+  $$("#refChips .btn").forEach(b=>b.classList.toggle("on", b.dataset.f===f));
+  $$("#refgrid .ref").forEach(c=>c.classList.toggle("hide", f!=="all" && c.dataset.block!==f));
+}
+function buildRef(){
+  $("#refChips").innerHTML = `<button class="btn sm on" data-f="all" type="button">Todos</button>` + BLOCKS.map(b=>`<button class="btn sm" data-f="${b.id}" type="button">0${b.id} · ${esc(b.title)}</button>`).join("");
+  $("#refChips").addEventListener("click", e=>{ const b=e.target.closest("[data-f]"); if(b) setRefFilter(b.dataset.f); });
+  const draw = q => {
+    const t = norm(q||"");
+    $("#vtable").innerHTML = `<thead><tr><th>Infinitive</th><th>Past Simple</th><th>Past Participle</th><th>Gerund</th><th>Español</th></tr></thead><tbody>` +
+      VERBS_60.filter(v=>!t || v.inf.includes(t) || v.es.toLowerCase().includes(t)).map(v=>`<tr><td><b>${esc(v.inf)}</b></td><td>${esc(v.past.join(" / "))}</td><td>${esc(v.part.join(" / "))}</td><td>${esc(v.ger[0])}</td><td>${esc(v.es)}</td></tr>`).join("") + `</tbody>`;
+  };
+  draw(""); $("#vsearch").addEventListener("input", e=>draw(e.target.value));
 }
 
-function init() {
-  const now = new Date();
-  document.getElementById("today").textContent = now.toLocaleDateString("en-US", {
-    year: "numeric", month: "long", day: "2-digit"
-  });
-
-  const sel = document.getElementById("filter");
-  sel.innerHTML = FILTER_OPTIONS.map(o => `<option value="${o.val}">${o.label}</option>`).join("");
-  sel.addEventListener("change", e => applyFilter(e.target.value));
-
-  document.getElementById("exam").addEventListener("click", e => {
-    const btn = e.target.closest(".opt");
-    if (!btn) return;
-    const targetId = btn.getAttribute("data-target");
-    const val = btn.getAttribute("data-val");
-    const inp = document.getElementById(targetId);
-    if (inp) {
-      inp.value = val;
-      inp.classList.remove("bad");
-    }
-    btn.parentElement.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
-  });
-
-  document.getElementById("btnGen").addEventListener("click", () => {
-    STATE.examSeed++;
-    buildExam();
-    toast("🎲 Se ha generado un nuevo examen aleatorio de 170 puntos.");
-  });
-
-  document.getElementById("btnVerbs").addEventListener("click", () => {
-    STATE.verbMode = STATE.verbMode === "prof20" ? "random60" : "prof20";
-    renderVerbSection();
-    toast(STATE.verbMode === "prof20"
-      ? "🔁 Tabla de verbos: Cargados los 20 verbos favoritos del Profe en orden exacto."
-      : "🔁 Tabla de verbos: 20 verbos seleccionados al azar del banco de 60.");
-  });
-
-  document.getElementById("btnGrade").addEventListener("click", gradeExam);
-
-  document.getElementById("btnKey").addEventListener("click", e => {
-    const on = document.body.classList.toggle("show-key");
-    e.currentTarget.classList.toggle("on", on);
-  });
-
-  document.getElementById("btnPrint").addEventListener("click", () => window.print());
-
-  document.getElementById("btnClear").addEventListener("click", () => {
-    document.querySelectorAll("input.blank").forEach(i => { i.value = ""; i.classList.remove("bad"); });
-    document.querySelectorAll(".opt.sel").forEach(b => b.classList.remove("sel"));
-    document.querySelectorAll(".item.graded").forEach(w => w.classList.remove("graded", "wrong", "right"));
-    document.querySelectorAll(".sec-notes").forEach(n => { n.classList.remove("on"); n.innerHTML = ""; });
-    document.body.classList.remove("graded-on", "show-key");
-    document.getElementById("btnKey").classList.remove("on");
-    toast("🧽 Respuestas borradas.");
-  });
-
-  buildExam();
+/* ============================ TARJETAS ============================ */
+const FC = { bank:"core", pending:false, deck:[], i:0, flip:false };
+function fcBuild(shuffle){
+  let list = FC.bank==="core" ? PROF_20_ORDER.map(k=>VERB_MAP[k]) : VERBS_60.slice();
+  if(FC.pending) list = list.filter(v=>P.cards[v.inf]!==3);
+  if(shuffle) list = pick(list, list.length);
+  FC.deck=list; FC.i=0; FC.flip=false; fcRender();
 }
+function fcRender(){
+  const w=$("#fcWrap");
+  const base = FC.bank==="core" ? PROF_20_ORDER.length : VERBS_60.length;
+  const m = (FC.bank==="core" ? PROF_20_ORDER.map(k=>VERB_MAP[k]) : VERBS_60).filter(v=>P.cards[v.inf]===3).length;
+  $("#fcStat").textContent = `Dominadas ${m} / ${base}`;
+  if(!FC.deck.length){ w.innerHTML = `<div class="card" style="text-align:center">Todo dominado en este mazo. Desactiva «Solo pendientes» para repasar de nuevo.</div>`; $("#fcCount").textContent="0 tarjetas"; return; }
+  const v=FC.deck[FC.i], st=P.cards[v.inf]||0;
+  $("#fcCount").textContent = `${FC.i+1} / ${FC.deck.length}`;
+  w.innerHTML = `<button class="fc${FC.flip?" flip":""}" id="fcCard" type="button" aria-label="Girar tarjeta"><div class="fc-in">
+      <div class="face"><span class="pill">Infinitive</span><div class="big">${esc(v.inf)}</div><div class="es">${esc(v.es)}</div></div>
+      <div class="face back"><div class="forms"><span>Past Simple</span><b>${esc(v.past.join(" / "))}</b><span>Past Participle</span><b>${esc(v.part.join(" / "))}</b><span>Gerund</span><b>${esc(v.ger[0])}</b></div></div></div></button>
+    <div class="rate">
+      <button class="btn" data-r="1" type="button">Repasar (1)</button>
+      <button class="btn" data-r="2" type="button">Con duda (2)</button>
+      <button class="btn" data-r="3" type="button">Dominada (3)</button></div>`;
+  $$(".rate .btn").forEach(b=>b.classList.toggle("on", Number(b.dataset.r)===st));
+}
+function fcRate(n){
+  if(!FC.deck.length) return;
+  P.cards[FC.deck[FC.i].inf]=n; saveP();
+  FC.i=(FC.i+1)%FC.deck.length; FC.flip=false; fcRender();
+}
+function fcMove(d){ if(!FC.deck.length) return; FC.i=(FC.i+d+FC.deck.length)%FC.deck.length; FC.flip=false; fcRender(); }
 
+/* ============================ INIT ============================ */
+function init(){
+  buildSkeleton(); buildRef();
+  if(!isEmbedded){
+    const tb=$("#themeBtn"); tb.hidden=false;
+    tb.addEventListener("click", ()=>{ const t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; setTheme(t); try{localStorage.setItem("lexmind-theme",t);}catch(e){} });
+  }
+  $("#nav").addEventListener("click", e=>{ const b=e.target.closest(".tab"); if(b) showTab(b.dataset.tab); });
+  $("#ctaStart").addEventListener("click", ()=>{ $("#focus").value="all"; applyFocus(); showTab("cuaderno"); });
+  $("#ctaVerbs").addEventListener("click", ()=>showTab("tarjetas"));
+  $("#units").addEventListener("click", e=>{
+    const g=e.target.closest("[data-go]");
+    if(g){ e.stopPropagation(); openBlock(g.dataset.b, g.dataset.go); return; }
+    const u=e.target.closest("[data-open]"); if(u) openBlock(u.dataset.open,"cuaderno");
+  });
+  $("#units").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ const u=e.target.closest("[data-open]"); if(u&&e.target===u){ e.preventDefault(); openBlock(u.dataset.open,"cuaderno"); } } });
+  $("#resetBtn").addEventListener("click", ()=>{ if(confirm("¿Reiniciar todo el progreso de esta guía?")){ try{localStorage.removeItem(KEY);}catch(e){} P=loadP(); renderPortada(); fcBuild(false); toast("Progreso reiniciado."); } });
+
+  $("#sheet").addEventListener("click", e=>{
+    const btn=e.target.closest(".opt"); if(!btn) return;
+    const el=document.getElementById(btn.dataset.target);
+    if(el){ el.value=btn.dataset.val; el.classList.remove("bad"); }
+    btn.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel", b===btn));
+  });
+  $("#btnGen").addEventListener("click", newSeries);
+  $("#btnGrade").addEventListener("click", gradeSeries);
+  $("#btnKey").addEventListener("click", e=>{ const on=document.body.classList.toggle("show-key"); e.currentTarget.classList.toggle("on",on); });
+  $("#btnPrint").addEventListener("click", ()=>window.print());
+  $("#btnClear").addEventListener("click", ()=>{ clearGrading(true); toast("Respuestas borradas."); });
+  $("#focus").addEventListener("change", applyFocus);
+  $("#verbBank").addEventListener("change", e=>{ STATE.verbMode=e.target.value; renderVerbSection(); applyFocus(); toast(STATE.verbMode==="core"?"Verbos: base esencial (20).":"Verbos: 20 al azar del banco de 60."); });
+
+  $("#fcBank").addEventListener("change", e=>{ FC.bank=e.target.value; fcBuild(false); });
+  $("#fcPending").addEventListener("click", e=>{ FC.pending=!FC.pending; e.currentTarget.classList.toggle("on",FC.pending); fcBuild(false); });
+  $("#fcShuffle").addEventListener("click", ()=>fcBuild(true));
+  $("#fcWrap").addEventListener("click", e=>{
+    const r=e.target.closest("[data-r]"); if(r){ fcRate(Number(r.dataset.r)); return; }
+    if(e.target.closest("#fcCard")){ FC.flip=!FC.flip; $("#fcCard").classList.toggle("flip",FC.flip); }
+  });
+  document.addEventListener("keydown", e=>{
+    if(!$("#panel-tarjetas").classList.contains("on")) return;
+    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key===" "){ e.preventDefault(); FC.flip=!FC.flip; const c=$("#fcCard"); if(c) c.classList.toggle("flip",FC.flip); }
+    else if(["1","2","3"].includes(e.key)) fcRate(Number(e.key));
+    else if(e.key==="ArrowRight") fcMove(1);
+    else if(e.key==="ArrowLeft") fcMove(-1);
+  });
+  buildSeries();
+}
 document.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
