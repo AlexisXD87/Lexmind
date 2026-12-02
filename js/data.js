@@ -57,7 +57,12 @@ window.LEX = {
   /* Materias con guías interactivas propias publicadas (clave → datos) */
   activas: {
     EAC313: { slug: "derecho-mercantil", ruta: "guias/semestre-3/derecho-mercantil/",
-              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }],
+              guias: [
+                { nombre: "Parcial 1 · Comerciantes, empresa y sociedades", carpeta: "parcial-1" },
+                { nombre: "Parcial 2 · Contratos mercantiles y títulos de crédito", carpeta: "parcial-2" },
+                { nombre: "Parcial 3 · Operaciones bancarias y fideicomiso", carpeta: "parcial-3" },
+                { nombre: "Base civil · Obligaciones y contratos", carpeta: "obligaciones-y-contratos" }
+              ],
               descripcion: "Introduce el marco jurídico mercantil que regula a las empresas y sus operaciones: desde los actos de comercio y las sociedades hasta los títulos de crédito y las operaciones bancarias. Busca que el estudiante aplique estas disposiciones en la práctica profesional.",
               competencias: [
                 { t: "P1. Marco Legal de las Organizaciones", d: "Interpreta y aplica las disposiciones legales atribuibles a las organizaciones, tanto para su creación como para su operación, contribuyendo al logro de sus objetivos." },
@@ -67,7 +72,9 @@ window.LEX = {
               area: "derecho",
               recursos: [
                 { t: "Código de Comercio", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf" },
-                { t: "Ley General de Sociedades Mercantiles", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf" }
+                { t: "Ley General de Sociedades Mercantiles", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf" },
+                { t: "Ley General de Títulos y Operaciones de Crédito", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTOC.pdf" },
+                { t: "Ley Sobre el Contrato de Seguro", u: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSCS.pdf" }
               ],
               foto: { id: "photo-1767972159871-b9f5d320be2b", autor: "Sasun Bughdaryan" } },
     I301:   { slug: "ingles-3", ruta: "guias/semestre-3/ingles-3/",
@@ -81,7 +88,11 @@ window.LEX = {
               area: "idiomas",
               foto: { id: "photo-1543109740-4bdb38fda756", autor: "Ivan Shilov" } },
     EAC414: { slug: "desarrollo-de-habilidades-gerenciales", ruta: "guias/semestre-4/desarrollo-de-habilidades-gerenciales/",
-              guias: [{ nombre: "Parcial 1", carpeta: "parcial-1" }],
+              guias: [
+                { nombre: "Parcial 1 · Conflictos, negociación y capacitación", carpeta: "parcial-1" },
+                { nombre: "Parcial 2 · Liderazgo, confianza y reclutamiento", carpeta: "parcial-2" },
+                { nombre: "Parcial 3 · Decisiones, contratación, inducción y selección", carpeta: "parcial-3" }
+              ],
               descripcion: "Forma competencias de liderazgo, toma de decisiones, comunicación organizacional y resolución de conflictos para gestionar equipos y procesos en contextos reales, combinando teoría con dinámicas, análisis de casos y simulaciones.",
               competencias: [
                 { t: "P4. Creatividad, Innovación y Gestión" },
