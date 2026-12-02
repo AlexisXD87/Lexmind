@@ -177,11 +177,28 @@ def match_docente(raw_name, doc_by_norm):
     return best if best_sc >= 0.8 else None
 
 
-def load_claves_cp():
+def load_claves_todas():
     path = os.path.join(ROOT, "js", "data.js")
     with open(path, encoding="utf-8") as f:
         djs = f.read()
-    return [m[0] for m in re.findall(r'\["([A-Z0-9-]+)",\s*"([^"]+)",\s*(\d+)\]', djs)]
+    # Claves en estructura (todas las carreras, únicas) + semestres
+    claves = set(re.findall(r'\["([A-Z0-9-]+)","[^"]+",\d+\]', djs))
+    claves.update(re.findall(r'\["([A-Z0-9-]+)",\s*"[^"]+",\s*\d+\]', djs))
+    return sorted(claves)
+
+
+def load_reglas_por_carrera():
+    cache_path = os.path.join(ROOT, "scripts", "carreras_cache.json")
+    reglas_por_carrera = {"fca-cp-2024": REGLAS_CP_2024}
+    if os.path.exists(cache_path):
+        with open(cache_path, encoding="utf-8") as f:
+            cache = json.load(f)
+        for cid, rmap in (cache.get("reglasPorCarrera") or {}).items():
+            if cid == "fca-cp-2024":
+                reglas_por_carrera[cid] = REGLAS_CP_2024
+            else:
+                reglas_por_carrera[cid] = rmap
+    return reglas_por_carrera
 
 
 def extract_grupos(pdf_path, claves_cp_set, doc_by_norm):
@@ -287,15 +304,16 @@ def main():
         pdf_path = tmp_pdf
 
     try:
-        claves_cp = load_claves_cp()
+        claves_todas = load_claves_todas()
         doc_by_norm = load_docentes()
-        grupos_by_clave, stats = extract_grupos(pdf_path, set(claves_cp), doc_by_norm)
+        grupos_by_clave, stats = extract_grupos(pdf_path, set(claves_todas), doc_by_norm)
     finally:
         if tmp_pdf and os.path.exists(tmp_pdf):
             os.remove(tmp_pdf)
 
     total_grupos = sum(len(v) for v in grupos_by_clave.values())
     es_ref = not args.vigente
+    reglas_por_carrera = load_reglas_por_carrera()
 
     payload = {
         "periodo": args.periodo,
@@ -307,10 +325,11 @@ def main():
         "carreraId": "fca-cp-2024",
         "fuentePdf": args.url,
         "portalReingreso": "https://uach.mx/fca/reingreso-de-licenciatura/",
-        "resumenOferta": f"{len(grupos_by_clave)} materias ofertadas · {total_grupos} grupos",
+        "resumenOferta": f"{len(grupos_by_clave)} materias ofertadas · {total_grupos} grupos (6 carreras FCA)",
         "maxCreditosDefault": 42,
         "minCreditosSugerido": 18,
         "reglas": REGLAS_CP_2024,
+        "reglasPorCarrera": reglas_por_carrera,
         "grupos": grupos_by_clave,
     }
 

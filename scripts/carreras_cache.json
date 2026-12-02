@@ -1,0 +1,5182 @@
+{
+  "carreras": [
+    {
+      "id": "fca-cp-2024",
+      "nombre": "Contador Público",
+      "corto": "Contador Público",
+      "siglas": "CP",
+      "faculty": "fca",
+      "grado": "Licenciatura",
+      "planYear": 2024,
+      "plan": "Mapa curricular 2024",
+      "semestres": 9,
+      "modalidad": "Presencial y virtual",
+      "creditos": 341,
+      "uachCareerId": "1325",
+      "planUrl": "https://uach.mx/pregrado/licenciatura-como-contador-publico/plan-de-estudios/",
+      "curriculumMapUrl": "https://uach.mx/assets/media/publications/2024/9/8130_licenciatura-como-contador-publico/fca-cp-2024.pdf",
+      "descripcion": "Forma profesionistas en contabilidad financiera, auditoría, impuestos, costos y control interno para la toma de decisiones en organizaciones públicas y privadas.",
+      "materias": 58,
+      "activa": true,
+      "semestresData": [
+        {
+          "n": 1,
+          "materias": [
+            {
+              "clave": "CD-24",
+              "nombre": "Cultura Digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CD-24.pdf"
+            },
+            {
+              "clave": "EAC103",
+              "nombre": "Contabilidad I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC103.pdf"
+            },
+            {
+              "clave": "EAC104",
+              "nombre": "Administración",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC104.pdf"
+            },
+            {
+              "clave": "EAC105",
+              "nombre": "Matemáticas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC105.pdf"
+            },
+            {
+              "clave": "EAC203",
+              "nombre": "Introducción al Derecho",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC203.pdf"
+            },
+            {
+              "clave": "I101",
+              "nombre": "Inglés I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/I101.pdf"
+            },
+            {
+              "clave": "IPP-24",
+              "nombre": "Identidades personal y profesional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/IPP-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "materias": [
+            {
+              "clave": "CP216",
+              "nombre": "Derecho laboral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP216.pdf"
+            },
+            {
+              "clave": "EAC204",
+              "nombre": "Economía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC204.pdf"
+            },
+            {
+              "clave": "EAC205",
+              "nombre": "Herramientas digitales para el manejo de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC205.pdf"
+            },
+            {
+              "clave": "EAC213",
+              "nombre": "Contabilidad II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC213.pdf"
+            },
+            {
+              "clave": "ERS-24",
+              "nombre": "Ecologización y responsabilidad social",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/ERS-24.pdf"
+            },
+            {
+              "clave": "I201",
+              "nombre": "Inglés II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/I201.pdf"
+            },
+            {
+              "clave": "IIG-24",
+              "nombre": "Interculturalidades, inclusión y género",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/IIG-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "materias": [
+            {
+              "clave": "EAC301",
+              "nombre": "Mercadotecnia",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC301.pdf"
+            },
+            {
+              "clave": "EAC305",
+              "nombre": "Lógica computacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC305.pdf"
+            },
+            {
+              "clave": "EAC312",
+              "nombre": "Estadística",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC312.pdf"
+            },
+            {
+              "clave": "EAC313",
+              "nombre": "Derecho mercantil",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC313.pdf"
+            },
+            {
+              "clave": "EAC314",
+              "nombre": "Matemáticas financieras",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC314.pdf"
+            },
+            {
+              "clave": "EAC316",
+              "nombre": "Principios de costos y producción",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC316.pdf"
+            },
+            {
+              "clave": "I301",
+              "nombre": "Inglés III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/I301.pdf"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "materias": [
+            {
+              "clave": "CP404",
+              "nombre": "Seguridad social",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP404.pdf"
+            },
+            {
+              "clave": "CP413",
+              "nombre": "Gestión avanzada de costos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP413.pdf"
+            },
+            {
+              "clave": "CP415",
+              "nombre": "Automatización y sistemas contables I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP415.pdf"
+            },
+            {
+              "clave": "EAC411",
+              "nombre": "Innovación y emprendimiento",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC411.pdf"
+            },
+            {
+              "clave": "EAC412",
+              "nombre": "Administración de operaciones",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC412.pdf"
+            },
+            {
+              "clave": "EAC414",
+              "nombre": "Desarrollo de habilidades gerenciales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC414.pdf"
+            },
+            {
+              "clave": "I401",
+              "nombre": "Inglés IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/I401.pdf"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "materias": [
+            {
+              "clave": "CP501",
+              "nombre": "Normas de información financiera I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP501.pdf"
+            },
+            {
+              "clave": "CP502",
+              "nombre": "Gestión financiera",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP502.pdf"
+            },
+            {
+              "clave": "CP503",
+              "nombre": "Derecho fiscal",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP503.pdf"
+            },
+            {
+              "clave": "CP504",
+              "nombre": "Nómina integral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP504.pdf"
+            },
+            {
+              "clave": "CP515",
+              "nombre": "Automatización y sistemas contables II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP515.pdf"
+            },
+            {
+              "clave": "EAC517",
+              "nombre": "Lengua Extranjera I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC517.pdf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "materias": [
+            {
+              "clave": "CP604",
+              "nombre": "Diseño y evaluación de control interno",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP604.pdf"
+            },
+            {
+              "clave": "CP611",
+              "nombre": "Normas de informacion financiera II",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP611.pdf"
+            },
+            {
+              "clave": "CP612",
+              "nombre": "Analisis e interpretación de estados financieros",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP612.pdf"
+            },
+            {
+              "clave": "CP613",
+              "nombre": "ISR personas morales",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP613.pdf"
+            },
+            {
+              "clave": "CP615",
+              "nombre": "Planeación presupuestal",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP615.pdf"
+            },
+            {
+              "clave": "EAC617",
+              "nombre": "Lengua Extranjera II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC617.pdf"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "materias": [
+            {
+              "clave": "CP702",
+              "nombre": "Contabilidad gubernamental",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP702.pdf"
+            },
+            {
+              "clave": "CP711",
+              "nombre": "Normas de información financiera III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP711.pdf"
+            },
+            {
+              "clave": "CP713",
+              "nombre": "ISR personas físicas",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP713.pdf"
+            },
+            {
+              "clave": "CP714",
+              "nombre": "Fundamentos de auditoría",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP714.pdf"
+            },
+            {
+              "clave": "CP715",
+              "nombre": "Contabilidad de sociedades",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP715.pdf"
+            },
+            {
+              "clave": "EAC717",
+              "nombre": "Lengua Extranjera III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC717.pdf"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "materias": [
+            {
+              "clave": "CP813",
+              "nombre": "Impuestos indirectos y tributación especializada",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP813.pdf"
+            },
+            {
+              "clave": "CP814",
+              "nombre": "Auditoría intermedia",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP814.pdf"
+            },
+            {
+              "clave": "EAC802",
+              "nombre": "Redacción y herramientas de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC802.pdf"
+            },
+            {
+              "clave": "EAC811",
+              "nombre": "Desarrollo y creación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/EAC811.pdf"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "materias": [
+            {
+              "clave": "CP903",
+              "nombre": "Comercio exterior",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP903.pdf"
+            },
+            {
+              "clave": "CP907",
+              "nombre": "Prácticas profesionales",
+              "creditos": 15,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP907.pdf"
+            },
+            {
+              "clave": "CP914",
+              "nombre": "Auditoría avanzada",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CP914.pdf"
+            }
+          ]
+        },
+        {
+          "n": "Optativas",
+          "materias": [
+            {
+              "clave": "CPO808",
+              "nombre": "Costos para la toma de decisiones",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CPO808.pdf"
+            },
+            {
+              "clave": "CPO902",
+              "nombre": "Planeación fisical integral",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CPO902.pdf"
+            },
+            {
+              "clave": "CPO903",
+              "nombre": "Auditoría gubernamental",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CPO903.pdf"
+            },
+            {
+              "clave": "CPO904",
+              "nombre": "Sistemas ERP",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CPO904.pdf"
+            },
+            {
+              "clave": "CPO906",
+              "nombre": "Normas internacionales de información financiera",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1325/CPO906.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fca-lae-2024",
+      "nombre": "Licenciatura en Administración de Empresas",
+      "corto": "Administración de Empresas",
+      "siglas": "LAE",
+      "faculty": "fca",
+      "grado": "Licenciatura",
+      "planYear": 2024,
+      "plan": "Mapa curricular 2024",
+      "semestres": 9,
+      "modalidad": "Presencial y virtual",
+      "creditos": 333,
+      "uachCareerId": "1326",
+      "planUrl": "https://uach.mx/pregrado/licenciatura-en-administracion-de-empresas/plan-de-estudios/",
+      "curriculumMapUrl": "https://uach.mx/assets/media/publications/2024/9/8131_licenciatura-en-administracion-de-empresas/fca-lae-2024.pdf",
+      "descripcion": "Enfocada en la dirección estratégica, gestión del talento humano, mercadotecnia, operaciones y emprendimiento para impulsar el crecimiento organizacional.",
+      "materias": 52,
+      "activa": true,
+      "semestresData": [
+        {
+          "n": 1,
+          "materias": [
+            {
+              "clave": "CD-24",
+              "nombre": "Cultura digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/CD-24.pdf"
+            },
+            {
+              "clave": "EAC103",
+              "nombre": "Contabilidad I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC103.pdf"
+            },
+            {
+              "clave": "EAC104",
+              "nombre": "Administración",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC104.pdf"
+            },
+            {
+              "clave": "EAC105",
+              "nombre": "Matemáticas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC105.pdf"
+            },
+            {
+              "clave": "EAC203",
+              "nombre": "Introducción al derecho",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC203.pdf"
+            },
+            {
+              "clave": "I101",
+              "nombre": "Inglés I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/I101.pdf"
+            },
+            {
+              "clave": "IPP-24",
+              "nombre": "Identidades personal y profesional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/IPP-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "materias": [
+            {
+              "clave": "AE216",
+              "nombre": "Administración Contemporánea",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE216.pdf"
+            },
+            {
+              "clave": "EAC204",
+              "nombre": "Economía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC204.pdf"
+            },
+            {
+              "clave": "EAC205",
+              "nombre": "Herramientas digitales para el manejo de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC205.pdf"
+            },
+            {
+              "clave": "EAC213",
+              "nombre": "Contabilidad II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC213.pdf"
+            },
+            {
+              "clave": "ERS-24",
+              "nombre": "Ecologización y responsabilidad social",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/ERS-24.pdf"
+            },
+            {
+              "clave": "I201",
+              "nombre": "Inglés II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/I201.pdf"
+            },
+            {
+              "clave": "IIG-24",
+              "nombre": "Interculturalidades, inclusión y género",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/IIG-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "materias": [
+            {
+              "clave": "EAC301",
+              "nombre": "Mercadotecnia",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC301.pdf"
+            },
+            {
+              "clave": "EAC305",
+              "nombre": "Lógica computacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC305.pdf"
+            },
+            {
+              "clave": "EAC312",
+              "nombre": "Estadística",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC312.pdf"
+            },
+            {
+              "clave": "EAC314",
+              "nombre": "Matemáticas financieras",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC314.pdf"
+            },
+            {
+              "clave": "EAC316",
+              "nombre": "Principios de costos y producción",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC316.pdf"
+            },
+            {
+              "clave": "EAC413",
+              "nombre": "Derecho laboral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC413.pdf"
+            },
+            {
+              "clave": "I301",
+              "nombre": "Inglés III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/I301.pdf"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "materias": [
+            {
+              "clave": "AE403",
+              "nombre": "Nómina integral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE403.pdf"
+            },
+            {
+              "clave": "AE404",
+              "nombre": "Ética",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE404.pdf"
+            },
+            {
+              "clave": "AE415",
+              "nombre": "Analítica de datos en los negocios",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE415.pdf"
+            },
+            {
+              "clave": "EAC313",
+              "nombre": "Derecho mercantil",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC313.pdf"
+            },
+            {
+              "clave": "EAC411",
+              "nombre": "Innovación y emprendimiento",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC411.pdf"
+            },
+            {
+              "clave": "EAC412",
+              "nombre": "Administración de operaciones",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC412.pdf"
+            },
+            {
+              "clave": "I401",
+              "nombre": "Inglés IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/I401.pdf"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "materias": [
+            {
+              "clave": "AE504",
+              "nombre": "Gestión del talento humano I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE504.pdf"
+            },
+            {
+              "clave": "AE511",
+              "nombre": "Innovación y emprendimiento II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE511.pdf"
+            },
+            {
+              "clave": "AE513",
+              "nombre": "Análisis e interpretación de estados financieros I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE513.pdf"
+            },
+            {
+              "clave": "AE515",
+              "nombre": "Mercadotecnia internacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE515.pdf"
+            },
+            {
+              "clave": "EAC517",
+              "nombre": "Lengua Extranjera I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC517.pdf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "materias": [
+            {
+              "clave": "AE601",
+              "nombre": "Auditoria",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE601.pdf"
+            },
+            {
+              "clave": "AE612",
+              "nombre": "Logística en negocios internacionales",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE612.pdf"
+            },
+            {
+              "clave": "AE613",
+              "nombre": "Análisis e interpretación de estados financieros II",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE613.pdf"
+            },
+            {
+              "clave": "AE614",
+              "nombre": "Gestión del talento humano II",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE614.pdf"
+            },
+            {
+              "clave": "AE615",
+              "nombre": "Investigación de mercados",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE615.pdf"
+            },
+            {
+              "clave": "EAC617",
+              "nombre": "Lengua Extranjera II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC617.pdf"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "materias": [
+            {
+              "clave": "AE701",
+              "nombre": "Liderazgo eficiente y emocionalmente inteligente",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE701.pdf"
+            },
+            {
+              "clave": "AE712",
+              "nombre": "Calidad",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE712.pdf"
+            },
+            {
+              "clave": "AE713",
+              "nombre": "Planeación financiera",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE713.pdf"
+            },
+            {
+              "clave": "AE714",
+              "nombre": "Comunicación y cultura organizacional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE714.pdf"
+            },
+            {
+              "clave": "EAC717",
+              "nombre": "Lengua Extranjera III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC717.pdf"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "materias": [
+            {
+              "clave": "AE803",
+              "nombre": "Gobernanza Corporativa",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE803.pdf"
+            },
+            {
+              "clave": "EAC802",
+              "nombre": "Redacción y herramientas de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC802.pdf"
+            },
+            {
+              "clave": "EAC811",
+              "nombre": "Desarrollo y creación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC811.pdf"
+            },
+            {
+              "clave": "EAC817",
+              "nombre": "Lengua Extranjera IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/EAC817.pdf"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "materias": [
+            {
+              "clave": "AE902",
+              "nombre": "Gestión de proyectos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE902.pdf"
+            },
+            {
+              "clave": "AE903",
+              "nombre": "Gestión estratégica",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AE903.pdf"
+            }
+          ]
+        },
+        {
+          "n": "Optativas",
+          "materias": [
+            {
+              "clave": "AEO701",
+              "nombre": "Negocios digitales",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AEO701.pdf"
+            },
+            {
+              "clave": "AEO704",
+              "nombre": "Incubadora de negocios",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1326/AEO704.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fca-laf-2024",
+      "nombre": "Licenciatura en Administración Financiera",
+      "corto": "Administración Financiera",
+      "siglas": "LAF",
+      "faculty": "fca",
+      "grado": "Licenciatura",
+      "planYear": 2024,
+      "plan": "Mapa curricular 2024",
+      "semestres": 9,
+      "modalidad": "Presencial y virtual",
+      "creditos": 317,
+      "uachCareerId": "1323",
+      "planUrl": "https://uach.mx/pregrado/licenciatura-en-administracion-financiera/plan-de-estudios/",
+      "curriculumMapUrl": "https://uach.mx/assets/media/publications/2024/9/8133_licenciatura-en-administracion-financiera/fca-laf-2024.pdf",
+      "descripcion": "Orientada al análisis de inversiones, mercados financieros, planeación financiera corporativa, evaluación de proyectos y gestión de riesgos económicos.",
+      "materias": 57,
+      "activa": true,
+      "semestresData": [
+        {
+          "n": 1,
+          "materias": [
+            {
+              "clave": "AF106",
+              "nombre": "Introducción al entorno financiero",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF106.pdf"
+            },
+            {
+              "clave": "CD-24",
+              "nombre": "Cultura digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/CD-24.pdf"
+            },
+            {
+              "clave": "EAC103",
+              "nombre": "Contabilidad I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC103.pdf"
+            },
+            {
+              "clave": "EAC104",
+              "nombre": "Administración",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC104.pdf"
+            },
+            {
+              "clave": "EAC105",
+              "nombre": "Matemáticas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC105.pdf"
+            },
+            {
+              "clave": "I101",
+              "nombre": "Inglés I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/I101.pdf"
+            },
+            {
+              "clave": "IPP-24",
+              "nombre": "Identidades personal y profesional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/IPP-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "materias": [
+            {
+              "clave": "EAC203",
+              "nombre": "Introducción al derecho",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC203.pdf"
+            },
+            {
+              "clave": "EAC204",
+              "nombre": "Economía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC204.pdf"
+            },
+            {
+              "clave": "EAC205",
+              "nombre": "Herramientas digitales para el manejo de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC205.pdf"
+            },
+            {
+              "clave": "EAC213",
+              "nombre": "Contabilidad II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC213.pdf"
+            },
+            {
+              "clave": "ERS-24",
+              "nombre": "Ecologización y responsabilidad social",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/ERS-24.pdf"
+            },
+            {
+              "clave": "I201",
+              "nombre": "Inglés II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/I201.pdf"
+            },
+            {
+              "clave": "IIG-24",
+              "nombre": "Interculturalidades, inclusión y género",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/IIG-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "materias": [
+            {
+              "clave": "EAC301",
+              "nombre": "Mercadotecnia",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC301.pdf"
+            },
+            {
+              "clave": "EAC305",
+              "nombre": "Lógica computacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC305.pdf"
+            },
+            {
+              "clave": "EAC312",
+              "nombre": "Estadística",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC312.pdf"
+            },
+            {
+              "clave": "EAC313",
+              "nombre": "Derecho mercantil",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC313.pdf"
+            },
+            {
+              "clave": "EAC314",
+              "nombre": "Matemáticas financieras",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC314.pdf"
+            },
+            {
+              "clave": "EAC316",
+              "nombre": "Principios de costos y producción",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC316.pdf"
+            },
+            {
+              "clave": "I301",
+              "nombre": "Inglés III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/I301.pdf"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "materias": [
+            {
+              "clave": "AF412",
+              "nombre": "Analítica de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF412.pdf"
+            },
+            {
+              "clave": "AF413",
+              "nombre": "Finanzas I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF413.pdf"
+            },
+            {
+              "clave": "AF414",
+              "nombre": "Sistema financiero mexicano",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF414.pdf"
+            },
+            {
+              "clave": "EAC411",
+              "nombre": "Innovación y emprendimiento",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC411.pdf"
+            },
+            {
+              "clave": "EAC413",
+              "nombre": "Derecho laboral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC413.pdf"
+            },
+            {
+              "clave": "EAC414",
+              "nombre": "Desarrollo de habilidades gerenciales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC414.pdf"
+            },
+            {
+              "clave": "I401",
+              "nombre": "Inglés IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/I401.pdf"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "materias": [
+            {
+              "clave": "AF511",
+              "nombre": "Finanzas corporativas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF511.pdf"
+            },
+            {
+              "clave": "AF512",
+              "nombre": "Econometría",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF512.pdf"
+            },
+            {
+              "clave": "AF513",
+              "nombre": "Finanzas II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF513.pdf"
+            },
+            {
+              "clave": "AF514",
+              "nombre": "Mercado de deuda",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF514.pdf"
+            },
+            {
+              "clave": "AF515",
+              "nombre": "Planeación presupuestal",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF515.pdf"
+            },
+            {
+              "clave": "EAC517",
+              "nombre": "Lengua Extranjera I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC517.pdf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "materias": [
+            {
+              "clave": "AF601",
+              "nombre": "Financiamiento público y privado",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF601.pdf"
+            },
+            {
+              "clave": "AF612",
+              "nombre": "Análisis de tendencias financieras",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF612.pdf"
+            },
+            {
+              "clave": "AF613",
+              "nombre": "Estructura financiera de capital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF613.pdf"
+            },
+            {
+              "clave": "AF614",
+              "nombre": "Mercado de capitales",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF614.pdf"
+            },
+            {
+              "clave": "AF615",
+              "nombre": "Planeación financiera",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF615.pdf"
+            },
+            {
+              "clave": "EAC617",
+              "nombre": "Lengua Extranjera II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC617.pdf"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "materias": [
+            {
+              "clave": "AF701",
+              "nombre": "Seguros y fianzas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF701.pdf"
+            },
+            {
+              "clave": "AF712",
+              "nombre": "Análisis bursátil",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF712.pdf"
+            },
+            {
+              "clave": "AF713",
+              "nombre": "Análisis y valuación de proyectos de inversión",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF713.pdf"
+            },
+            {
+              "clave": "AF714",
+              "nombre": "Derivados financieros",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF714.pdf"
+            },
+            {
+              "clave": "AF715",
+              "nombre": "Derecho financiero",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF715.pdf"
+            },
+            {
+              "clave": "EAC717",
+              "nombre": "Lengua Extranjera III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC717.pdf"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "materias": [
+            {
+              "clave": "AF813",
+              "nombre": "Valuación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF813.pdf"
+            },
+            {
+              "clave": "AF814",
+              "nombre": "Administración de riesgos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF814.pdf"
+            },
+            {
+              "clave": "AF815",
+              "nombre": "Dirección estratégica financiera",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF815.pdf"
+            },
+            {
+              "clave": "EAC802",
+              "nombre": "Redacción y herramientas de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC802.pdf"
+            },
+            {
+              "clave": "EAC811",
+              "nombre": "Desarrollo y creación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC811.pdf"
+            },
+            {
+              "clave": "EAC817",
+              "nombre": "Lengua Extranjera IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/EAC817.pdf"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "materias": [
+            {
+              "clave": "AF905",
+              "nombre": "Prácticas profesionales",
+              "creditos": 15,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF905.pdf"
+            },
+            {
+              "clave": "AF914",
+              "nombre": "Capacitación y certificación AMIB",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AF914.pdf"
+            }
+          ]
+        },
+        {
+          "n": "Optativas",
+          "materias": [
+            {
+              "clave": "AFO907",
+              "nombre": "Educación financiera",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AFO907.pdf"
+            },
+            {
+              "clave": "AFO908",
+              "nombre": "Finanzas internacionales",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AFO908.pdf"
+            },
+            {
+              "clave": "AFO909",
+              "nombre": "Economía internacional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1323/AFO909.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fca-lagp-2024",
+      "nombre": "Licenciatura en Administración y Gestión Pública",
+      "corto": "Administración y Gestión Pública",
+      "siglas": "LAGP",
+      "faculty": "fca",
+      "grado": "Licenciatura",
+      "planYear": 2024,
+      "plan": "Mapa curricular 2024",
+      "semestres": 9,
+      "modalidad": "Presencial y virtual",
+      "creditos": 322,
+      "uachCareerId": "1324",
+      "planUrl": "https://uach.mx/pregrado/licenciatura-en-administracion-y-gestion-publica/plan-de-estudios/",
+      "curriculumMapUrl": "https://uach.mx/assets/media/publications/2024/9/8134_licenciatura-en-administracion-y-gestion-publica/fca-lagp-2024.pdf",
+      "descripcion": "Prepara especialistas en políticas públicas, presupuesto gubernamental, transparencia, rendición de cuentas y administración de instituciones del sector público.",
+      "materias": 58,
+      "activa": true,
+      "semestresData": [
+        {
+          "n": 1,
+          "materias": [
+            {
+              "clave": "CD-24",
+              "nombre": "Cultura digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/CD-24.pdf"
+            },
+            {
+              "clave": "EAC103",
+              "nombre": "Contabilidad I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC103.pdf"
+            },
+            {
+              "clave": "EAC104",
+              "nombre": "Administración",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC104.pdf"
+            },
+            {
+              "clave": "EAC105",
+              "nombre": "Matemáticas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC105.pdf"
+            },
+            {
+              "clave": "EAC203",
+              "nombre": "Introducción al derecho",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC203.pdf"
+            },
+            {
+              "clave": "I101",
+              "nombre": "Inglés I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/I101.pdf"
+            },
+            {
+              "clave": "IPP-24",
+              "nombre": "Identidades personal y profesional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/IPP-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "materias": [
+            {
+              "clave": "EAC204",
+              "nombre": "Economía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC204.pdf"
+            },
+            {
+              "clave": "EAC205",
+              "nombre": "Herramientas digitales para el manejo de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC205.pdf"
+            },
+            {
+              "clave": "EAC213",
+              "nombre": "Contabilidad II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC213.pdf"
+            },
+            {
+              "clave": "EAC313",
+              "nombre": "Derecho mercantil",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC313.pdf"
+            },
+            {
+              "clave": "ERS-24",
+              "nombre": "Ecologización y responsabilidad social",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/ERS-24.pdf"
+            },
+            {
+              "clave": "I201",
+              "nombre": "Inglés II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/I201.pdf"
+            },
+            {
+              "clave": "IIG-24",
+              "nombre": "Interculturalidades, inclusión y género",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/IIG-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "materias": [
+            {
+              "clave": "AG313",
+              "nombre": "Contabilidad gubernamental",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG313.pdf"
+            },
+            {
+              "clave": "EAC301",
+              "nombre": "Mercadotecnia",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC301.pdf"
+            },
+            {
+              "clave": "EAC305",
+              "nombre": "Lógica computacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC305.pdf"
+            },
+            {
+              "clave": "EAC312",
+              "nombre": "Estadística",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC312.pdf"
+            },
+            {
+              "clave": "EAC314",
+              "nombre": "Matemáticas financieras",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC314.pdf"
+            },
+            {
+              "clave": "EAC413",
+              "nombre": "Derecho laboral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC413.pdf"
+            },
+            {
+              "clave": "I301",
+              "nombre": "Inglés III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/I301.pdf"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "materias": [
+            {
+              "clave": "AG403",
+              "nombre": "Auditoria gubernamental",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG403.pdf"
+            },
+            {
+              "clave": "AG414",
+              "nombre": "Administración financiera",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG414.pdf"
+            },
+            {
+              "clave": "AG415",
+              "nombre": "Derecho constitucional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG415.pdf"
+            },
+            {
+              "clave": "EAC411",
+              "nombre": "Innovación y emprendimiento",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC411.pdf"
+            },
+            {
+              "clave": "EAC412",
+              "nombre": "Administración de operaciones",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC412.pdf"
+            },
+            {
+              "clave": "EAC414",
+              "nombre": "Desarrollo de habilidades gerenciales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC414.pdf"
+            },
+            {
+              "clave": "I401",
+              "nombre": "Inglés IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/I401.pdf"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "materias": [
+            {
+              "clave": "AG501",
+              "nombre": "Mercadotecnia gubernamental",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG501.pdf"
+            },
+            {
+              "clave": "AG502",
+              "nombre": "Planeación del desarrollo regional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG502.pdf"
+            },
+            {
+              "clave": "AG503",
+              "nombre": "Presupuesto de ingreso y gasto público I",
+              "creditos": 4,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG503.pdf"
+            },
+            {
+              "clave": "AG504",
+              "nombre": "Estructura del sector público",
+              "creditos": 4,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG504.pdf"
+            },
+            {
+              "clave": "AG505",
+              "nombre": "Derecho fiscal",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG505.pdf"
+            },
+            {
+              "clave": "AG516",
+              "nombre": "Derecho administrativo",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG516.pdf"
+            },
+            {
+              "clave": "AG604",
+              "nombre": "Administración pública comparada",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG604.pdf"
+            },
+            {
+              "clave": "EAC517",
+              "nombre": "Lengua Extranjera I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC517.pdf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "materias": [
+            {
+              "clave": "AG601",
+              "nombre": "Politicas publicas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG601.pdf"
+            },
+            {
+              "clave": "AG602",
+              "nombre": "Deuda publica",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG602.pdf"
+            },
+            {
+              "clave": "AG613",
+              "nombre": "Presupuesto de ingreso y gasto publico II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG613.pdf"
+            },
+            {
+              "clave": "AG615",
+              "nombre": "Derechos humanos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG615.pdf"
+            },
+            {
+              "clave": "EAC617",
+              "nombre": "Lengua Extranjera II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC617.pdf"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "materias": [
+            {
+              "clave": "AG701",
+              "nombre": "Responsabilidades administrativas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG701.pdf"
+            },
+            {
+              "clave": "AG702",
+              "nombre": "Direccion estrategica",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG702.pdf"
+            },
+            {
+              "clave": "AG703",
+              "nombre": "Presupuesto basado en resultados",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG703.pdf"
+            },
+            {
+              "clave": "AG704",
+              "nombre": "Planes de desarrollo gubernamentales",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG704.pdf"
+            },
+            {
+              "clave": "AG705",
+              "nombre": "Legislacion ambiental",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG705.pdf"
+            },
+            {
+              "clave": "EAC717",
+              "nombre": "Lengua Extranjera III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC717.pdf"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "materias": [
+            {
+              "clave": "AG803",
+              "nombre": "Transparencia y rendicion de cuentas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG803.pdf"
+            },
+            {
+              "clave": "AG804",
+              "nombre": "Compras y obras publicas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG804.pdf"
+            },
+            {
+              "clave": "EAC802",
+              "nombre": "Redacción y herramientas de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC802.pdf"
+            },
+            {
+              "clave": "EAC811",
+              "nombre": "Desarrollo y creación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC811.pdf"
+            },
+            {
+              "clave": "EAC817",
+              "nombre": "Lengua Extranjera IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/EAC817.pdf"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "materias": [
+            {
+              "clave": "AG901",
+              "nombre": "Evaluacion socioeconomica de proyectos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG901.pdf"
+            },
+            {
+              "clave": "AG902",
+              "nombre": "Practicas profesionales",
+              "creditos": 15,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AG902.pdf"
+            }
+          ]
+        },
+        {
+          "n": "Optativas",
+          "materias": [
+            {
+              "clave": "AGO901",
+              "nombre": "Cultura de la legalidad",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AGO901.pdf"
+            },
+            {
+              "clave": "AGO902",
+              "nombre": "Negocios internacionales",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AGO902.pdf"
+            },
+            {
+              "clave": "AGO909",
+              "nombre": "Escenario electoral",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AGO909.pdf"
+            },
+            {
+              "clave": "AGO903",
+              "nombre": "Impacto en la opinion publica",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1324/AGO903.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fca-in-2024",
+      "nombre": "Licenciatura en Inteligencia de Negocios",
+      "corto": "Inteligencia de Negocios",
+      "siglas": "LIN",
+      "faculty": "fca",
+      "grado": "Licenciatura",
+      "planYear": 2024,
+      "plan": "Mapa curricular 2024",
+      "semestres": 9,
+      "modalidad": "Presencial y virtual",
+      "creditos": 320,
+      "uachCareerId": "1322",
+      "planUrl": "https://uach.mx/pregrado/licenciatura-en-inteligencia-de-negocios/plan-de-estudios/",
+      "curriculumMapUrl": "https://uach.mx/assets/media/publications/2024/9/8132_licenciatura-en-inteligencia-de-negocios/fca-lin-2024.pdf",
+      "descripcion": "Integra análisis de datos, bases de datos, visualización, transformación digital e inteligencia artificial aplicada a la estrategia y toma de decisiones empresariales.",
+      "materias": 57,
+      "activa": true,
+      "semestresData": [
+        {
+          "n": 1,
+          "materias": [
+            {
+              "clave": "CD-24",
+              "nombre": "Cultura Digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/CD-24.pdf"
+            },
+            {
+              "clave": "EAC103",
+              "nombre": "Contabilidad I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC103.pdf"
+            },
+            {
+              "clave": "EAC104",
+              "nombre": "Administración",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC104.pdf"
+            },
+            {
+              "clave": "EAC105",
+              "nombre": "Matemáticas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC105.pdf"
+            },
+            {
+              "clave": "I101",
+              "nombre": "Inglés I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/I101.pdf"
+            },
+            {
+              "clave": "IN106",
+              "nombre": "Arquitectura de sistemas de información",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN106.pdf"
+            },
+            {
+              "clave": "IPP-24",
+              "nombre": "Identidades personal y profesional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IPP-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "materias": [
+            {
+              "clave": "EAC203",
+              "nombre": "Introducción al derecho",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC203.pdf"
+            },
+            {
+              "clave": "EAC204",
+              "nombre": "Economía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC204.pdf"
+            },
+            {
+              "clave": "EAC205",
+              "nombre": "Herramientas digitales para el manejo de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC205.pdf"
+            },
+            {
+              "clave": "ERS-24",
+              "nombre": "Ecologización y responsabilidad social",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/ERS-24.pdf"
+            },
+            {
+              "clave": "I201",
+              "nombre": "Inglés II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/I201.pdf"
+            },
+            {
+              "clave": "IIG-24",
+              "nombre": "Interculturalidades, inclusion y género",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IIG-24.pdf"
+            },
+            {
+              "clave": "IN206",
+              "nombre": "Teoría discreta",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN206.pdf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "materias": [
+            {
+              "clave": "EAC301",
+              "nombre": "Mercadotecnia",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC301.pdf"
+            },
+            {
+              "clave": "EAC305",
+              "nombre": "Lógica computacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC305.pdf"
+            },
+            {
+              "clave": "EAC312",
+              "nombre": "Estadística",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC312.pdf"
+            },
+            {
+              "clave": "EAC313",
+              "nombre": "Derecho mercantil",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC313.pdf"
+            },
+            {
+              "clave": "EAC314",
+              "nombre": "Matemáticas financieras",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC314.pdf"
+            },
+            {
+              "clave": "I301",
+              "nombre": "Inglés III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/I301.pdf"
+            },
+            {
+              "clave": "IN306",
+              "nombre": "Base de datos I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN306.pdf"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "materias": [
+            {
+              "clave": "EAC411",
+              "nombre": "Innovación y emprendimiento",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC411.pdf"
+            },
+            {
+              "clave": "EAC412",
+              "nombre": "Administración de operaciones",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC412.pdf"
+            },
+            {
+              "clave": "EAC413",
+              "nombre": "Derecho laboral",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC413.pdf"
+            },
+            {
+              "clave": "EAC414",
+              "nombre": "Desarrollo de habilidades gerenciales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC414.pdf"
+            },
+            {
+              "clave": "I401",
+              "nombre": "Inglés IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/I401.pdf"
+            },
+            {
+              "clave": "IN415",
+              "nombre": "Programación I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN415.pdf"
+            },
+            {
+              "clave": "IN416",
+              "nombre": "Base de datos II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN416.pdf"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "materias": [
+            {
+              "clave": "EAC517",
+              "nombre": "Lengua extranjera I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC517.pdf"
+            },
+            {
+              "clave": "IN501",
+              "nombre": "Infraestructura digital",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN501.pdf"
+            },
+            {
+              "clave": "IN512",
+              "nombre": "Finanzas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN512.pdf"
+            },
+            {
+              "clave": "IN513",
+              "nombre": "Estadística para el análisis de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN513.pdf"
+            },
+            {
+              "clave": "IN514",
+              "nombre": "Análisis de datos I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN514.pdf"
+            },
+            {
+              "clave": "IN515",
+              "nombre": "Programación II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN515.pdf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "materias": [
+            {
+              "clave": "EAC617",
+              "nombre": "Lengua extranjera II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC617.pdf"
+            },
+            {
+              "clave": "IN601",
+              "nombre": "Seguridad informática",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN601.pdf"
+            },
+            {
+              "clave": "IN603",
+              "nombre": "Ética y responsabilidad en la inteligencia de negocios",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN603.pdf"
+            },
+            {
+              "clave": "IN612",
+              "nombre": "Analisis y valuación de proyectos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN612.pdf"
+            },
+            {
+              "clave": "IN614",
+              "nombre": "Análisis de datos II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN614.pdf"
+            },
+            {
+              "clave": "IN615",
+              "nombre": "Ingenieria de software",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN615.pdf"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "materias": [
+            {
+              "clave": "EAC717",
+              "nombre": "Lengua extranjera III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC717.pdf"
+            },
+            {
+              "clave": "IN701",
+              "nombre": "Inteligencia artificial en los negocios",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN701.pdf"
+            },
+            {
+              "clave": "IN703",
+              "nombre": "Normatividad y gobernanza",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN703.pdf"
+            },
+            {
+              "clave": "IN712",
+              "nombre": "Gestión de proyectos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN712.pdf"
+            },
+            {
+              "clave": "IN714",
+              "nombre": "Visualización de datos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN714.pdf"
+            },
+            {
+              "clave": "IN715",
+              "nombre": "Inteligencia de negocios aplicada",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN715.pdf"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "materias": [
+            {
+              "clave": "EAC802",
+              "nombre": "Redacción y herramientas de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC802.pdf"
+            },
+            {
+              "clave": "EAC811",
+              "nombre": "Desarrollo y creación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC811.pdf"
+            },
+            {
+              "clave": "EAC817",
+              "nombre": "Lengua extranjera IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/EAC817.pdf"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "materias": [
+            {
+              "clave": "IN901",
+              "nombre": "Introducción a la investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN901.pdf"
+            },
+            {
+              "clave": "IN902",
+              "nombre": "Prácticas profesionales",
+              "creditos": 15,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/IN902.pdf"
+            }
+          ]
+        },
+        {
+          "n": "Optativas",
+          "materias": [
+            {
+              "clave": "INO901",
+              "nombre": "Machine learning",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/INO901.pdf"
+            },
+            {
+              "clave": "INO913",
+              "nombre": "Liderazgo y negociación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/INO913.pdf"
+            },
+            {
+              "clave": "INO914",
+              "nombre": "Comunicación efectiva",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/INO914.pdf"
+            },
+            {
+              "clave": "INO912",
+              "nombre": "Marketing digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/INO912.pdf"
+            },
+            {
+              "clave": "INO915",
+              "nombre": "Fintech",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/INO915.pdf"
+            },
+            {
+              "clave": "INO916",
+              "nombre": "Modelos de simulación y pronósticos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1322/INO916.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fca-ni-2024",
+      "nombre": "Licenciatura en Negocios Internacionales",
+      "corto": "Negocios Internacionales",
+      "siglas": "LNI",
+      "faculty": "fca",
+      "grado": "Licenciatura",
+      "planYear": 2024,
+      "plan": "Mapa curricular 2024",
+      "semestres": 9,
+      "modalidad": "Presencial y virtual",
+      "creditos": 341,
+      "uachCareerId": "1351",
+      "planUrl": "https://uach.mx/pregrado/licenciatura-en-negocios-internacionales-fca/plan-de-estudios/",
+      "curriculumMapUrl": "https://uach.mx/assets/media/publications/2024/9/8141_licenciatura-en-negocios-internacionales-fca/fca-lni-2024.pdf",
+      "descripcion": "Enfocada en comercio exterior, logística internacional, marco aduanero, finanzas globales y negociación para operar empresas en mercados multiculturales.",
+      "materias": 60,
+      "activa": true,
+      "semestresData": [
+        {
+          "n": 1,
+          "materias": [
+            {
+              "clave": "CD-24",
+              "nombre": "Cultura digital",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/CD-24.pdf"
+            },
+            {
+              "clave": "EAC103",
+              "nombre": "Contabilidad I",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC103.pdf"
+            },
+            {
+              "clave": "EAC104",
+              "nombre": "Administración",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC104.pdf"
+            },
+            {
+              "clave": "EAC105",
+              "nombre": "Matemáticas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC105.pdf"
+            },
+            {
+              "clave": "I101",
+              "nombre": "Inglés I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/I101.pdf"
+            },
+            {
+              "clave": "IPP-24",
+              "nombre": "Identidades personal y profesional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/IPP-24.pdf"
+            },
+            {
+              "clave": "NI106",
+              "nombre": "Fundamentos de negocios internacionales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI106.pdf"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "materias": [
+            {
+              "clave": "EAC204",
+              "nombre": "Economía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC204.pdf"
+            },
+            {
+              "clave": "EAC206",
+              "nombre": "Herramientas digitales para el manejo de datos",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC206.pdf"
+            },
+            {
+              "clave": "EAC213",
+              "nombre": "Contabilidad II",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC213.pdf"
+            },
+            {
+              "clave": "EAC215",
+              "nombre": "Cálculo",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC215.pdf"
+            },
+            {
+              "clave": "ERS-24",
+              "nombre": "Ecologización y responsabilidad social",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/ERS-24.pdf"
+            },
+            {
+              "clave": "I201",
+              "nombre": "Inglés II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/I201.pdf"
+            },
+            {
+              "clave": "IIG-24",
+              "nombre": "Interculturalidades, inclusión y género",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/IIG-24.pdf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "materias": [
+            {
+              "clave": "EAC301",
+              "nombre": "Mercadotecnia",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC301.pdf"
+            },
+            {
+              "clave": "EAC303",
+              "nombre": "Introducción al derecho",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC303.pdf"
+            },
+            {
+              "clave": "EAC314",
+              "nombre": "Matemáticas financieras",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC314.pdf"
+            },
+            {
+              "clave": "EAC315",
+              "nombre": "Estadística",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC315.pdf"
+            },
+            {
+              "clave": "I301",
+              "nombre": "Inglés III",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/I301.pdf"
+            },
+            {
+              "clave": "NI314",
+              "nombre": "Fundamentos de microeconomía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI314.pdf"
+            },
+            {
+              "clave": "NI316",
+              "nombre": "Analítica de datos en los negocios",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI316.pdf"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "materias": [
+            {
+              "clave": "I401",
+              "nombre": "Inglés IV",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/I401.pdf"
+            },
+            {
+              "clave": "NI411",
+              "nombre": "Investigación de mercados",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI411.pdf"
+            },
+            {
+              "clave": "NI412",
+              "nombre": "Economía internacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI412.pdf"
+            },
+            {
+              "clave": "NI413",
+              "nombre": "Regulación de negocios internacionales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI413.pdf"
+            },
+            {
+              "clave": "NI414",
+              "nombre": "Fundamentos de macroeconomía",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI414.pdf"
+            },
+            {
+              "clave": "NI415",
+              "nombre": "Pronóstico para la toma de decisiones",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI415.pdf"
+            },
+            {
+              "clave": "NI416",
+              "nombre": "Innovación y emprendimiento",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI416.pdf"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "materias": [
+            {
+              "clave": "I501",
+              "nombre": "Inglés V",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/I501.pdf"
+            },
+            {
+              "clave": "NI503",
+              "nombre": "Aduanas",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI503.pdf"
+            },
+            {
+              "clave": "NI504",
+              "nombre": "Geografía económica",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI504.pdf"
+            },
+            {
+              "clave": "NI505",
+              "nombre": "Desarrollo de habilidades gerenciales",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI505.pdf"
+            },
+            {
+              "clave": "NI506",
+              "nombre": "Entorno comercial internacional",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI506.pdf"
+            },
+            {
+              "clave": "NI511",
+              "nombre": "Comportamiento del consumidor",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI511.pdf"
+            },
+            {
+              "clave": "NI512",
+              "nombre": "Comercio exterior",
+              "creditos": 6,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI512.pdf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "materias": [
+            {
+              "clave": "I601",
+              "nombre": "Ingles VI (Comunicación Internacional de negocios)",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/I601.pdf"
+            },
+            {
+              "clave": "NI602",
+              "nombre": "Comercio electrónico",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI602.pdf"
+            },
+            {
+              "clave": "NI603",
+              "nombre": "Desarrollo sostenible",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI603.pdf"
+            },
+            {
+              "clave": "NI604",
+              "nombre": "Antropología cultural",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI604.pdf"
+            },
+            {
+              "clave": "NI605",
+              "nombre": "Finanzas internacionales",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI605.pdf"
+            },
+            {
+              "clave": "NI611",
+              "nombre": "Publicidad y promoción",
+              "creditos": 7,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI611.pdf"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "materias": [
+            {
+              "clave": "EAC716",
+              "nombre": "Lengua extranjera I",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC716.pdf"
+            },
+            {
+              "clave": "NI701",
+              "nombre": "Administración estratégica",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI701.pdf"
+            },
+            {
+              "clave": "NI703",
+              "nombre": "Gestión de la cadena de suministro",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI703.pdf"
+            },
+            {
+              "clave": "NI704",
+              "nombre": "Inteligencia emocional en los negocios",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI704.pdf"
+            },
+            {
+              "clave": "NI705",
+              "nombre": "Ética empresarial y modelos de liderazgo",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI705.pdf"
+            },
+            {
+              "clave": "NI712",
+              "nombre": "Análisis y valuación de proyectos",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI712.pdf"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "materias": [
+            {
+              "clave": "EAC802",
+              "nombre": "Redacción y herramientas de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC802.pdf"
+            },
+            {
+              "clave": "EAC811",
+              "nombre": "Desarrollo y creación de empresas",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC811.pdf"
+            },
+            {
+              "clave": "EAC816",
+              "nombre": "Lengua extranjera II",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/EAC816.pdf"
+            },
+            {
+              "clave": "NI813",
+              "nombre": "Lógica internacional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI813.pdf"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "materias": [
+            {
+              "clave": "NI907",
+              "nombre": "Prácticas profesionales",
+              "creditos": 15,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI907.pdf"
+            },
+            {
+              "clave": "NI911",
+              "nombre": "Taller de negociación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NI911.pdf"
+            }
+          ]
+        },
+        {
+          "n": "Optativas",
+          "materias": [
+            {
+              "clave": "NIO802",
+              "nombre": "Fintech",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO802.pdf"
+            },
+            {
+              "clave": "NIO811",
+              "nombre": "Seminario de investigación",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO811.pdf"
+            },
+            {
+              "clave": "NIO901",
+              "nombre": "Excel para negocios",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO901.pdf"
+            },
+            {
+              "clave": "NIO905",
+              "nombre": "Inteligencia artificial en los negocios",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO905.pdf"
+            },
+            {
+              "clave": "NIO908",
+              "nombre": "Derecho laboral",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO908.pdf"
+            },
+            {
+              "clave": "NIO909",
+              "nombre": "Derecho mercantil",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO909.pdf"
+            },
+            {
+              "clave": "NIO910",
+              "nombre": "Lógica computacional",
+              "creditos": 5,
+              "pdfUrl": "https://cdn.uach.mx/pe/2024/fca/1351/NIO910.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "estructura": {
+    "CD-24": {
+      "sem": "semestre-1",
+      "slug": "cultura-digital",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC103": {
+      "sem": "semestre-1",
+      "slug": "contabilidad-i",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC104": {
+      "sem": "semestre-1",
+      "slug": "administracion",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC105": {
+      "sem": "semestre-1",
+      "slug": "matematicas",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC203": {
+      "sem": "semestre-1",
+      "slug": "introduccion-al-derecho",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "I101": {
+      "sem": "semestre-1",
+      "slug": "ingles-i",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "IPP-24": {
+      "sem": "semestre-1",
+      "slug": "identidades-personal-y-profesional",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP216": {
+      "sem": "semestre-2",
+      "slug": "derecho-laboral",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC204": {
+      "sem": "semestre-2",
+      "slug": "economia",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC205": {
+      "sem": "semestre-2",
+      "slug": "herramientas-digitales-para-el-manejo-de-datos",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC213": {
+      "sem": "semestre-2",
+      "slug": "contabilidad-ii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "ERS-24": {
+      "sem": "semestre-2",
+      "slug": "ecologizacion-y-responsabilidad-social",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "I201": {
+      "sem": "semestre-2",
+      "slug": "ingles-ii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "IIG-24": {
+      "sem": "semestre-2",
+      "slug": "interculturalidades-inclusion-y-genero",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC301": {
+      "sem": "semestre-3",
+      "slug": "mercadotecnia",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC305": {
+      "sem": "semestre-3",
+      "slug": "logica-computacional",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC312": {
+      "sem": "semestre-3",
+      "slug": "estadistica",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC313": {
+      "sem": "semestre-3",
+      "slug": "derecho-mercantil",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC314": {
+      "sem": "semestre-3",
+      "slug": "matematicas-financieras",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC316": {
+      "sem": "semestre-3",
+      "slug": "principios-de-costos-y-produccion",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "I301": {
+      "sem": "semestre-3",
+      "slug": "ingles-3",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP404": {
+      "sem": "semestre-4",
+      "slug": "seguridad-social",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP413": {
+      "sem": "semestre-4",
+      "slug": "gestion-avanzada-de-costos",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP415": {
+      "sem": "semestre-4",
+      "slug": "automatizacion-y-sistemas-contables-i",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC411": {
+      "sem": "semestre-4",
+      "slug": "innovacion-y-emprendimiento",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC412": {
+      "sem": "semestre-4",
+      "slug": "administracion-de-operaciones",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC414": {
+      "sem": "semestre-4",
+      "slug": "desarrollo-de-habilidades-gerenciales",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "I401": {
+      "sem": "semestre-4",
+      "slug": "ingles-iv",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP501": {
+      "sem": "semestre-5",
+      "slug": "normas-de-informacion-financiera-i",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP502": {
+      "sem": "semestre-5",
+      "slug": "gestion-financiera",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP503": {
+      "sem": "semestre-5",
+      "slug": "derecho-fiscal",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP504": {
+      "sem": "semestre-5",
+      "slug": "nomina-integral",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP515": {
+      "sem": "semestre-5",
+      "slug": "automatizacion-y-sistemas-contables-ii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC517": {
+      "sem": "semestre-5",
+      "slug": "lengua-extranjera-i",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP604": {
+      "sem": "semestre-6",
+      "slug": "diseno-y-evaluacion-de-control-interno",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP611": {
+      "sem": "semestre-6",
+      "slug": "normas-de-informacion-financiera-ii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP612": {
+      "sem": "semestre-6",
+      "slug": "analisis-e-interpretacion-de-estados-financieros",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP613": {
+      "sem": "semestre-6",
+      "slug": "isr-personas-morales",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP615": {
+      "sem": "semestre-6",
+      "slug": "planeacion-presupuestal",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC617": {
+      "sem": "semestre-6",
+      "slug": "lengua-extranjera-ii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP702": {
+      "sem": "semestre-7",
+      "slug": "contabilidad-gubernamental",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP711": {
+      "sem": "semestre-7",
+      "slug": "normas-de-informacion-financiera-iii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP713": {
+      "sem": "semestre-7",
+      "slug": "isr-personas-fisicas",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP714": {
+      "sem": "semestre-7",
+      "slug": "fundamentos-de-auditoria",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP715": {
+      "sem": "semestre-7",
+      "slug": "contabilidad-de-sociedades",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC717": {
+      "sem": "semestre-7",
+      "slug": "lengua-extranjera-iii",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP813": {
+      "sem": "semestre-8",
+      "slug": "impuestos-indirectos-y-tributacion-especializada",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP814": {
+      "sem": "semestre-8",
+      "slug": "auditoria-intermedia",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC802": {
+      "sem": "semestre-8",
+      "slug": "redaccion-y-herramientas-de-investigacion",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "EAC811": {
+      "sem": "semestre-8",
+      "slug": "desarrollo-y-creacion-de-empresas",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP903": {
+      "sem": "semestre-9",
+      "slug": "comercio-exterior",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP907": {
+      "sem": "semestre-9",
+      "slug": "practicas-profesionales",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CP914": {
+      "sem": "semestre-9",
+      "slug": "auditoria-avanzada",
+      "pdf": true,
+      "pdfCareerId": "1325"
+    },
+    "CPO808": {
+      "sem": "optativas",
+      "slug": "costos-para-la-toma-de-decisiones",
+      "pdf": false,
+      "pdfCareerId": null
+    },
+    "CPO902": {
+      "sem": "optativas",
+      "slug": "planeacion-fiscal-integral",
+      "pdf": false,
+      "pdfCareerId": null
+    },
+    "CPO903": {
+      "sem": "optativas",
+      "slug": "auditoria-gubernamental",
+      "pdf": false,
+      "pdfCareerId": null
+    },
+    "CPO904": {
+      "sem": "optativas",
+      "slug": "sistemas-erp",
+      "pdf": false,
+      "pdfCareerId": null
+    },
+    "CPO906": {
+      "sem": "optativas",
+      "slug": "normas-internacionales-de-informacion-financiera",
+      "pdf": false,
+      "pdfCareerId": null
+    },
+    "AE216": {
+      "sem": "semestre-2",
+      "slug": "administracion-contemporanea",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "EAC413": {
+      "sem": "semestre-3",
+      "slug": "derecho-laboral-eac413",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE403": {
+      "sem": "semestre-4",
+      "slug": "nomina-integral-ae403",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE404": {
+      "sem": "semestre-4",
+      "slug": "etica",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE415": {
+      "sem": "semestre-4",
+      "slug": "analitica-de-datos-en-los-negocios",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE504": {
+      "sem": "semestre-5",
+      "slug": "gestion-del-talento-humano-i",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE511": {
+      "sem": "semestre-5",
+      "slug": "innovacion-y-emprendimiento-ii",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE513": {
+      "sem": "semestre-5",
+      "slug": "analisis-e-interpretacion-de-estados-financieros-i",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE515": {
+      "sem": "semestre-5",
+      "slug": "mercadotecnia-internacional",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE601": {
+      "sem": "semestre-6",
+      "slug": "auditoria",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE612": {
+      "sem": "semestre-6",
+      "slug": "logistica-en-negocios-internacionales",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE613": {
+      "sem": "semestre-6",
+      "slug": "analisis-e-interpretacion-de-estados-financieros-ii",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE614": {
+      "sem": "semestre-6",
+      "slug": "gestion-del-talento-humano-ii",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE615": {
+      "sem": "semestre-6",
+      "slug": "investigacion-de-mercados",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE701": {
+      "sem": "semestre-7",
+      "slug": "liderazgo-eficiente-y-emocionalmente-inteligente",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE712": {
+      "sem": "semestre-7",
+      "slug": "calidad",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE713": {
+      "sem": "semestre-7",
+      "slug": "planeacion-financiera",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE714": {
+      "sem": "semestre-7",
+      "slug": "comunicacion-y-cultura-organizacional",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE803": {
+      "sem": "semestre-8",
+      "slug": "gobernanza-corporativa",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "EAC817": {
+      "sem": "semestre-8",
+      "slug": "lengua-extranjera-iv",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE902": {
+      "sem": "semestre-9",
+      "slug": "gestion-de-proyectos",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AE903": {
+      "sem": "semestre-9",
+      "slug": "gestion-estrategica",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AEO701": {
+      "sem": "optativas",
+      "slug": "negocios-digitales",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AEO704": {
+      "sem": "optativas",
+      "slug": "incubadora-de-negocios",
+      "pdf": true,
+      "pdfCareerId": "1326"
+    },
+    "AF106": {
+      "sem": "semestre-1",
+      "slug": "introduccion-al-entorno-financiero",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF412": {
+      "sem": "semestre-4",
+      "slug": "analitica-de-datos",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF413": {
+      "sem": "semestre-4",
+      "slug": "finanzas-i",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF414": {
+      "sem": "semestre-4",
+      "slug": "sistema-financiero-mexicano",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF511": {
+      "sem": "semestre-5",
+      "slug": "finanzas-corporativas",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF512": {
+      "sem": "semestre-5",
+      "slug": "econometria",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF513": {
+      "sem": "semestre-5",
+      "slug": "finanzas-ii",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF514": {
+      "sem": "semestre-5",
+      "slug": "mercado-de-deuda",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF515": {
+      "sem": "semestre-5",
+      "slug": "planeacion-presupuestal-af515",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF601": {
+      "sem": "semestre-6",
+      "slug": "financiamiento-publico-y-privado",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF612": {
+      "sem": "semestre-6",
+      "slug": "analisis-de-tendencias-financieras",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF613": {
+      "sem": "semestre-6",
+      "slug": "estructura-financiera-de-capital",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF614": {
+      "sem": "semestre-6",
+      "slug": "mercado-de-capitales",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF615": {
+      "sem": "semestre-6",
+      "slug": "planeacion-financiera-af615",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF701": {
+      "sem": "semestre-7",
+      "slug": "seguros-y-fianzas",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF712": {
+      "sem": "semestre-7",
+      "slug": "analisis-bursatil",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF713": {
+      "sem": "semestre-7",
+      "slug": "analisis-y-valuacion-de-proyectos-de-inversion",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF714": {
+      "sem": "semestre-7",
+      "slug": "derivados-financieros",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF715": {
+      "sem": "semestre-7",
+      "slug": "derecho-financiero",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF813": {
+      "sem": "semestre-8",
+      "slug": "valuacion-de-empresas",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF814": {
+      "sem": "semestre-8",
+      "slug": "administracion-de-riesgos",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF815": {
+      "sem": "semestre-8",
+      "slug": "direccion-estrategica-financiera",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF905": {
+      "sem": "semestre-9",
+      "slug": "practicas-profesionales-af905",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AF914": {
+      "sem": "semestre-9",
+      "slug": "capacitacion-y-certificacion-amib",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AFO907": {
+      "sem": "optativas",
+      "slug": "educacion-financiera",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AFO908": {
+      "sem": "optativas",
+      "slug": "finanzas-internacionales",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AFO909": {
+      "sem": "optativas",
+      "slug": "economia-internacional",
+      "pdf": true,
+      "pdfCareerId": "1323"
+    },
+    "AG313": {
+      "sem": "semestre-3",
+      "slug": "contabilidad-gubernamental-ag313",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG403": {
+      "sem": "semestre-4",
+      "slug": "auditoria-gubernamental-ag403",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG414": {
+      "sem": "semestre-4",
+      "slug": "administracion-financiera",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG415": {
+      "sem": "semestre-4",
+      "slug": "derecho-constitucional",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG501": {
+      "sem": "semestre-5",
+      "slug": "mercadotecnia-gubernamental",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG502": {
+      "sem": "semestre-5",
+      "slug": "planeacion-del-desarrollo-regional",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG503": {
+      "sem": "semestre-5",
+      "slug": "presupuesto-de-ingreso-y-gasto-publico-i",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG504": {
+      "sem": "semestre-5",
+      "slug": "estructura-del-sector-publico",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG505": {
+      "sem": "semestre-5",
+      "slug": "derecho-fiscal-ag505",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG516": {
+      "sem": "semestre-5",
+      "slug": "derecho-administrativo",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG604": {
+      "sem": "semestre-5",
+      "slug": "administracion-publica-comparada",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG601": {
+      "sem": "semestre-6",
+      "slug": "politicas-publicas",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG602": {
+      "sem": "semestre-6",
+      "slug": "deuda-publica",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG613": {
+      "sem": "semestre-6",
+      "slug": "presupuesto-de-ingreso-y-gasto-publico-ii",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG615": {
+      "sem": "semestre-6",
+      "slug": "derechos-humanos",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG701": {
+      "sem": "semestre-7",
+      "slug": "responsabilidades-administrativas",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG702": {
+      "sem": "semestre-7",
+      "slug": "direccion-estrategica",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG703": {
+      "sem": "semestre-7",
+      "slug": "presupuesto-basado-en-resultados",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG704": {
+      "sem": "semestre-7",
+      "slug": "planes-de-desarrollo-gubernamentales",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG705": {
+      "sem": "semestre-7",
+      "slug": "legislacion-ambiental",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG803": {
+      "sem": "semestre-8",
+      "slug": "transparencia-y-rendicion-de-cuentas",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG804": {
+      "sem": "semestre-8",
+      "slug": "compras-y-obras-publicas",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG901": {
+      "sem": "semestre-9",
+      "slug": "evaluacion-socioeconomica-de-proyectos",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AG902": {
+      "sem": "semestre-9",
+      "slug": "practicas-profesionales-ag902",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AGO901": {
+      "sem": "optativas",
+      "slug": "cultura-de-la-legalidad",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AGO902": {
+      "sem": "optativas",
+      "slug": "negocios-internacionales",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AGO909": {
+      "sem": "optativas",
+      "slug": "escenario-electoral",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "AGO903": {
+      "sem": "optativas",
+      "slug": "impacto-en-la-opinion-publica",
+      "pdf": true,
+      "pdfCareerId": "1324"
+    },
+    "IN106": {
+      "sem": "semestre-1",
+      "slug": "arquitectura-de-sistemas-de-informacion",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN206": {
+      "sem": "semestre-2",
+      "slug": "teoria-discreta",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN306": {
+      "sem": "semestre-3",
+      "slug": "base-de-datos-i",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN415": {
+      "sem": "semestre-4",
+      "slug": "programacion-i",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN416": {
+      "sem": "semestre-4",
+      "slug": "base-de-datos-ii",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN501": {
+      "sem": "semestre-5",
+      "slug": "infraestructura-digital",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN512": {
+      "sem": "semestre-5",
+      "slug": "finanzas",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN513": {
+      "sem": "semestre-5",
+      "slug": "estadistica-para-el-analisis-de-datos",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN514": {
+      "sem": "semestre-5",
+      "slug": "analisis-de-datos-i",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN515": {
+      "sem": "semestre-5",
+      "slug": "programacion-ii",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN601": {
+      "sem": "semestre-6",
+      "slug": "seguridad-informatica",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN603": {
+      "sem": "semestre-6",
+      "slug": "etica-y-responsabilidad-en-la-inteligencia-de-negocios",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN612": {
+      "sem": "semestre-6",
+      "slug": "analisis-y-valuacion-de-proyectos",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN614": {
+      "sem": "semestre-6",
+      "slug": "analisis-de-datos-ii",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN615": {
+      "sem": "semestre-6",
+      "slug": "ingenieria-de-software",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN701": {
+      "sem": "semestre-7",
+      "slug": "inteligencia-artificial-en-los-negocios",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN703": {
+      "sem": "semestre-7",
+      "slug": "normatividad-y-gobernanza",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN712": {
+      "sem": "semestre-7",
+      "slug": "gestion-de-proyectos-in712",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN714": {
+      "sem": "semestre-7",
+      "slug": "visualizacion-de-datos",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN715": {
+      "sem": "semestre-7",
+      "slug": "inteligencia-de-negocios-aplicada",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN901": {
+      "sem": "semestre-9",
+      "slug": "introduccion-a-la-investigacion",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "IN902": {
+      "sem": "semestre-9",
+      "slug": "practicas-profesionales-in902",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "INO901": {
+      "sem": "optativas",
+      "slug": "machine-learning",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "INO913": {
+      "sem": "optativas",
+      "slug": "liderazgo-y-negociacion",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "INO914": {
+      "sem": "optativas",
+      "slug": "comunicacion-efectiva",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "INO912": {
+      "sem": "optativas",
+      "slug": "marketing-digital",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "INO915": {
+      "sem": "optativas",
+      "slug": "fintech",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "INO916": {
+      "sem": "optativas",
+      "slug": "modelos-de-simulacion-y-pronosticos",
+      "pdf": true,
+      "pdfCareerId": "1322"
+    },
+    "NI106": {
+      "sem": "semestre-1",
+      "slug": "fundamentos-de-negocios-internacionales",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "EAC206": {
+      "sem": "semestre-2",
+      "slug": "herramientas-digitales-para-el-manejo-de-datos-eac206",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "EAC215": {
+      "sem": "semestre-2",
+      "slug": "calculo",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "EAC303": {
+      "sem": "semestre-3",
+      "slug": "introduccion-al-derecho-eac303",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "EAC315": {
+      "sem": "semestre-3",
+      "slug": "estadistica-eac315",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI314": {
+      "sem": "semestre-3",
+      "slug": "fundamentos-de-microeconomia",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI316": {
+      "sem": "semestre-3",
+      "slug": "analitica-de-datos-en-los-negocios-ni316",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI411": {
+      "sem": "semestre-4",
+      "slug": "investigacion-de-mercados-ni411",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI412": {
+      "sem": "semestre-4",
+      "slug": "economia-internacional-ni412",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI413": {
+      "sem": "semestre-4",
+      "slug": "regulacion-de-negocios-internacionales",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI414": {
+      "sem": "semestre-4",
+      "slug": "fundamentos-de-macroeconomia",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI415": {
+      "sem": "semestre-4",
+      "slug": "pronostico-para-la-toma-de-decisiones",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI416": {
+      "sem": "semestre-4",
+      "slug": "innovacion-y-emprendimiento-ni416",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "I501": {
+      "sem": "semestre-5",
+      "slug": "ingles-v",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI503": {
+      "sem": "semestre-5",
+      "slug": "aduanas",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI504": {
+      "sem": "semestre-5",
+      "slug": "geografia-economica",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI505": {
+      "sem": "semestre-5",
+      "slug": "desarrollo-de-habilidades-gerenciales-ni505",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI506": {
+      "sem": "semestre-5",
+      "slug": "entorno-comercial-internacional",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI511": {
+      "sem": "semestre-5",
+      "slug": "comportamiento-del-consumidor",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI512": {
+      "sem": "semestre-5",
+      "slug": "comercio-exterior-ni512",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "I601": {
+      "sem": "semestre-6",
+      "slug": "ingles-vi-comunicacion-internacional-de-negocios",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI602": {
+      "sem": "semestre-6",
+      "slug": "comercio-electronico",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI603": {
+      "sem": "semestre-6",
+      "slug": "desarrollo-sostenible",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI604": {
+      "sem": "semestre-6",
+      "slug": "antropologia-cultural",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI605": {
+      "sem": "semestre-6",
+      "slug": "finanzas-internacionales-ni605",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI611": {
+      "sem": "semestre-6",
+      "slug": "publicidad-y-promocion",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "EAC716": {
+      "sem": "semestre-7",
+      "slug": "lengua-extranjera-i-eac716",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI701": {
+      "sem": "semestre-7",
+      "slug": "administracion-estrategica",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI703": {
+      "sem": "semestre-7",
+      "slug": "gestion-de-la-cadena-de-suministro",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI704": {
+      "sem": "semestre-7",
+      "slug": "inteligencia-emocional-en-los-negocios",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI705": {
+      "sem": "semestre-7",
+      "slug": "etica-empresarial-y-modelos-de-liderazgo",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI712": {
+      "sem": "semestre-7",
+      "slug": "analisis-y-valuacion-de-proyectos-ni712",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "EAC816": {
+      "sem": "semestre-8",
+      "slug": "lengua-extranjera-ii-eac816",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI813": {
+      "sem": "semestre-8",
+      "slug": "logica-internacional",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI907": {
+      "sem": "semestre-9",
+      "slug": "practicas-profesionales-ni907",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NI911": {
+      "sem": "semestre-9",
+      "slug": "taller-de-negociacion",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO802": {
+      "sem": "optativas",
+      "slug": "fintech-nio802",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO811": {
+      "sem": "optativas",
+      "slug": "seminario-de-investigacion",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO901": {
+      "sem": "optativas",
+      "slug": "excel-para-negocios",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO905": {
+      "sem": "optativas",
+      "slug": "inteligencia-artificial-en-los-negocios-nio905",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO908": {
+      "sem": "optativas",
+      "slug": "derecho-laboral-nio908",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO909": {
+      "sem": "optativas",
+      "slug": "derecho-mercantil-nio909",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    },
+    "NIO910": {
+      "sem": "optativas",
+      "slug": "logica-computacional-nio910",
+      "pdf": true,
+      "pdfCareerId": "1351"
+    }
+  },
+  "reglasPorCarrera": {
+    "fca-cp-2024": {
+      "CD-24": {
+        "req": []
+      },
+      "EAC103": {
+        "req": []
+      },
+      "EAC104": {
+        "req": []
+      },
+      "EAC105": {
+        "req": []
+      },
+      "EAC203": {
+        "req": []
+      },
+      "I101": {
+        "req": []
+      },
+      "IPP-24": {
+        "req": []
+      },
+      "CP216": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC204": {
+        "req": []
+      },
+      "EAC205": {
+        "req": []
+      },
+      "EAC213": {
+        "req": [
+          "EAC103"
+        ]
+      },
+      "ERS-24": {
+        "req": []
+      },
+      "I201": {
+        "req": [
+          "I101"
+        ]
+      },
+      "IIG-24": {
+        "req": []
+      },
+      "EAC301": {
+        "req": []
+      },
+      "EAC305": {
+        "req": []
+      },
+      "EAC312": {
+        "req": [
+          "EAC105",
+          "EAC205"
+        ]
+      },
+      "EAC313": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC314": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "EAC316": {
+        "req": [
+          "EAC213"
+        ]
+      },
+      "I301": {
+        "req": [
+          "I201"
+        ]
+      },
+      "CP404": {
+        "req": []
+      },
+      "CP413": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "CP415": {
+        "req": [
+          "EAC103"
+        ]
+      },
+      "EAC411": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC412": {
+        "req": [
+          "EAC312"
+        ]
+      },
+      "EAC414": {
+        "req": [
+          "EAC104"
+        ]
+      },
+      "I401": {
+        "req": [
+          "I301"
+        ]
+      },
+      "CP501": {
+        "req": []
+      },
+      "CP502": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "CP503": {
+        "req": []
+      },
+      "CP504": {
+        "req": [
+          "CP216"
+        ]
+      },
+      "CP515": {
+        "req": [
+          "CP415"
+        ]
+      },
+      "EAC517": {
+        "req": [
+          "I401"
+        ]
+      },
+      "CP604": {
+        "req": []
+      },
+      "CP611": {
+        "req": [
+          "CP501"
+        ]
+      },
+      "CP612": {
+        "req": [
+          "CP502"
+        ]
+      },
+      "CP613": {
+        "req": [
+          "CP503"
+        ]
+      },
+      "CP615": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "EAC617": {
+        "req": [
+          "EAC517"
+        ]
+      },
+      "CP702": {
+        "req": []
+      },
+      "CP711": {
+        "req": [
+          "CP611"
+        ]
+      },
+      "CP713": {
+        "req": [
+          "CP613"
+        ]
+      },
+      "CP714": {
+        "req": [
+          "CP604"
+        ]
+      },
+      "CP715": {
+        "req": [
+          "EAC313"
+        ]
+      },
+      "EAC717": {
+        "req": [
+          "EAC617"
+        ]
+      },
+      "CP813": {
+        "req": [
+          "CP713"
+        ]
+      },
+      "CP814": {
+        "req": []
+      },
+      "EAC802": {
+        "req": []
+      },
+      "EAC811": {
+        "req": [
+          "CP612"
+        ]
+      },
+      "CP903": {
+        "req": []
+      },
+      "CP907": {
+        "req": [],
+        "minPct": 0.7,
+        "nota": "Requiere al menos 70% de créditos cursados (reglamento FCA)"
+      },
+      "CP914": {
+        "req": []
+      },
+      "CPO808": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "CPO902": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "CPO903": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "CPO904": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "CPO906": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      }
+    },
+    "fca-lae-2024": {
+      "CD-24": {
+        "req": []
+      },
+      "EAC103": {
+        "req": []
+      },
+      "EAC104": {
+        "req": []
+      },
+      "EAC105": {
+        "req": []
+      },
+      "EAC203": {
+        "req": []
+      },
+      "I101": {
+        "req": []
+      },
+      "IPP-24": {
+        "req": []
+      },
+      "AE216": {
+        "req": []
+      },
+      "EAC204": {
+        "req": []
+      },
+      "EAC205": {
+        "req": []
+      },
+      "EAC213": {
+        "req": [
+          "EAC103"
+        ]
+      },
+      "ERS-24": {
+        "req": []
+      },
+      "I201": {
+        "req": [
+          "I101"
+        ]
+      },
+      "IIG-24": {
+        "req": []
+      },
+      "EAC301": {
+        "req": []
+      },
+      "EAC305": {
+        "req": []
+      },
+      "EAC312": {
+        "req": [
+          "EAC105",
+          "EAC205"
+        ]
+      },
+      "EAC314": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "EAC316": {
+        "req": [
+          "EAC213"
+        ]
+      },
+      "EAC413": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "I301": {
+        "req": [
+          "I201"
+        ]
+      },
+      "AE403": {
+        "req": [
+          "EAC413"
+        ]
+      },
+      "AE404": {
+        "req": []
+      },
+      "AE415": {
+        "req": []
+      },
+      "EAC313": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC411": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC412": {
+        "req": [
+          "EAC312"
+        ]
+      },
+      "I401": {
+        "req": [
+          "I301"
+        ]
+      },
+      "AE504": {
+        "req": []
+      },
+      "AE511": {
+        "req": [
+          "EAC411"
+        ]
+      },
+      "AE513": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "AE515": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC517": {
+        "req": [
+          "I401"
+        ]
+      },
+      "AE601": {
+        "req": []
+      },
+      "AE612": {
+        "req": []
+      },
+      "AE613": {
+        "req": [
+          "AE513"
+        ]
+      },
+      "AE614": {
+        "req": [
+          "AE504"
+        ]
+      },
+      "AE615": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC617": {
+        "req": [
+          "EAC517"
+        ]
+      },
+      "AE701": {
+        "req": []
+      },
+      "AE712": {
+        "req": [
+          "AE612"
+        ]
+      },
+      "AE713": {
+        "req": [
+          "AE613"
+        ]
+      },
+      "AE714": {
+        "req": [
+          "AE614"
+        ]
+      },
+      "EAC717": {
+        "req": [
+          "EAC617"
+        ]
+      },
+      "AE803": {
+        "req": []
+      },
+      "EAC802": {
+        "req": []
+      },
+      "EAC811": {
+        "req": []
+      },
+      "EAC817": {
+        "req": [
+          "EAC717"
+        ]
+      },
+      "AE902": {
+        "req": []
+      },
+      "AE903": {
+        "req": []
+      },
+      "AEO701": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "AEO704": {
+        "req": [
+          "EAC811"
+        ],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      }
+    },
+    "fca-laf-2024": {
+      "AF106": {
+        "req": []
+      },
+      "CD-24": {
+        "req": []
+      },
+      "EAC103": {
+        "req": []
+      },
+      "EAC104": {
+        "req": []
+      },
+      "EAC105": {
+        "req": []
+      },
+      "I101": {
+        "req": []
+      },
+      "IPP-24": {
+        "req": []
+      },
+      "EAC203": {
+        "req": []
+      },
+      "EAC204": {
+        "req": []
+      },
+      "EAC205": {
+        "req": []
+      },
+      "EAC213": {
+        "req": [
+          "EAC103"
+        ]
+      },
+      "ERS-24": {
+        "req": []
+      },
+      "I201": {
+        "req": [
+          "I101"
+        ]
+      },
+      "IIG-24": {
+        "req": []
+      },
+      "EAC301": {
+        "req": []
+      },
+      "EAC305": {
+        "req": []
+      },
+      "EAC312": {
+        "req": [
+          "EAC105",
+          "EAC205"
+        ]
+      },
+      "EAC313": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC314": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "EAC316": {
+        "req": [
+          "EAC213"
+        ]
+      },
+      "I301": {
+        "req": [
+          "I201"
+        ]
+      },
+      "AF412": {
+        "req": [
+          "EAC312"
+        ]
+      },
+      "AF413": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "AF414": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "EAC411": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC413": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC414": {
+        "req": [
+          "EAC104"
+        ]
+      },
+      "I401": {
+        "req": [
+          "I301"
+        ]
+      },
+      "AF511": {
+        "req": [
+          "AF413"
+        ]
+      },
+      "AF512": {
+        "req": [
+          "AF412"
+        ]
+      },
+      "AF513": {
+        "req": [
+          "AF413"
+        ]
+      },
+      "AF514": {
+        "req": [
+          "AF414"
+        ]
+      },
+      "AF515": {
+        "req": [
+          "EAC316"
+        ]
+      },
+      "EAC517": {
+        "req": [
+          "I401"
+        ]
+      },
+      "AF601": {
+        "req": []
+      },
+      "AF612": {
+        "req": [
+          "AF512"
+        ]
+      },
+      "AF613": {
+        "req": [
+          "AF513"
+        ]
+      },
+      "AF614": {
+        "req": [
+          "AF514"
+        ]
+      },
+      "AF615": {
+        "req": [
+          "AF513"
+        ]
+      },
+      "EAC617": {
+        "req": [
+          "EAC517"
+        ]
+      },
+      "AF701": {
+        "req": []
+      },
+      "AF712": {
+        "req": [
+          "AF514",
+          "AF614"
+        ]
+      },
+      "AF713": {
+        "req": [
+          "AF613",
+          "AF615"
+        ]
+      },
+      "AF714": {
+        "req": [
+          "AF614"
+        ]
+      },
+      "AF715": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC717": {
+        "req": [
+          "EAC617"
+        ]
+      },
+      "AF813": {
+        "req": [
+          "AF713"
+        ]
+      },
+      "AF814": {
+        "req": [
+          "AF714"
+        ]
+      },
+      "AF815": {
+        "req": [
+          "AF713"
+        ]
+      },
+      "EAC802": {
+        "req": []
+      },
+      "EAC811": {
+        "req": []
+      },
+      "EAC817": {
+        "req": [
+          "EAC717"
+        ]
+      },
+      "AF905": {
+        "req": [],
+        "minPct": 0.7,
+        "nota": "Requiere al menos 70% de créditos cursados (reglamento FCA)"
+      },
+      "AF914": {
+        "req": [
+          "AF814"
+        ]
+      },
+      "AFO907": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "AFO908": {
+        "req": [
+          "AF413"
+        ],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "AFO909": {
+        "req": [
+          "EAC203"
+        ],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      }
+    },
+    "fca-lagp-2024": {
+      "CD-24": {
+        "req": []
+      },
+      "EAC103": {
+        "req": []
+      },
+      "EAC104": {
+        "req": []
+      },
+      "EAC105": {
+        "req": []
+      },
+      "EAC203": {
+        "req": []
+      },
+      "I101": {
+        "req": []
+      },
+      "IPP-24": {
+        "req": []
+      },
+      "EAC204": {
+        "req": []
+      },
+      "EAC205": {
+        "req": []
+      },
+      "EAC213": {
+        "req": [
+          "EAC103"
+        ]
+      },
+      "EAC313": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "ERS-24": {
+        "req": []
+      },
+      "I201": {
+        "req": [
+          "I101"
+        ]
+      },
+      "IIG-24": {
+        "req": []
+      },
+      "AG313": {
+        "req": []
+      },
+      "EAC301": {
+        "req": []
+      },
+      "EAC305": {
+        "req": []
+      },
+      "EAC312": {
+        "req": [
+          "EAC105",
+          "EAC205"
+        ]
+      },
+      "EAC314": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "EAC413": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "I301": {
+        "req": [
+          "I201"
+        ]
+      },
+      "AG403": {
+        "req": []
+      },
+      "AG414": {
+        "req": [
+          "EAC314"
+        ]
+      },
+      "AG415": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC411": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC412": {
+        "req": [
+          "EAC312"
+        ]
+      },
+      "EAC414": {
+        "req": [
+          "EAC104"
+        ]
+      },
+      "I401": {
+        "req": [
+          "I301"
+        ]
+      },
+      "AG501": {
+        "req": []
+      },
+      "AG502": {
+        "req": []
+      },
+      "AG503": {
+        "req": []
+      },
+      "AG504": {
+        "req": []
+      },
+      "AG505": {
+        "req": []
+      },
+      "AG516": {
+        "req": []
+      },
+      "AG604": {
+        "req": []
+      },
+      "EAC517": {
+        "req": [
+          "I401"
+        ]
+      },
+      "AG601": {
+        "req": []
+      },
+      "AG602": {
+        "req": []
+      },
+      "AG613": {
+        "req": [
+          "AG503"
+        ]
+      },
+      "AG615": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC617": {
+        "req": [
+          "EAC517"
+        ]
+      },
+      "AG701": {
+        "req": []
+      },
+      "AG702": {
+        "req": []
+      },
+      "AG703": {
+        "req": []
+      },
+      "AG704": {
+        "req": []
+      },
+      "AG705": {
+        "req": []
+      },
+      "EAC717": {
+        "req": [
+          "EAC617"
+        ]
+      },
+      "AG803": {
+        "req": []
+      },
+      "AG804": {
+        "req": []
+      },
+      "EAC802": {
+        "req": []
+      },
+      "EAC811": {
+        "req": []
+      },
+      "EAC817": {
+        "req": [
+          "EAC717"
+        ]
+      },
+      "AG901": {
+        "req": []
+      },
+      "AG902": {
+        "req": [],
+        "minPct": 0.7,
+        "nota": "Requiere al menos 70% de créditos cursados (reglamento FCA)"
+      },
+      "AGO901": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "AGO902": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "AGO909": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "AGO903": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      }
+    },
+    "fca-in-2024": {
+      "CD-24": {
+        "req": []
+      },
+      "EAC103": {
+        "req": []
+      },
+      "EAC104": {
+        "req": []
+      },
+      "EAC105": {
+        "req": []
+      },
+      "I101": {
+        "req": []
+      },
+      "IN106": {
+        "req": []
+      },
+      "IPP-24": {
+        "req": []
+      },
+      "EAC203": {
+        "req": []
+      },
+      "EAC204": {
+        "req": []
+      },
+      "EAC205": {
+        "req": []
+      },
+      "ERS-24": {
+        "req": []
+      },
+      "I201": {
+        "req": [
+          "I101"
+        ]
+      },
+      "IIG-24": {
+        "req": []
+      },
+      "IN206": {
+        "req": [
+          "IN106"
+        ]
+      },
+      "EAC301": {
+        "req": []
+      },
+      "EAC305": {
+        "req": []
+      },
+      "EAC312": {
+        "req": [
+          "EAC105",
+          "EAC205"
+        ]
+      },
+      "EAC313": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC314": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "I301": {
+        "req": [
+          "I201"
+        ]
+      },
+      "IN306": {
+        "req": []
+      },
+      "EAC411": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC412": {
+        "req": [
+          "EAC312"
+        ]
+      },
+      "EAC413": {
+        "req": [
+          "EAC203"
+        ]
+      },
+      "EAC414": {
+        "req": [
+          "EAC104"
+        ]
+      },
+      "I401": {
+        "req": [
+          "I301"
+        ]
+      },
+      "IN415": {
+        "req": [
+          "EAC305"
+        ]
+      },
+      "IN416": {
+        "req": [
+          "IN306"
+        ]
+      },
+      "EAC517": {
+        "req": [
+          "I401"
+        ]
+      },
+      "IN501": {
+        "req": []
+      },
+      "IN512": {
+        "req": [
+          "EAC314"
+        ]
+      },
+      "IN513": {
+        "req": [
+          "EAC312"
+        ]
+      },
+      "IN514": {
+        "req": [
+          "IN415"
+        ]
+      },
+      "IN515": {
+        "req": [
+          "IN415"
+        ]
+      },
+      "EAC617": {
+        "req": [
+          "EAC517"
+        ]
+      },
+      "IN601": {
+        "req": []
+      },
+      "IN603": {
+        "req": []
+      },
+      "IN612": {
+        "req": [
+          "IN512"
+        ]
+      },
+      "IN614": {
+        "req": [
+          "IN514"
+        ]
+      },
+      "IN615": {
+        "req": [
+          "IN515"
+        ]
+      },
+      "EAC717": {
+        "req": [
+          "EAC617"
+        ]
+      },
+      "IN701": {
+        "req": [
+          "IN603"
+        ]
+      },
+      "IN703": {
+        "req": []
+      },
+      "IN712": {
+        "req": [
+          "IN612"
+        ]
+      },
+      "IN714": {
+        "req": [
+          "IN614"
+        ]
+      },
+      "IN715": {
+        "req": [
+          "IN614"
+        ]
+      },
+      "EAC802": {
+        "req": []
+      },
+      "EAC811": {
+        "req": []
+      },
+      "EAC817": {
+        "req": [
+          "EAC717"
+        ]
+      },
+      "IN901": {
+        "req": [
+          "EAC802"
+        ]
+      },
+      "IN902": {
+        "req": [],
+        "minPct": 0.7,
+        "nota": "Requiere al menos 70% de créditos cursados (reglamento FCA)"
+      },
+      "INO901": {
+        "req": [
+          "IN714"
+        ],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "INO913": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "INO914": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "INO912": {
+        "req": [
+          "EAC301"
+        ],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "INO915": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "INO916": {
+        "req": [
+          "IN614"
+        ],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      }
+    },
+    "fca-ni-2024": {
+      "CD-24": {
+        "req": []
+      },
+      "EAC103": {
+        "req": []
+      },
+      "EAC104": {
+        "req": []
+      },
+      "EAC105": {
+        "req": []
+      },
+      "I101": {
+        "req": []
+      },
+      "IPP-24": {
+        "req": []
+      },
+      "NI106": {
+        "req": []
+      },
+      "EAC204": {
+        "req": []
+      },
+      "EAC206": {
+        "req": []
+      },
+      "EAC213": {
+        "req": [
+          "EAC103"
+        ]
+      },
+      "EAC215": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "ERS-24": {
+        "req": []
+      },
+      "I201": {
+        "req": [
+          "I101"
+        ]
+      },
+      "IIG-24": {
+        "req": []
+      },
+      "EAC301": {
+        "req": []
+      },
+      "EAC303": {
+        "req": []
+      },
+      "EAC314": {
+        "req": [
+          "EAC105"
+        ]
+      },
+      "EAC315": {
+        "req": [
+          "EAC206",
+          "EAC105"
+        ]
+      },
+      "I301": {
+        "req": [
+          "I201"
+        ]
+      },
+      "NI314": {
+        "req": [
+          "EAC204"
+        ]
+      },
+      "NI316": {
+        "req": [
+          "EAC206"
+        ]
+      },
+      "I401": {
+        "req": [
+          "I301"
+        ]
+      },
+      "NI411": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "NI412": {
+        "req": [
+          "EAC204"
+        ]
+      },
+      "NI413": {
+        "req": [
+          "NI106"
+        ]
+      },
+      "NI414": {
+        "req": [
+          "NI314"
+        ]
+      },
+      "NI415": {
+        "req": []
+      },
+      "NI416": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "I501": {
+        "req": [
+          "I401"
+        ]
+      },
+      "NI503": {
+        "req": []
+      },
+      "NI504": {
+        "req": []
+      },
+      "NI505": {
+        "req": []
+      },
+      "NI506": {
+        "req": []
+      },
+      "NI511": {
+        "req": [
+          "NI411"
+        ]
+      },
+      "NI512": {
+        "req": [
+          "NI413"
+        ]
+      },
+      "I601": {
+        "req": [
+          "I501"
+        ]
+      },
+      "NI602": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "NI603": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "NI604": {
+        "req": []
+      },
+      "NI605": {
+        "req": []
+      },
+      "NI611": {
+        "req": [
+          "EAC301"
+        ]
+      },
+      "EAC716": {
+        "req": [
+          "I601"
+        ]
+      },
+      "NI701": {
+        "req": []
+      },
+      "NI703": {
+        "req": []
+      },
+      "NI704": {
+        "req": []
+      },
+      "NI705": {
+        "req": []
+      },
+      "NI712": {
+        "req": [
+          "NI605"
+        ]
+      },
+      "EAC802": {
+        "req": []
+      },
+      "EAC811": {
+        "req": []
+      },
+      "EAC816": {
+        "req": [
+          "EAC716"
+        ]
+      },
+      "NI813": {
+        "req": [
+          "NI703"
+        ]
+      },
+      "NI907": {
+        "req": [],
+        "minPct": 0.7,
+        "nota": "Requiere al menos 70% de créditos cursados (reglamento FCA)"
+      },
+      "NI911": {
+        "req": []
+      },
+      "NIO802": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "NIO811": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "NIO901": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "NIO905": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "NIO908": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "NIO909": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      },
+      "NIO910": {
+        "req": [],
+        "minPct": 0.6,
+        "nota": "Optativa de etapa terminal (sugerido 60% de créditos)"
+      }
+    }
+  }
+}
