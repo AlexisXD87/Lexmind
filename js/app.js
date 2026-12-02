@@ -429,9 +429,9 @@
   var ultimo = D.evaluacion.periodos[D.evaluacion.periodos.length - 1];
   var cab = { t: "LexMind", s: "", chip: "", acc: "", crumb: "" };
   if (page === "home") cab = { t: "Inicio", s: "6 licenciaturas · Plan 2024 · FCA UACH", chip: "", acc: "" };
-  if (page === "mi-semestre") cab = { t: "Mi semestre", s: "Tu carrera, materias aprobadas, horario semanal y clases de hoy", chip: "", acc: '<a class="btn btn-sm" href="simulador.html">Simula tu horario' + ICO.chevR + "</a>" };
-  if (page === "calendario") cab = { t: "Calendario", s: "Calendario mensual y avisos de próximos periodos · UACH", chip: "", acc: '<a class="btn btn-sm" href="https://uach.mx/calendario/" target="_blank" rel="noopener noreferrer">Portal UACH' + ICO.ext + "</a>" };
-  if (page === "carrera") cab = { t: "Carrera", s: "Las 6 licenciaturas Plan 2024 y mapa visual de seriación · FCA UACH", chip: "", acc: "" };
+  if (page === "mi-semestre") cab = { t: "Mi semestre", s: "Tu horario semanal y avance", chip: "", acc: '<a class="btn btn-sm" href="simulador.html">Simula tu horario' + ICO.chevR + "</a>" };
+  if (page === "calendario") cab = { t: "Calendario", s: "Fechas oficiales · UACH", chip: "", acc: '<a class="btn btn-sm" href="https://uach.mx/calendario/" target="_blank" rel="noopener noreferrer">Portal UACH' + ICO.ext + "</a>" };
+  if (page === "carrera") cab = { t: "Carrera", s: "Planes de estudio 2024 · FCA UACH", chip: "", acc: "" };
   if (page === "horarios") cab = {
     t: "Horarios de reingreso",
     s: "Oferta académica, grupos, salones y docentes · FCA UACH",
@@ -440,12 +440,12 @@
   };
   if (page === "simulador") cab = {
     t: "Simula tu horario",
-    s: "Planeador de inscripción conectado a Mi Semestre con auto-armador y prioridad SEGA · FCA UACH",
+    s: "Arma horarios y orden de prioridad SEGA · FCA UACH",
     chip: "",
     acc: ""
   };
   if (page === "evaluacion") cab = {
-    t: "Evaluación docente", s: "Reportes oficiales de 2025 (datos crudos) · " + D.evaluacion.unidad, chip: "",
+    t: "Evaluación docente", s: "Reportes oficiales de 2025 · " + D.evaluacion.unidad, chip: "",
     acc: '<a class="btn btn-primary btn-sm" href="' + esc(ultimo.pdf) + '" target="_blank" rel="noopener noreferrer">PDF más reciente' + ICO.ext + "</a>"
   };
   if (page === "acerca") cab = { t: "Acerca de", s: "Información del proyecto, aviso legal y contacto", chip: "", acc: "" };
@@ -630,7 +630,7 @@
         vis.push(i);
         var right = "";
         if (i.cat === "docente" && typeof i.score === "number") {
-          right = '<span class="pal-score neutral">' + i.score.toFixed(2) + "</span>";
+          right = '<span class="pal-score ' + scoreCls(i.score) + '">' + i.score.toFixed(2) + "</span>";
         } else if (i.cat === "materia" && i.hasG) {
           right = '<span class="tag ok">Guía</span>';
         }
@@ -897,10 +897,10 @@
           hs.innerHTML =
             '<div class="home-sem-cta">' +
               '<div>' +
-                "<strong>Configura Mi semestre para personalizar LexMind</strong>" +
-                "<p>Registra tu carrera, tus materias aprobadas y las materias que cursas este ciclo en <strong>Mi semestre</strong>. Desde ahí se alimenta también el Simulador.</p>" +
+                "<strong>Configura Mi semestre</strong>" +
+                "<p>Registra tu carrera, materias aprobadas y tu horario actual.</p>" +
               "</div>" +
-              '<a class="btn btn-primary btn-sm" href="mi-semestre.html">Configurar Mi semestre' + ICO.chevR + "</a>" +
+              '<a class="btn btn-primary btn-sm" href="mi-semestre.html">Configurar' + ICO.chevR + "</a>" +
             "</div>";
         }
       };
@@ -923,10 +923,10 @@
       return '<div class="card kpi" style="--k:' + col + '"><small>' + lbl + '</small><b data-count="' + n + '">0</b><span>' + sub + "</span></div>";
     };
     $("#kpis").innerHTML =
-      k("Carreras Plan 2024", D.carreras.length, "pregrado FCA cargadas", "var(--accent)") +
-      k("Materias únicas", D.materias.length, "recicladas por clave", "var(--c2)") +
+      k("Carreras Plan 2024", D.carreras.length, "pregrado FCA", "var(--accent)") +
+      k("Materias", D.materias.length, "en 6 licenciaturas", "var(--c2)") +
       k("Guías de parcial", nGui, "en " + actAll.length + " materias", "var(--c3)") +
-      k("Periodos de evaluación", D.evaluacion.periodos.length, "reportes oficiales 2025", "var(--c4)");
+      k("Evaluación docente", D.evaluacion.periodos.length, "reportes 2025", "var(--c4)");
 
     var pct = curMats.length ? Math.round(actCareer.length / curMats.length * 100) : 0;
     $("#cov").innerHTML = '<div class="ring" data-p="' + pct + '"><i>' + pct + '%</i></div><ul class="legend"><li>Con guías (' + esc(curC.siglas || curC.corto) + "): " + actCareer.length +
@@ -1589,22 +1589,7 @@
     var idx = { ej: 2, ad: 4 };
     if (!corto[per]) per = "todos";
 
-    /* Índice inverso de grupos ofertados por docente para puente Evaluación -> Simulador */
-    var gruposPorDocDk = {}, gruposPorDocNom = {};
-    if (window.LEX_OFERTA && window.LEX_OFERTA.grupos) {
-      Object.keys(window.LEX_OFERTA.grupos).forEach(function (cl) {
-        (window.LEX_OFERTA.grupos[cl] || []).forEach(function (g) {
-          if (g.dk) gruposPorDocDk[g.dk] = (gruposPorDocDk[g.dk] || 0) + 1;
-          var pn = norm(g.p);
-          if (pn) gruposPorDocNom[pn] = (gruposPorDocNom[pn] || 0) + 1;
-        });
-      });
-    }
-    var contarGruposDoc = function (d) {
-      return gruposPorDocDk[d[0]] || gruposPorDocNom[norm(d[1])] || 0;
-    };
-
-    $("#fuente").textContent = E.fuente + ". Unidad académica: " + E.unidad + ". Solo se muestran los datos oficiales publicados por la UACH, sin análisis ni interpretaciones adicionales.";
+    $("#fuente").textContent = E.fuente + " · " + E.unidad;
     $("#periodos").innerHTML = E.periodos.map(function (p) {
       return '<article class="split-col"><small class="ed-kicker">Ciclo ' + esc(p.ciclo) + "</small><h3>" + esc(p.nombre) + "</h3>" +
         "<p>Impreso el " + esc(p.impresion) + '. <span id="n-' + p.id + '" class="cnt-sk sk">&nbsp;</span></p>' +
@@ -1627,7 +1612,8 @@
       if (p == null) {
         return '<span class="val none"><span class="val-top"><small>' + corto[id] + '</small></span><b>—</b><span class="val-empty-lbl">Sin registro</span></span>';
       }
-      return '<a class="val neutral" target="_blank" rel="noopener noreferrer" title="Abrir PDF oficial en la página del docente" href="' + esc(pdf) + (pg ? "#page=" + pg : "#search=" + encodeURIComponent(nombre)) + '">' +
+      var sCls = p >= 4.5 ? "ok" : (p >= 4.0 ? "mid" : "low");
+      return '<a class="val ' + sCls + '" target="_blank" rel="noopener noreferrer" title="Abrir PDF oficial en la página del docente" href="' + esc(pdf) + (pg ? "#page=" + pg : "#search=" + encodeURIComponent(nombre)) + '">' +
         '<span class="val-top"><small>' + corto[id] + "</small>" + ICO.ext + "</span>" +
         '<span class="val-score-row"><b>' + p.toFixed(2) + "</b></span>" +
         '<span class="meter"><i style="width:' + Math.round(p / 5 * 100) + '%"></i></span>' +
@@ -1679,11 +1665,7 @@
       $("#cuenta").textContent = plural(rows.length, "docente", "docentes");
       var show = rows.slice(0, ver);
       $("#res").innerHTML = show.length ? show.map(function (d) {
-        var nGr = contarGruposDoc(d);
-        var simBridge = nGr > 0
-          ? '<a class="doc-sim-lnk" href="simulador.html?prof=' + encodeURIComponent(d[1]) + '&from=evaluacion">Ver ' + plural(nGr, "grupo", "grupos") + " en Simulador" + ICO.chevR + "</a>"
-          : "";
-        return '<li class="drow"><div class="dn"><strong>' + resaltar(d[1], q) + '</strong><div class="drow-sub"><small>Clave ' + esc(d[0]) + "</small>" + simBridge + '</div></div><div class="dv">' +
+        return '<li class="drow"><div class="dn"><strong>' + resaltar(d[1], q) + '</strong><div class="drow-sub"><small>Clave ' + esc(d[0]) + '</small></div></div><div class="dv">' +
           ids.map(function (id) { return celda(d, id, d[1]); }).join("") + "</div></li>";
       }).join("") : '<li class="empty">No se encontraron docentes con ese criterio.</li>';
       animarCascada($$("#res .drow"), 0);

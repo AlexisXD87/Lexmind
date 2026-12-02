@@ -10,7 +10,7 @@
   var D = window.LEX;
   var O = window.LEX_OFERTA;
   var S = window.LEX_STORE;
-  var ICO = window.LEX_ICO || { chevR: "", chevD: "", ext: "", download: "", share: "", print: "", close: "×", plus: "+", info: "i" };
+  var ICO = window.LEX_ICO || { chevL: "", chevR: "", chevD: "", ext: "", download: "", share: "", print: "", edit: "", close: "×", plus: "+", info: "i" };
   if (!rootEl || !D || !O || !S) return;
 
   var DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
@@ -241,7 +241,7 @@
     return null;
   };
 
-  var renderTabHorario = function (sum, career, crAprob, totalCrPlan) {
+  var renderTabHorario = function (sum, career, crAprob, totalCrPlan, nAprob) {
     var st = sum.state;
     var crCursando = sum.creditos;
     var pctAprob = totalCrPlan ? Math.round((crAprob / totalCrPlan) * 100) : 0;
@@ -249,13 +249,23 @@
 
     if (!sum.items.length) {
       return (
-        '<section class="card cr-empty">' +
-          '<span class="tag">Mi semestre es independiente</span>' +
-          "<h2>Agrega las materias que cursas este semestre</h2>" +
-          "<p>Tu carrera, tus materias aprobadas y tu horario actual viven directamente aquí en <strong>Mi semestre</strong> (sin depender de los planes del Simulador). Una vez que registres tu avance aquí, el Simulador lo usará automáticamente para tu próxima inscripción.</p>" +
+        '<section class="card cr-empty ms-setup-card">' +
+          "<h2>Configura tu semestre</h2>" +
+          "<p>Elige tu carrera y agrega las materias que cursas este ciclo.</p>" +
+          '<div class="ms-career-pick" style="width:100%;max-width:460px;margin:4px 0">' +
+            '<label for="ms-career-sel">Carrera</label>' +
+            '<select id="ms-career-sel" class="cr-select" aria-label="Seleccionar mi carrera">' +
+              D.carreras.map(function (c) {
+                return '<option value="' + esc(c.id) + '"' + (c.id === career.id ? " selected" : "") + ">" + esc(c.nombre) + "</option>";
+              }).join("") +
+            "</select>" +
+          "</div>" +
+          (nAprob > 0
+            ? '<p class="muted" style="font-size:.84rem">Aprobadas registradas: <strong>' + nAprob + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pctAprob + "%)</strong></p>"
+            : "") +
           '<div class="row">' +
-            '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Agregar materias de este semestre</button>" +
-            '<button type="button" class="btn btn-sm" data-ms-tab="avance">Marcar materias ya aprobadas' + ICO.chevR + "</button>" +
+            '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Agregar materias en curso</button>" +
+            '<button type="button" class="btn btn-sm" data-ms-tab="avance">Materias aprobadas' + (nAprob ? " (" + nAprob + ")" : "") + ICO.chevR + "</button>" +
           "</div>" +
         "</section>"
       );
@@ -278,14 +288,14 @@
     };
 
     var hoyList = dayIdx >= 0 ? clasesDelDia(dayIdx) : [];
-    var diaLabel = dayIdx >= 0 ? "Clases de hoy · " + DAYS[dayIdx] : "Hoy es domingo · Próximo día con clases";
+    var diaLabel = dayIdx >= 0 ? "Clases de hoy · " + DAYS[dayIdx] : "Próximo día con clases";
     if (!hoyList.length) {
       for (var off = 1; off <= 6; off++) {
         var cand = (jsDay === 0 ? 0 : dayIdx + off) % 6;
         var list = clasesDelDia(cand);
         if (list.length) {
           hoyList = list;
-          diaLabel = "Próximo día con clases · " + DAYS[cand];
+          diaLabel = "Próximas clases · " + DAYS[cand];
           break;
         }
       }
@@ -300,7 +310,7 @@
             '<div class="home-today-info"><strong>' + esc(c.materia.nombre) + "</strong><span>" + esc(c.grupo.p) + " · " + esc(sal) + "</span></div>" +
           "</li>";
         }).join("") + "</ul>"
-      : '<p class="muted">Sin sesiones con horario fijo registradas.</p>';
+      : '<p class="muted">Sin horario fijo registrado.</p>';
 
     var matCardsHtml = sum.items.map(function (it) {
       var m = it.materia;
@@ -310,10 +320,7 @@
         '<article class="ms-mat-card">' +
           '<div class="ms-mat-card-top">' +
             '<span class="sim-gcode nowrap">' + esc(m.clave) + " · " + esc(g.g) + "</span>" +
-            '<div style="display:flex;align-items:center;gap:6px">' +
-              '<span class="tag ' + (g1 ? "ok" : "mute") + '">' + (g1 ? "Guía" : m.creditos + " cr.") + "</span>" +
-              '<button type="button" class="ico-btn-ghost ms-rm-mini" data-ms-remove="' + esc(m.clave) + '" title="Quitar de Mi semestre" aria-label="Quitar ' + esc(m.nombre) + '">' + ICO.close + "</button>" +
-            "</div>" +
+            '<span class="tag ' + (g1 ? "ok" : "mute") + '">' + (g1 ? "Guía" : m.creditos + " cr.") + "</span>" +
           "</div>" +
           "<h3>" + esc(m.nombre) + "</h3>" +
           "<p><strong>" + esc(g.p) + "</strong> · " + esc(resumenHorario(g)) + "</p>" +
@@ -329,26 +336,34 @@
     return (
       '<div class="ms-top-grid">' +
         '<section class="card ms-today-card">' +
-          '<div class="sec-title" style="margin:0"><h2>' + esc(diaLabel) + '</h2><span class="tag ok">' + esc(career.siglas || career.corto) + "</span></div>" +
+          '<div class="sec-title" style="margin:0"><h2>' + esc(diaLabel) + "</h2></div>" +
           todayHtml +
         "</section>" +
         '<section class="card ms-prog-card">' +
-          '<div class="sec-title" style="margin:0"><h2>Avance total de créditos</h2><button type="button" class="sim-mini-link" data-ms-tab="avance">Editar aprobadas</button></div>' +
-          '<div class="ms-bar-track"><div class="ms-bar-fill" style="width:' + pctConSem + '%"></div></div>' +
-          '<div class="sim-kpis">' +
-            '<div class="sim-kpi"><small>Acreditados</small><strong>' + crAprob + " cr.</strong></div>" +
-            '<div class="sim-kpi"><small>Este semestre</small><strong>+' + crCursando + " cr.</strong></div>" +
-            '<div class="sim-kpi"><small>Al aprobar</small><strong>' + pctConSem + "%</strong></div>" +
-            '<div class="sim-kpi"><small>Plan total</small><strong>' + totalCrPlan + " cr.</strong></div>" +
+          '<div class="ms-prog-top">' +
+            '<div class="sec-title" style="margin:0"><h2>Avance de créditos</h2><span class="tag ok">' + esc(career.siglas || career.corto) + "</span></div>" +
+            '<div class="ms-bar-track"><div class="ms-bar-fill" style="width:' + pctConSem + '%"></div></div>' +
+            '<div class="sim-kpis">' +
+              '<div class="sim-kpi"><small>Acreditados</small><strong>' + crAprob + " cr.</strong></div>" +
+              '<div class="sim-kpi"><small>Este semestre</small><strong>+' + crCursando + " cr.</strong></div>" +
+              '<div class="sim-kpi"><small>Al aprobar</small><strong>' + pctConSem + "%</strong></div>" +
+              '<div class="sim-kpi"><small>Plan total</small><strong>' + totalCrPlan + " cr.</strong></div>" +
+            "</div>" +
           "</div>" +
-          '<p class="muted" style="font-size:.82rem">Ciclo: <strong>' + esc(st.miSemestrePeriodoLabel || O.periodo) + "</strong> · " + sum.items.length + " materias en curso · " + pctAprob + "% acreditado.</p>" +
+          '<div class="ms-prog-foot">' +
+            '<div class="ms-prog-career">' +
+              '<small>Mi carrera</small>' +
+              '<strong>' + esc(career.nombre) + "</strong>" +
+              '<span class="muted">' + esc(st.miSemestrePeriodoLabel || O.periodo) + " · " + sum.items.length + " en curso · " + nAprob + " aprobadas (" + pctAprob + "%)</span>" +
+            "</div>" +
+            '<button type="button" class="btn btn-sm ms-cfg-btn" data-ms-tab="inscribir">' + ICO.edit + "Editar datos</button>" +
+          "</div>" +
         "</section>" +
       "</div>" +
       '<section class="card">' +
         '<div class="sec-title">' +
-          '<h2>Mi horario semanal</h2>' +
+          '<h2>Horario semanal</h2>' +
           '<div class="cal-ico-actions">' +
-            '<button type="button" class="btn btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Editar</button>" +
             '<button type="button" class="ico-btn-ghost" id="ms-print" title="Imprimir / Guardar PDF" aria-label="Imprimir horario">' + ICO.print + "</button>" +
             '<button type="button" class="ico-btn-ghost" id="ms-ics" title="Exportar a calendario (.ics)" aria-label="Exportar a calendario">' + ICO.download + "</button>" +
             '<button type="button" class="ico-btn-ghost" id="ms-wa" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + ICO.share + "</button>" +
@@ -357,7 +372,7 @@
         renderWeekGrid(sum.items, false) +
       "</section>" +
       '<section class="card">' +
-        '<div class="sec-title"><h2>Tus materias en curso (' + sum.items.length + ')</h2><a class="lnk-ico" href="calendario.html">Ver calendario' + ICO.chevR + "</a></div>" +
+        '<div class="sec-title"><h2>Materias en curso (' + sum.items.length + ')</h2><a class="lnk-ico" href="calendario.html">Ver calendario' + ICO.chevR + "</a></div>" +
         '<div class="ms-mat-grid">' + matCardsHtml + "</div>" +
       "</section>"
     );
@@ -409,8 +424,7 @@
         var manualRow =
           '<div class="sim-grow' + (manualSelected ? " selected" : "") + '">' +
             '<div class="sim-ginfo">' +
-              '<div class="sim-ghead"><span class="sim-gprof">Modalidad virtual o grupo personalizado</span></div>' +
-              '<div class="sim-gsched">Regístrala en tu semestre aunque no aparezca en el PDF presencial.</div>' +
+              '<div class="sim-ghead"><span class="sim-gprof">Modalidad virtual / sin horario fijo</span></div>' +
             "</div>" +
             '<button type="button" class="btn btn-sm' + (manualSelected ? " btn-danger-soft" : "") + '" data-ms-pick-manual="' + esc(m.clave) + '">' +
               (manualSelected ? "Quitar" : "Agregar") +
@@ -431,7 +445,7 @@
                 "</div>" +
                 (curRec
                   ? '<small class="sim-picked-sub">✓ En tu semestre · ' + esc(curRec.g) + "</small>"
-                  : '<small class="sim-avail-sub">' + (grps.length ? grps.length + (grps.length === 1 ? " grupo presencial" : " grupos presenciales") : "Disponible en modalidad virtual / manual") + "</small>") +
+                  : '<small class="sim-avail-sub">' + (grps.length ? grps.length + (grps.length === 1 ? " grupo" : " grupos") : "Modalidad virtual") + "</small>") +
               "</div>" +
               '<span class="sim-chev" aria-hidden="true">' + ICO.chevD + "</span>" +
             "</button>" +
@@ -445,8 +459,8 @@
     return (
       '<section class="card">' +
         '<div class="sec-title">' +
-          '<div><h2>Materias que cursas este semestre</h2><p class="muted" style="font-size:.84rem">Selecciona los grupos reales que estás llevando en ' + esc(career.nombre) + ". Se guarda automáticamente en tu dispositivo.</p></div>" +
-          '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="horario">Listo, ver mi horario (' + sum.items.length + ")" + ICO.chevR + "</button>" +
+          '<div><h2>Materias en curso</h2><p class="muted" style="font-size:.84rem">' + esc(career.nombre) + " · " + sum.items.length + " seleccionadas</p></div>" +
+          '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="horario">Listo (' + sum.items.length + ")" + ICO.chevR + "</button>" +
         "</div>" +
         '<div class="sim-filters" style="margin-bottom:14px">' +
           '<div class="sim-filter-row ms-filter-row">' +
@@ -479,7 +493,7 @@
       var cards = ms.map(function (m) {
         var checked = !!st.cursadas[m.clave];
         var enCurso = !!st.miSemestre[m.clave];
-        var statusTxt = checked ? "Aprobada" : (enCurso ? "Cursando ahora" : "Pendiente");
+        var statusTxt = checked ? "Aprobada" : (enCurso ? "En curso" : "Pendiente");
         return (
           '<div class="sim-mat-card-wrap">' +
             '<a class="sim-mat-info" href="materia.html?m=' + esc(m.slug) + '&from=mi-semestre" title="Ver ficha de ' + esc(m.nombre) + '">' + ICO.info + "</a>" +
@@ -510,10 +524,10 @@
     return (
       '<section class="card sim-avance-bar">' +
         '<div class="sim-av-head">' +
-          '<div><h2>Materias ya aprobadas · ' + esc(career.corto || career.nombre) + "</h2>" +
-          '<p class="ed-sub">Avance guardado: <strong>' + nAprob + "/" + matsC.length + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pct + "%)</strong>. Este registro alimenta directamente el Simulador y el mapa de seriación.</p></div>" +
+          '<div><h2>Materias aprobadas · ' + esc(career.corto || career.nombre) + "</h2>" +
+          '<p class="ed-sub"><strong>' + nAprob + "/" + matsC.length + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pct + "%)</strong></p></div>" +
           '<div class="sim-av-cta">' +
-            '<a class="btn btn-primary btn-sm" href="simulador.html">Ir al Simulador' + ICO.chevR + "</a>" +
+            '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="horario">Listo' + ICO.chevR + "</button>" +
           "</div>" +
         "</div>" +
         '<div class="sim-av-controls">' +
@@ -543,25 +557,28 @@
     var nAprob = matsC.filter(function (m) { return !!(st.cursadas && st.cursadas[m.clave]); }).length;
     var pctAprob = totalCrPlan ? Math.round((crAprob / totalCrPlan) * 100) : 0;
 
-    var headerBar =
-      '<section class="card ms-header-bar">' +
-        '<div class="ms-career-pick">' +
-          '<label for="ms-career-sel">Mi carrera</label>' +
-          '<select id="ms-career-sel" class="cr-select" aria-label="Seleccionar mi carrera">' +
-            D.carreras.map(function (c) {
-              return '<option value="' + esc(c.id) + '"' + (c.id === career.id ? " selected" : "") + ">" + esc(c.nombre) + "</option>";
-            }).join("") +
-          "</select>" +
-        "</div>" +
-        '<div class="sim-steps ms-steps-3" role="tablist" aria-label="Vistas de Mi semestre">' +
-          '<button type="button" role="tab" class="sim-tab' + (ui.tab === "horario" ? " on" : "") + '" aria-selected="' + (ui.tab === "horario") + '" data-ms-tab="horario"><span>Mi horario</span><small>' + sum.items.length + "</small></button>" +
-          '<button type="button" role="tab" class="sim-tab' + (ui.tab === "inscribir" ? " on" : "") + '" aria-selected="' + (ui.tab === "inscribir") + '" data-ms-tab="inscribir"><span>En curso</span></button>' +
-          '<button type="button" role="tab" class="sim-tab' + (ui.tab === "avance" ? " on" : "") + '" aria-selected="' + (ui.tab === "avance") + '" data-ms-tab="avance"><span>Aprobadas</span><small>' + nAprob + "</small></button>" +
-        "</div>" +
-      "</section>";
+    var headerBar = ui.tab !== "horario"
+      ? '<section class="card ms-header-bar ms-edit-bar">' +
+          '<div class="ms-edit-top">' +
+            '<button type="button" class="btn btn-sm" data-ms-tab="horario">' + ICO.chevL + "Volver</button>" +
+            '<div class="sim-steps ms-steps-2" role="tablist" aria-label="Configurar Mi semestre">' +
+              '<button type="button" role="tab" class="sim-tab' + (ui.tab === "inscribir" ? " on" : "") + '" aria-selected="' + (ui.tab === "inscribir") + '" data-ms-tab="inscribir"><span>En curso</span><small>' + sum.items.length + "</small></button>" +
+              '<button type="button" role="tab" class="sim-tab' + (ui.tab === "avance" ? " on" : "") + '" aria-selected="' + (ui.tab === "avance") + '" data-ms-tab="avance"><span>Aprobadas</span><small>' + nAprob + "</small></button>" +
+            "</div>" +
+          "</div>" +
+          '<div class="ms-career-pick">' +
+            '<label for="ms-career-sel">Carrera</label>' +
+            '<select id="ms-career-sel" class="cr-select" aria-label="Seleccionar mi carrera">' +
+              D.carreras.map(function (c) {
+                return '<option value="' + esc(c.id) + '"' + (c.id === career.id ? " selected" : "") + ">" + esc(c.nombre) + "</option>";
+              }).join("") +
+            "</select>" +
+          "</div>" +
+        "</section>"
+      : "";
 
     var bodyHtml = "";
-    if (ui.tab === "horario") bodyHtml = renderTabHorario(sum, career, crAprob, totalCrPlan);
+    if (ui.tab === "horario") bodyHtml = renderTabHorario(sum, career, crAprob, totalCrPlan, nAprob);
     else if (ui.tab === "inscribir") bodyHtml = renderTabInscribir(sum, career, matsC);
     else bodyHtml = renderTabAvance(sum, career, matsC, crAprob, totalCrPlan);
 
@@ -718,6 +735,8 @@
     var priBtn = e.target.closest("[data-ms-primer]");
     if (priBtn) {
       var stP = S.load();
+      var prevAprob = Object.keys(stP.cursadas || {}).length;
+      if (prevAprob > 0 && !window.confirm("¿Marcar como 1° ingreso? Esto desmarcará tus " + prevAprob + " materias aprobadas.")) return;
       stP.cursadas = {};
       stP.esPrimerIngreso = !stP.esPrimerIngreso;
       S.save(stP);
@@ -730,6 +749,9 @@
     if (preBtn) {
       var lim = parseInt(preBtn.dataset.msPreset, 10);
       var stPr = S.load();
+      if (lim === 0 && Object.keys(stPr.cursadas || {}).length > 0) {
+        if (!window.confirm("¿Seguro que quieres desmarcar todas tus materias aprobadas?")) return;
+      }
       stPr.cursadas = {};
       stPr.esPrimerIngreso = false;
       if (lim > 0) {
@@ -757,6 +779,13 @@
     var t = e.target;
     if (!t) return;
     if (t.id === "ms-career-sel") {
+      var stNow = S.load();
+      if (t.value !== stNow.careerId && S.hasMiSemestreData(stNow)) {
+        if (!window.confirm("¿Cambiar tu carrera activa? Tus materias se ajustarán al plan seleccionado.")) {
+          t.value = stNow.careerId;
+          return;
+        }
+      }
       S.patch({ careerId: t.value });
       ui.sem = "all";
       ui.abierta = null;

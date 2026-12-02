@@ -228,7 +228,7 @@
   var render = function () {
     var hoy = todayStart();
 
-    /* 1. Avisos principales: periodos en curso + próximos periodos importantes */
+    /* 1. Arriba: solo lo que está pasando justo ahora; abajo: las fechas próximas */
     var enCurso = allEvents.filter(function (ev) {
       var ini = parseISO(ev.inicio), fin = parseISO(ev.fin || ev.inicio);
       return hoy >= ini && hoy <= fin;
@@ -236,48 +236,58 @@
     var proximos = allEvents.filter(function (ev) {
       var ini = parseISO(ev.inicio);
       return ev.importante && ini > hoy;
-    }).slice(0, 4);
+    }).slice(0, 6);
 
-    var avisosList = enCurso.concat(proximos).slice(0, 4);
+    var avisosList = enCurso.concat(proximos).slice(0, 6);
 
-    var avisosHtml = "";
-    if (avisosList.length) {
-      avisosHtml =
-        '<section class="cal-avisos" aria-label="Avisos principales de periodos próximos">' +
+    var renderAvisoCard = function (ev) {
+      var ini = parseISO(ev.inicio), fin = parseISO(ev.fin || ev.inicio);
+      var isNow = hoy >= ini && hoy <= fin;
+      var diff = daysBetween(hoy, ini);
+      var remEnd = daysBetween(hoy, fin);
+      var badgeTxt = isNow
+        ? (remEnd > 0 ? "En curso · termina en " + remEnd + (remEnd === 1 ? " día" : " días") : "En curso · último día")
+        : (diff === 1 ? "Mañana" : "En " + diff + " días");
+      return (
+        '<article class="cal-aviso-card cat-' + esc(ev.categoria) + (isNow ? " is-live" : "") + '">' +
+          '<div class="cal-aviso-top">' +
+            '<span class="cal-aviso-badge' + (isNow ? " live" : "") + '">' + esc(badgeTxt) + "</span>" +
+            '<span class="cal-cat-pill cat-' + esc(ev.categoria) + '">' + esc(catById[ev.categoria] || ev.categoria) + "</span>" +
+          "</div>" +
+          "<h3>" + esc(ev.titulo) + "</h3>" +
+          '<p class="cal-aviso-date">' + esc(fmtRango(ev)) + " · " + esc(ev.cicloNombre) + "</p>" +
+          '<p class="cal-aviso-desc">' + esc(ev.descripcion) + "</p>" +
+          '<div class="cal-aviso-foot">' +
+            '<button type="button" class="sim-mini-link" data-jump-date="' + esc(ev.inicio) + '">Ver en calendario</button>' +
+            '<button type="button" class="sim-mini-link" data-ics-one="' + esc(ev.id) + '">Agregar a calendario</button>' +
+          "</div>" +
+        "</article>"
+      );
+    };
+
+    var enCursoHtml = enCurso.length
+      ? '<section class="cal-avisos cal-avisos-now" aria-label="En curso ahora">' +
           '<div class="cal-avisos-head">' +
-            '<div><h2>Avisos principales · Periodos que se vienen</h2><p class="muted">Fechas clave en curso y próximas ventanas importantes de la UACH.</p></div>' +
+            '<h2>En curso ahora</h2>' +
             '<div class="cal-ico-actions">' +
-              '<button type="button" class="ico-btn-ghost" id="cal-wa-avisos" title="Compartir avisos por WhatsApp" aria-label="Compartir avisos por WhatsApp">' + (ICO.share || "") + "</button>" +
+              '<button type="button" class="ico-btn-ghost" id="cal-wa-avisos" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + (ICO.share || "") + "</button>" +
             "</div>" +
           "</div>" +
-          '<div class="cal-avisos-grid">' +
-            avisosList.map(function (ev) {
-              var ini = parseISO(ev.inicio), fin = parseISO(ev.fin || ev.inicio);
-              var isNow = hoy >= ini && hoy <= fin;
-              var diff = daysBetween(hoy, ini);
-              var remEnd = daysBetween(hoy, fin);
-              var badgeTxt = isNow
-                ? (remEnd > 0 ? "En curso · termina en " + remEnd + (remEnd === 1 ? " día" : " días") : "En curso · último día")
-                : (diff === 1 ? "Empieza mañana" : "En " + diff + " días");
-              return (
-                '<article class="cal-aviso-card cat-' + esc(ev.categoria) + (isNow ? " is-live" : "") + '">' +
-                  '<div class="cal-aviso-top">' +
-                    '<span class="cal-aviso-badge' + (isNow ? " live" : "") + '">' + esc(badgeTxt) + "</span>" +
-                    '<span class="cal-cat-pill cat-' + esc(ev.categoria) + '">' + esc(catById[ev.categoria] || ev.categoria) + "</span>" +
-                  "</div>" +
-                  "<h3>" + esc(ev.titulo) + "</h3>" +
-                  '<p class="cal-aviso-date">' + esc(fmtRango(ev)) + " · " + esc(ev.cicloNombre) + "</p>" +
-                  '<p class="cal-aviso-desc">' + esc(ev.descripcion) + "</p>" +
-                  '<div class="cal-aviso-foot">' +
-                    '<button type="button" class="sim-mini-link" data-jump-date="' + esc(ev.inicio) + '">Ver en calendario</button>' +
-                    '<button type="button" class="sim-mini-link" data-ics-one="' + esc(ev.id) + '">Agregar a calendario</button>' +
-                  "</div>" +
-                "</article>"
-              );
-            }).join("") +
+          '<div class="cal-avisos-grid">' + enCurso.map(renderAvisoCard).join("") + "</div>" +
+        "</section>"
+      : "";
+
+    var proximosHtml = proximos.length
+      ? '<section class="cal-avisos cal-avisos-next" aria-label="Próximas fechas">' +
+          '<div class="cal-avisos-head">' +
+            '<h2>Próximas fechas</h2>' +
+            (!enCurso.length
+              ? '<div class="cal-ico-actions"><button type="button" class="ico-btn-ghost" id="cal-wa-avisos" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + (ICO.share || "") + "</button></div>"
+              : "") +
           "</div>" +
-        "</section>";
-    }
+          '<div class="cal-avisos-grid">' + proximos.map(renderAvisoCard).join("") + "</div>" +
+        "</section>"
+      : "";
 
     /* 2. Filtrado por categoría */
     var filtered = allEvents.filter(function (ev) {
@@ -371,7 +381,7 @@
     rootEl.innerHTML =
       printCover +
       '<div class="cal-layout no-print-cal-chrome">' +
-        avisosHtml +
+        enCursoHtml +
         '<section class="card cal-calendar-card">' +
           '<div class="cal-toolbar">' +
             '<div class="cal-nav-group">' +
@@ -392,6 +402,7 @@
             '<aside class="cg-side">' + sideDetailHtml + monthHighlightsHtml + "</aside>" +
           "</div>" +
         "</section>" +
+        proximosHtml +
       "</div>" +
       printMonthSheet;
 

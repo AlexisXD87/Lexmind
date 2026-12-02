@@ -72,6 +72,7 @@
     turno: "all",
     orden: "rating",
     ocultarEmpalmes: false,
+    filtersOpen: false,
     abierta: null,
     toastTimer: null,
     autoOpen: false,
@@ -639,7 +640,8 @@
     if (typeof g.pr !== "number") {
       return '<span class="sim-rate mute">' + (/asignar/i.test(g.p) ? "Por asignar" : "Sin eval.") + "</span>";
     }
-    return '<span class="sim-rate neutral" title="Promedio oficial 2025 (' + (g.pe || 0) + ' encuestas)"><span>' + g.pr.toFixed(2) + "</span></span>";
+    var cls = g.pr >= 4.5 ? "ok" : (g.pr >= 4.0 ? "mid" : "low");
+    return '<span class="sim-rate ' + cls + '" title="Promedio 2025 (' + (g.pe || 0) + ' encuestas)">' + g.pr.toFixed(2) + "</span>";
   };
 
   var renderTopeSelect = function (idAttr) {
@@ -657,7 +659,7 @@
       return (
         '<div class="sim-cal-empty">' +
           "<h3>Horario vacío</h3>" +
-          "<p>Elige una materia en el panel izquierdo o usa el <strong>Auto-armador</strong> para generar combinaciones válidas al instante.</p>" +
+          "<p>Elige una materia arriba o usa <strong>Auto</strong> para generar una propuesta.</p>" +
         "</div>"
       );
     }
@@ -786,12 +788,11 @@
       rootEl.innerHTML =
         '<div class="sim-app">' +
           '<section class="card cr-empty sim-gate">' +
-            '<span class="tag">Conectado a Mi Semestre</span>' +
-            "<h2>Primero configura tus datos en Mi Semestre</h2>" +
-            "<p>Para mantener todo ordenado y sin repetir pasos, el Simulador toma tu <strong>carrera</strong> y las <strong>materias que ya aprobaste</strong> directamente desde <strong>Mi Semestre</strong>. Registra ahí tu avance (o marca 1° ingreso) y regresa para armar tus horarios.</p>" +
+            "<h2>Configura primero Mi Semestre</h2>" +
+            "<p>Registra tu carrera y tus materias aprobadas en <strong>Mi Semestre</strong> para desbloquear tu oferta.</p>" +
             '<div class="row">' +
-              '<a class="btn btn-primary btn-sm" href="mi-semestre.html?tab=avance">Registrar mis materias en Mi Semestre' + ICO.chevR + "</a>" +
-              '<a class="btn btn-sm" href="mi-semestre.html?tab=inscribir">Cargar mi horario actual' + ICO.chevR + "</a>" +
+              '<a class="btn btn-primary btn-sm" href="mi-semestre.html?tab=avance">Marcar materias aprobadas' + ICO.chevR + "</a>" +
+              '<a class="btn btn-sm" href="mi-semestre.html?tab=inscribir">Cargar semestre actual' + ICO.chevR + "</a>" +
             "</div>" +
           "</section>" +
         "</div>";
@@ -929,13 +930,49 @@
         var m = entry.m;
         var selGid = plan.seleccion[m.clave];
         var selG = selGid ? buscarGrupo(m.clave, selGid) : null;
-        var open = ui.abierta === m.clave;
-        var gruposHtml = "";
-        if (open) {
-          gruposHtml = '<div class="sim-glist">' + entry.grupos.map(function (g) {
-            var esSel = selGid === g.g;
-            var empalme = esSel ? null : detectarEmpalmeConPlan(plan, m.clave, g, ctx);
-            var crResult = met.creditos + (selG ? 0 : m.creditos);
+        return (
+          '<article class="sim-mcard sim-mtile' + (selG ? " picked" : "") + '">' +
+            '<button type="button" class="sim-mtile-btn" data-open-mat="' + esc(m.clave) + '" aria-haspopup="dialog">' +
+              '<div class="sim-mtile-top">' +
+                '<span class="sim-meta-inline">' + esc(m.clave) + " · " + m.creditos + " cr.</span>" +
+                (selG
+                  ? '<span class="tag ok">' + esc(selG.g) + "</span>"
+                  : '<span class="sim-mtile-cnt">' + entry.grupos.length + (entry.grupos.length === 1 ? " grupo" : " grupos") + "</span>") +
+              "</div>" +
+              '<strong class="sim-mtile-name">' + esc(m.nombre) + "</strong>" +
+              (selG
+                ? '<small class="sim-picked-sub">✓ ' + esc(shortProf(selG.p)) + " · " + esc(resumenHorarioGrupo(selG)) + "</small>"
+                : (entry.ev.grupos.length <= 2 ? '<small class="sim-avail-sub"><span class="sim-scarcity-txt">Pocos grupos</span></small>' : "")) +
+            "</button>" +
+            (selG
+              ? '<button type="button" class="sim-mtile-rm" data-remove-mat="' + esc(m.clave) + '" title="Quitar ' + esc(m.nombre) + '" aria-label="Quitar ' + esc(m.nombre) + '">' + ICO.close + "</button>"
+              : "") +
+          "</article>"
+        );
+      }).join("") : '<div class="sim-empty-list"><p>Sin materias con estos filtros.</p></div>';
+
+      /* Modal de selección de grupos para la materia abierta */
+      var modalHtml = "";
+      if (ui.abierta) {
+        var mEntry = null;
+        for (var di = 0; di < disponibles.length; di++) {
+          if (disponibles[di].m.clave === ui.abierta) { mEntry = disponibles[di]; break; }
+        }
+        if (!mEntry && ctx.matByClave[ui.abierta]) {
+          var fallbackM = ctx.matByClave[ui.abierta];
+          mEntry = { m: fallbackM, grupos: (O.grupos[ui.abierta] || []).slice() };
+        }
+        if (mEntry) {
+          var mm = mEntry.m;
+          var selGidM = plan.seleccion[mm.clave];
+          var selGM = selGidM ? buscarGrupo(mm.clave, selGidM) : null;
+          var gruposOrdenados = mEntry.grupos.slice().sort(function (a, b) {
+            return (b.g === selGidM ? 1 : 0) - (a.g === selGidM ? 1 : 0);
+          });
+          var modalRows = gruposOrdenados.length ? gruposOrdenados.map(function (g) {
+            var esSel = selGidM === g.g;
+            var empalme = esSel ? null : detectarEmpalmeConPlan(plan, mm.clave, g, ctx);
+            var crResult = met.creditos + (selGM ? 0 : mm.creditos);
             var pasaCr = !esSel && state.maxCreditos > 0 && crResult > state.maxCreditos;
             var profHtml = g.dk
               ? '<a class="sim-gprof-lnk" href="evaluacion.html?q=' + encodeURIComponent(g.p) + '&from=simulador">' + esc(g.p) + "</a>"
@@ -949,29 +986,39 @@
                   (!empalme && pasaCr ? '<div class="sim-gwarn soft">Supera tope de ' + state.maxCreditos + " cr.</div>" : "") +
                 "</div>" +
                 '<button type="button" class="btn btn-sm' + (esSel ? " btn-danger-soft" : " btn-primary") + '"' +
-                  (empalme ? " disabled" : "") + ' data-pick-grupo="' + esc(m.clave) + "|" + esc(g.g) + '">' + (esSel ? "Quitar" : "Elegir") + "</button>" +
+                  (empalme ? " disabled" : "") + ' data-pick-grupo="' + esc(mm.clave) + "|" + esc(g.g) + '">' + (esSel ? "Quitar" : "Elegir") + "</button>" +
               "</div>"
             );
-          }).join("") + "</div>";
-        }
-        return (
-          '<div class="sim-mcard' + (selG ? " picked" : "") + (open ? " open" : "") + '">' +
-            '<div class="sim-mhead-wrap">' +
-              '<button type="button" class="sim-mhead" data-open-mat="' + esc(m.clave) + '" aria-expanded="' + open + '">' +
-                '<div class="sim-mhead-l">' +
-                  '<div class="sim-mhead-row"><strong>' + esc(m.nombre) + '</strong><span class="sim-meta-inline">' + esc(m.clave) + " · " + m.creditos + " cr.</span></div>" +
-                  (selG
-                    ? '<small class="sim-picked-sub">✓ ' + esc(selG.g) + " · " + esc(shortProf(selG.p)) + " · " + esc(resumenHorarioGrupo(selG)) + "</small>"
-                    : '<small class="sim-avail-sub">' + entry.grupos.length + (entry.grupos.length === 1 ? " grupo" : " grupos") + (entry.ev.grupos.length <= 2 ? ' · <span class="sim-scarcity-txt">pocos grupos</span>' : "") + "</small>") +
+          }).join("") : '<p class="muted" style="padding:18px;text-align:center">No hay grupos disponibles con los filtros actuales.</p>';
+
+          modalHtml =
+            '<div class="sim-modal-wrap" id="sim-modal" role="dialog" aria-modal="true" aria-labelledby="sim-modal-title">' +
+              '<div class="sim-modal-bg" data-close-modal="1"></div>' +
+              '<div class="sim-modal">' +
+                '<div class="sim-modal-head">' +
+                  '<div class="sim-modal-title-wrap">' +
+                    '<span class="sim-meta-inline">' + esc(mm.clave) + " · " + mm.creditos + " cr. · " + esc(plan.nombre) + "</span>" +
+                    '<h3 id="sim-modal-title">' + esc(mm.nombre) + "</h3>" +
+                  "</div>" +
+                  '<div class="sim-modal-head-actions">' +
+                    '<a class="btn btn-sm" href="materia.html?m=' + esc(mm.slug) + '&from=simulador">Ficha' + ICO.chevR + "</a>" +
+                    '<button type="button" class="ico-btn-ghost" data-close-modal="1" aria-label="Cerrar">' + ICO.close + "</button>" +
+                  "</div>" +
                 "</div>" +
-                '<span class="sim-chev" aria-hidden="true">' + ICO.chevD + "</span>" +
-              "</button>" +
-              '<a class="sim-mhead-info" href="materia.html?m=' + esc(m.slug) + '&from=simulador" title="Ficha de ' + esc(m.nombre) + '">' + ICO.info + "</a>" +
-            "</div>" +
-            gruposHtml +
-          "</div>"
-        );
-      }).join("") : '<div class="sim-empty-list"><p>Sin materias con estos filtros.</p></div>';
+                '<div class="sim-modal-body">' +
+                  '<div class="sim-glist">' + modalRows + "</div>" +
+                "</div>" +
+                '<div class="sim-modal-foot">' +
+                  '<span class="muted">' + (selGM ? "Seleccionado: " + esc(selGM.g) + " · " + esc(shortProf(selGM.p)) : mEntry.grupos.length + (mEntry.grupos.length === 1 ? " grupo" : " grupos")) + "</span>" +
+                  '<div class="sim-modal-foot-actions">' +
+                    (selGM ? '<button type="button" class="btn btn-sm btn-danger-soft" data-remove-mat="' + esc(mm.clave) + '">Quitar materia</button>' : "") +
+                    '<button type="button" class="btn btn-sm" data-close-modal="1">Cerrar</button>' +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+            "</div>";
+        }
+      }
 
       var autoPanelHtml = "";
       if (ui.autoOpen) {
@@ -1041,34 +1088,47 @@
         : "";
 
       var overCr = state.maxCreditos > 0 && met.creditos > state.maxCreditos;
+      var activeFiltersCount =
+        (ui.sem !== "all" ? 1 : 0) +
+        (ui.turno !== "all" ? 1 : 0) +
+        (ui.orden !== "rating" ? 1 : 0) +
+        (ui.ocultarEmpalmes ? 1 : 0);
+      var burgerIco = '<svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
       bodyHtml =
-        '<div class="sim-workspace">' +
-          '<section class="card sim-catalog">' +
+        '<div class="sim-workspace-stack">' +
+          '<section class="card sim-catalog-full">' +
             '<div class="sim-cat-head"><h3>Materias disponibles (' + disponibles.length + ')</h3><a class="sim-mini-link" href="mi-semestre.html?tab=avance">Editar avance</a></div>' +
-            '<div class="sim-filters">' +
-              '<input type="search" id="sim-q" class="sim-input" placeholder="Buscar materia, clave o maestro…" value="' + esc(ui.q) + '">' +
-              '<div class="sim-filter-row">' +
-                '<select id="sim-sem" aria-label="Semestre"><option value="all">Semestre</option>' +
-                  ctx.semestresConOferta.map(function (n) { return '<option value="' + esc(String(n)) + '"' + (ui.sem === String(n) ? " selected" : "") + ">" + esc(semLabel(n)) + "</option>"; }).join("") +
-                "</select>" +
-                '<select id="sim-turno" aria-label="Turno">' +
-                  '<option value="all"' + (ui.turno === "all" ? " selected" : "") + '>Turno</option>' +
-                  '<option value="manana"' + (ui.turno === "manana" ? " selected" : "") + '>Mañana</option>' +
-                  '<option value="tarde"' + (ui.turno === "tarde" ? " selected" : "") + '>Tarde</option>' +
-                  '<option value="noche"' + (ui.turno === "noche" ? " selected" : "") + '>Noche</option>' +
-                "</select>" +
-                '<select id="sim-orden" aria-label="Ordenar">' +
-                  '<option value="rating"' + (ui.orden === "rating" ? " selected" : "") + '>Mayor prom.</option>' +
-                  '<option value="temprano"' + (ui.orden === "temprano" ? " selected" : "") + '>Temprano</option>' +
-                  '<option value="tarde"' + (ui.orden === "tarde" ? " selected" : "") + '>Tarde</option>' +
-                "</select>" +
+            '<div class="sim-filters sim-filters-wide">' +
+              '<div class="sim-search-row">' +
+                '<input type="search" id="sim-q" class="sim-input" placeholder="Buscar materia, clave o maestro…" value="' + esc(ui.q) + '">' +
+                '<button type="button" class="btn btn-sm sim-mob-filter-btn' + (ui.filtersOpen || activeFiltersCount ? " on" : "") + '" data-act="toggle-filters" aria-expanded="' + (!!ui.filtersOpen) + '" aria-controls="sim-filters-drawer">' +
+                  burgerIco + "<span>Filtros</span>" + (activeFiltersCount ? '<small class="sim-fcount">' + activeFiltersCount + "</small>" : "") +
+                "</button>" +
               "</div>" +
-              '<label class="sim-check-inline"><input type="checkbox" id="sim-no-conflict"' + (ui.ocultarEmpalmes ? " checked" : "") + "><span>Ocultar grupos con empalme</span></label>" +
+              '<div id="sim-filters-drawer" class="sim-filters-drawer' + (ui.filtersOpen ? " is-open" : "") + '">' +
+                '<div class="sim-filter-row">' +
+                  '<select id="sim-sem" aria-label="Semestre"><option value="all">Semestre</option>' +
+                    ctx.semestresConOferta.map(function (n) { return '<option value="' + esc(String(n)) + '"' + (ui.sem === String(n) ? " selected" : "") + ">" + esc(semLabel(n)) + "</option>"; }).join("") +
+                  "</select>" +
+                  '<select id="sim-turno" aria-label="Turno">' +
+                    '<option value="all"' + (ui.turno === "all" ? " selected" : "") + '>Turno</option>' +
+                    '<option value="manana"' + (ui.turno === "manana" ? " selected" : "") + '>Mañana</option>' +
+                    '<option value="tarde"' + (ui.turno === "tarde" ? " selected" : "") + '>Tarde</option>' +
+                    '<option value="noche"' + (ui.turno === "noche" ? " selected" : "") + '>Noche</option>' +
+                  "</select>" +
+                  '<select id="sim-orden" aria-label="Ordenar">' +
+                    '<option value="rating"' + (ui.orden === "rating" ? " selected" : "") + '>Mayor prom.</option>' +
+                    '<option value="temprano"' + (ui.orden === "temprano" ? " selected" : "") + '>Temprano</option>' +
+                    '<option value="tarde"' + (ui.orden === "tarde" ? " selected" : "") + '>Tarde</option>' +
+                  "</select>" +
+                "</div>" +
+                '<label class="sim-check-inline"><input type="checkbox" id="sim-no-conflict"' + (ui.ocultarEmpalmes ? " checked" : "") + "><span>Ocultar grupos con empalme</span></label>" +
+              "</div>" +
             "</div>" +
-            '<div class="sim-cat-list">' + catHtml + "</div>" +
+            '<div class="sim-cat-grid">' + catHtml + "</div>" +
           "</section>" +
-          '<section class="sim-board">' +
+          '<section class="sim-board sim-board-full">' +
             '<div class="card sim-board-card">' +
               planPillsHtml +
               planToolsRow +
@@ -1079,7 +1139,8 @@
             "</div>" +
           "</section>" +
         "</div>" +
-        extrasCardHtml;
+        extrasCardHtml +
+        modalHtml;
     } else {
       var lista = globalData.lista;
       var segaListHtml = lista.map(function (p, idx) {
@@ -1148,6 +1209,8 @@
         bodyHtml +
       "</div>";
 
+    document.body.classList.toggle("sim-modal-open", state.tab === "armar" && !!ui.abierta);
+
     if (activeId === "sim-q") {
       var qEl = document.getElementById("sim-q");
       if (qEl) {
@@ -1159,6 +1222,12 @@
 
   /* ---------- Eventos ---------- */
   rootEl.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close-modal]")) {
+      ui.abierta = null;
+      render();
+      return;
+    }
+
     var renameBtn = e.target.closest("[data-rename-plan]");
     if (renameBtn) {
       e.stopPropagation();
@@ -1175,6 +1244,11 @@
     var btn = e.target.closest("button, [data-tab], [data-pick-plan]");
     if (!btn || btn.disabled) return;
 
+    if (btn.dataset.act === "toggle-filters") {
+      ui.filtersOpen = !ui.filtersOpen;
+      render();
+      return;
+    }
     if (btn.dataset.act === "toggle-auto") {
       ui.autoOpen = !ui.autoOpen;
       if (ui.autoOpen && !ui.autoResults && lastCtx) ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx);
@@ -1218,7 +1292,7 @@
     if (btn.dataset.act === "toggle-compact") { state.segaCompacto = !state.segaCompacto; guardarEstado(); render(); return; }
     if (btn.dataset.act === "print") { window.print(); return; }
     if (btn.dataset.act === "wa-sega" && lastGlobalData && lastCtx) { compartirSegaWhatsApp(lastGlobalData, lastCtx); return; }
-    if (btn.dataset.tab) { state.tab = btn.dataset.tab; guardarEstado(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (btn.dataset.tab) { state.tab = btn.dataset.tab; ui.abierta = null; guardarEstado(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (btn.dataset.pickPlan !== undefined) { state.planActivo = parseInt(btn.dataset.pickPlan, 10); guardarEstado(); render(); return; }
     if (btn.dataset.cloneFrom !== undefined) {
       var from = +btn.dataset.cloneFrom, to = +btn.dataset.cloneTo;
@@ -1237,7 +1311,7 @@
       mostrarToast(state.planes[cIdx].nombre + " vaciado.");
       return;
     }
-    if (btn.dataset.openMat) { ui.abierta = ui.abierta === btn.dataset.openMat ? null : btn.dataset.openMat; render(); return; }
+    if (btn.dataset.openMat) { ui.abierta = btn.dataset.openMat; render(); return; }
     if (btn.dataset.focusMat) { ui.abierta = btn.dataset.focusMat; render(); return; }
     if (btn.dataset.pickGrupo && lastCtx) {
       var parts = btn.dataset.pickGrupo.split("|");
@@ -1252,19 +1326,35 @@
         var emp = detectarEmpalmeConPlan(pl, mClave, grp, lastCtx);
         if (emp) { mostrarToast("Empalme con " + emp.conNombre + "."); return; }
         pl.seleccion[mClave] = gId;
+        ui.abierta = null;
         mostrarToast("Agregado " + mClave + " (" + gId + ").");
       }
       guardarEstado();
       render();
       return;
     }
-    if (btn.dataset.removeMat) { delete state.planes[state.planActivo].seleccion[btn.dataset.removeMat]; guardarEstado(); render(); return; }
+    if (btn.dataset.removeMat) {
+      var rmClave = btn.dataset.removeMat;
+      delete state.planes[state.planActivo].seleccion[rmClave];
+      if (ui.abierta === rmClave) ui.abierta = null;
+      guardarEstado();
+      mostrarToast("Materia quitada de " + state.planes[state.planActivo].nombre + ".");
+      render();
+      return;
+    }
     if (btn.dataset.exportIcs !== undefined && lastCtx) { exportarICS(+btn.dataset.exportIcs, lastCtx); return; }
     if (btn.dataset.waPlan !== undefined && lastCtx) { compartirPlanWhatsApp(+btn.dataset.waPlan, lastCtx); return; }
     if (btn.dataset.copy) {
       var txt = btn.dataset.copy;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { mostrarToast("Copiado: " + txt); });
       else mostrarToast("Clave: " + txt);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ui.abierta) {
+      ui.abierta = null;
+      render();
     }
   });
 

@@ -1479,7 +1479,7 @@ body.menu-open{overflow:hidden}
 @page{size:letter portrait;margin:12mm 12mm 14mm 12mm}
 @media print{
   html,body{background:#fff !important;color:#171B2D !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
-  .side,.mob-bar,.top,.sim-top-bar,.sim-bank-wrap,.sim-export-card,.sim-comp-sec,.sim-prio-side,.sim-cycle-r,.sim-extras-card,.sim-toast,#site-footer,.no-print-ms-chrome,.no-print-sim-chrome,.no-print-cal-chrome,.prog-nav,.hbtns,.filters,.chips,.btn,.ico-btn-ghost{display:none !important}
+  .side,.mob-bar,.top,.sim-top-bar,.sim-bank-wrap,.sim-export-card,.sim-comp-sec,.sim-prio-side,.sim-cycle-r,.sim-extras-card,.sim-toast,.sim-modal-wrap,#site-footer,.no-print-ms-chrome,.no-print-sim-chrome,.no-print-cal-chrome,.prog-nav,.hbtns,.filters,.chips,.btn,.ico-btn-ghost{display:none !important}
   .app,.main{display:block !important;margin:0 !important;padding:0 !important;width:100% !important;max-width:none !important}
   .content{padding:0 !important;margin:0 !important;max-width:none !important;opacity:1 !important;transform:none !important}
   .card{box-shadow:none !important;border:1px solid #d5dae8 !important;background:#fff !important;color:#171B2D !important}
@@ -2277,4 +2277,223 @@ html,body{overflow-x:clip}
   .dv{grid-template-columns:1fr}
   .sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ms-header-bar .sim-tab{font-size:.71rem;padding:7px 4px}
+}
+
+/* =====================================================================
+   Mi Semestre unificado, Simulador full-width con modal y filtros móvil
+   ===================================================================== */
+.ms-prog-card{justify-content:space-between;gap:16px}
+.ms-prog-card .sim-kpi{padding:9px 8px}
+.ms-prog-card .sim-kpi small{font-size:.64rem;letter-spacing:.03em}
+.ms-prog-top{display:flex;flex-direction:column;gap:12px}
+.ms-prog-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:14px;border-top:1px solid var(--line);margin-top:auto;
+}
+.ms-prog-career{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}
+.ms-prog-career small{
+  font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);
+}
+.ms-prog-career strong{font-size:.94rem;line-height:1.3;color:var(--text)}
+.ms-prog-career .muted{font-size:.8rem}
+.ms-cfg-btn{flex:none}
+.ms-edit-bar{gap:12px}
+.ms-edit-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Simulador apilado a pantalla completa */
+.sim-workspace-stack{display:flex;flex-direction:column;gap:16px}
+.sim-catalog-full{display:flex;flex-direction:column;gap:14px;padding:18px !important}
+.sim-board-full{width:100%}
+
+.sim-filters.sim-filters-wide{
+  display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 10px;
+}
+.sim-search-row{display:flex;align-items:center;gap:8px;flex:1 1 240px;max-width:360px;min-width:0}
+.sim-mob-filter-btn{display:none;flex:none;white-space:nowrap;gap:6px}
+.sim-mob-filter-btn.on{border-color:var(--sel-bd);background:var(--sel-bg);color:var(--sel-fg)}
+.sim-fcount{
+  display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
+  border-radius:999px;background:var(--sel-bg-solid);color:var(--sel-fg-solid);font-size:.7rem;font-weight:800;
+}
+.sim-filters-drawer{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 10px;flex:1 1 auto}
+.sim-filters-wide .sim-filter-row{display:flex;flex-wrap:wrap;gap:6px}
+.sim-filters-wide .sim-filter-row select{width:auto;min-width:112px;padding:7px 10px;font-size:.82rem}
+
+.sim-cat-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:10px;
+}
+.sim-mtile{
+  position:relative;display:flex;align-items:stretch;
+  border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;
+  transition:border-color .15s,background-color .15s,transform .12s;
+}
+.sim-mtile:hover{border-color:var(--sel-bd);background:var(--sel-bg);transform:translateY(-1px)}
+.sim-mtile.picked{
+  border-color:color-mix(in srgb,var(--ok) 48%,var(--line));
+  background:color-mix(in srgb,var(--okbg) 35%,var(--bg));
+}
+.sim-mtile-btn{
+  flex:1;min-width:0;text-align:left;background:none;border:0;
+  padding:12px 14px;display:flex;flex-direction:column;gap:5px;
+}
+.sim-mtile.picked .sim-mtile-btn{padding-right:42px}
+.sim-mtile-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.sim-mtile-cnt{font-size:.72rem;font-weight:700;color:var(--text3);white-space:nowrap}
+.sim-mtile-name{font-size:.9rem;line-height:1.3;color:var(--text)}
+.sim-mtile-rm{
+  position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:8px;border:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--text2);background:transparent;transition:background-color .15s,color .15s,border-color .15s;
+}
+.sim-mtile-rm:hover{background:var(--sim-danger-bg);border-color:color-mix(in srgb,var(--sim-danger) 40%,transparent);color:var(--sim-danger)}
+.sim-mtile-rm .lx-ico{width:15px;height:15px}
+.sim-modal-foot-actions{display:flex;align-items:center;gap:8px;flex:none}
+
+/* =====================================================================
+   Estados seleccionados / activos neutros (blanco/gris WCAG AA/AAA)
+   ===================================================================== */
+:root{
+  --sel-bg:#E8EBF3;
+  --sel-bg-solid:#171B2D;
+  --sel-fg:#111524;
+  --sel-fg-solid:#FFFFFF;
+  --sel-bd:#B4BCCF;
+}
+:root[data-theme="dark"]{
+  --sel-bg:#222A3F;
+  --sel-bg-solid:#F2F4F9;
+  --sel-fg:#FFFFFF;
+  --sel-fg-solid:#0C1120;
+  --sel-bd:#525D7A;
+}
+
+.nav a.on,.tree a.on{
+  background:var(--sel-bg) !important;
+  color:var(--sel-fg) !important;
+}
+.nav a.on::before{background:var(--sel-fg) !important}
+
+.sim-tab.on{
+  background:var(--sel-bg-solid) !important;
+  border-color:var(--sel-bg-solid) !important;
+  color:var(--sel-fg-solid) !important;
+}
+.sim-tab.on small{opacity:.82}
+
+.sim-ppill.on{
+  background:var(--sel-bg-solid) !important;
+  border-color:var(--sel-bg-solid) !important;
+  color:var(--sel-fg-solid) !important;
+}
+.sim-ppill.on small{
+  background:color-mix(in srgb,var(--sel-fg-solid) 16%,transparent) !important;
+  color:var(--sel-fg-solid) !important;
+}
+.sim-ppill:hover{border-color:var(--sel-bd);color:var(--text)}
+
+.chip[aria-pressed="true"],.sim-app .chip.on{
+  background:var(--sel-bg-solid) !important;
+  border-color:var(--sel-bg-solid) !important;
+  color:var(--sel-fg-solid) !important;
+}
+.chip:hover{border-color:var(--sel-bd)}
+
+.tab[aria-selected="true"]{
+  color:var(--sel-fg) !important;
+  border-top-color:var(--sel-fg) !important;
+  background:var(--sel-bg) !important;
+}
+
+#pal-list li.on{background:var(--sel-bg) !important}
+#pal-list li.on strong{color:var(--sel-fg) !important}
+
+.cg-cell.is-today{box-shadow:inset 0 0 0 2px var(--sel-bd)}
+.cg-cell.is-selected{
+  background:var(--sel-bg) !important;
+  box-shadow:inset 0 0 0 2px var(--sel-fg) !important;
+}
+.cg-today-tag{background:var(--sel-bg-solid);color:var(--sel-fg-solid)}
+
+.ser-node.is-selected{
+  opacity:1;border-color:var(--sel-fg) !important;background:var(--sel-bg) !important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--sel-fg) 22%,transparent) !important;
+}
+.ser-dot.sel{background:var(--sel-bg-solid);border-color:var(--sel-bg-solid)}
+
+.home-today-list li.is-now{
+  border-color:var(--sel-bd) !important;
+  background:var(--sel-bg) !important;
+}
+.cr.is-selected{
+  border-color:var(--sel-bd) !important;
+  background:var(--sel-bg) !important;
+  box-shadow:none !important;
+}
+.sim-slot.active,.sim-comp-card.active{
+  background:var(--sel-bg) !important;
+  border-color:var(--sel-bd) !important;
+}
+.sim-slot.active .sim-slot-dot{background:var(--sel-fg)}
+.sim-input:focus,.cr-select:focus,.search:focus-within,.btn:hover,.sbtn:hover,.theme-btn:hover{
+  border-color:var(--sel-bd);
+}
+:focus-visible{outline:2px solid var(--sel-fg);outline-offset:2px}
+
+/* Modal de grupos en Simulador */
+body.sim-modal-open{overflow:hidden}
+.sim-modal-wrap{
+  position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;
+}
+.sim-modal-bg{
+  position:fixed;inset:0;background:rgba(10,14,26,.54);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.sim-modal{
+  position:relative;z-index:1;width:min(640px,100%);max-height:min(84dvh,680px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 24px 64px rgba(10,14,26,.28);
+  display:flex;flex-direction:column;overflow:hidden;animation:rise .16s ease-out;
+}
+.sim-modal-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-bottom:1px solid var(--line);
+}
+.sim-modal-title-wrap{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.sim-modal-title-wrap h3{font-size:1.06rem;line-height:1.25;color:var(--text);margin:0}
+.sim-modal-head-actions{display:flex;align-items:center;gap:6px;flex:none}
+.sim-modal-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sim-modal-body .sim-glist{border-top:0}
+.sim-modal-body .sim-grow{padding:12px 18px;gap:12px}
+.sim-modal-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 18px;border-top:1px solid var(--line);background:var(--bg);font-size:.82rem;
+}
+
+@media (max-width:860px){
+  .ms-prog-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .ms-cfg-btn{justify-content:center}
+  .ms-edit-top{width:100%}
+  .ms-edit-top .ms-steps-2{
+    flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  }
+  .ms-edit-top .sim-tab{justify-content:center;padding:7px 8px;font-size:.78rem}
+
+  .sim-catalog-full{padding:14px !important}
+  .sim-mob-filter-btn{display:inline-flex}
+  .sim-filters.sim-filters-wide{flex-direction:column;align-items:stretch;gap:8px}
+  .sim-search-row{flex:none;width:100%;max-width:none}
+  .sim-filters-drawer{
+    display:none;flex-direction:column;align-items:stretch;gap:10px;
+    padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+  }
+  .sim-filters-drawer.is-open{display:flex;animation:drop .16s ease-out}
+  .sim-filters-wide .sim-filter-row{display:grid;grid-template-columns:1fr;gap:8px}
+  .sim-filters-wide .sim-filter-row select{width:100%;min-width:0;padding:8px 10px;font-size:.86rem}
+  .sim-cat-grid{grid-template-columns:1fr}
+
+  .sim-modal-wrap{padding:10px;align-items:end}
+  .sim-modal{max-height:86dvh;border-radius:16px}
+  .sim-modal-head{padding:14px}
+  .sim-modal-body .sim-grow{padding:11px 14px}
+  .sim-modal-foot{padding:10px 14px}
 }
