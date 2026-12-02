@@ -79,7 +79,10 @@
     autoGoal: "huecos",
     autoTarget: 6,
     autoKeepCurrent: true,
-    autoResults: null
+    autoResults: null,
+    autoBusy: false,
+    autoRunCount: 0,
+    autoTimer: null
   };
 
   var getCareerCtx = function () {
@@ -378,7 +381,7 @@
     var bt = function (idx, pickedCount, crSum) {
       nodes++;
       if (nodes > MAX_NODES) return;
-      if (pickedCount === targetN || idx >= pool.length) {
+      if (pickedCount >= targetN || idx >= pool.length) {
         if (pickedCount > baseClaves.length || (pickedCount === baseClaves.length && pickedCount > 0)) recordSolution();
         return;
       }
@@ -783,10 +786,24 @@
     var ctx = getCareerCtx();
     lastCtx = ctx;
 
+    var noticeCardHtml = O.esReferencia
+      ? '<section class="sim-notice-card" role="note" aria-label="Aviso sobre periodo de horarios">' +
+          '<div class="sim-notice-main">' +
+            '<span class="sim-notice-badge">Aviso</span>' +
+            '<div class="sim-notice-text">' +
+              '<strong>Horarios de referencia: ' + esc(O.periodo) + '</strong>' +
+              '<p>El simulador está usando los horarios de <strong>' + esc(O.periodo) + '</strong> y todavía <strong>no está actualizado a ' + esc(O.siguientePeriodo || "Enero–Junio 2027") + '</strong>. Úsalo como referencia mientras se publica la oferta nueva.</p>' +
+            "</div>" +
+          "</div>" +
+          (O.fuentePdf ? '<a class="btn btn-sm sim-notice-link" href="' + esc(O.fuentePdf) + '" target="_blank" rel="noopener noreferrer">PDF ' + esc(O.periodo) + ICO.ext + "</a>" : "") +
+        "</section>"
+      : "";
+
     /* GATE: Si el alumno NO ha metido nada en Mi Semestre, debe hacerlo primero ahí */
     if (!S.hasMiSemestreData(state)) {
       rootEl.innerHTML =
         '<div class="sim-app">' +
+          noticeCardHtml +
           '<section class="card cr-empty sim-gate">' +
             "<h2>Configura primero Mi Semestre</h2>" +
             "<p>Registra tu carrera y tus materias aprobadas en <strong>Mi Semestre</strong> para desbloquear tu oferta.</p>" +
@@ -907,7 +924,7 @@
           "</div>" +
           '<div class="sim-board-actions">' +
             renderTopeSelect("sim-max-cr-2") +
-            '<button type="button" class="btn btn-sm" data-act="toggle-auto" title="Auto-armar horario">' + ICO.spark + " Auto</button>" +
+            '<button type="button" class="btn btn-sm sim-auto-btn' + (ui.autoOpen ? " on" : "") + '" data-act="toggle-auto" aria-pressed="' + (!!ui.autoOpen) + '" title="Auto-armar horario">' + ICO.spark + " Auto</button>" +
             '<button type="button" class="ico-btn-ghost" data-act="print"' + (!met.items.length ? " disabled" : "") + ' title="Imprimir / Guardar PDF" aria-label="Imprimir horario">' + ICO.print + "</button>" +
             '<button type="button" class="ico-btn-ghost" data-export-ics="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + ' title="Exportar a calendario (.ics)" aria-label="Exportar a calendario">' + ICO.download + "</button>" +
             '<button type="button" class="ico-btn-ghost" data-wa-plan="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + ' title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + ICO.share + "</button>" +
@@ -1022,10 +1039,23 @@
 
       var autoPanelHtml = "";
       if (ui.autoOpen) {
+        var autoStatusHtml = "";
+        if (ui.autoBusy) {
+          autoStatusHtml = '<span class="sim-auto-status is-busy">Generando…</span>';
+        } else if (ui.autoResults) {
+          autoStatusHtml = '<span class="sim-auto-status">' +
+            (ui.autoResults.length ? ui.autoResults.length + (ui.autoResults.length === 1 ? " opción lista" : " opciones listas") : "Sin resultados") +
+          "</span>";
+        }
+        var keepFullNote = (!ui.autoBusy && ui.autoKeepCurrent && met.materias >= ui.autoTarget)
+          ? '<p class="sim-auto-note">Ya tienes ' + met.materias + ' materias elegidas en ' + esc(plan.nombre) + '. Desmarca <strong>Respetar elegidas</strong> o sube el número de materias para generar combinaciones nuevas.</p>'
+          : "";
         var resHtml = "";
-        if (ui.autoResults) {
+        if (ui.autoBusy) {
+          resHtml = '<p class="sim-auto-note">Buscando las mejores combinaciones sin empalmes…</p>';
+        } else if (ui.autoResults) {
           resHtml = ui.autoResults.length
-            ? '<div class="sim-auto-results">' + ui.autoResults.map(function (sol, idx) {
+            ? '<div class="sim-auto-results is-fresh" data-run="' + ui.autoRunCount + '">' + ui.autoResults.map(function (sol, idx) {
                 var m = sol.met;
                 return (
                   '<div class="sim-auto-card">' +
@@ -1043,8 +1073,8 @@
             : '<p class="muted">No se encontraron combinaciones válidas con este criterio y tope de créditos.</p>';
         }
         autoPanelHtml =
-          '<div class="sim-auto-panel">' +
-            '<div class="sim-auto-head"><h3>' + ICO.spark + ' Auto-armador</h3><button type="button" class="ico-btn-ghost" data-act="toggle-auto" aria-label="Cerrar">' + ICO.close + "</button></div>" +
+          '<div class="sim-auto-panel" id="sim-auto-panel">' +
+            '<div class="sim-auto-head"><div class="sim-auto-head-l"><h3>' + ICO.spark + ' Auto-armador</h3>' + autoStatusHtml + '</div><button type="button" class="ico-btn-ghost" data-act="toggle-auto" aria-label="Cerrar">' + ICO.close + "</button></div>" +
             '<div class="sim-auto-controls">' +
               '<label class="sim-sel-field"><span>Priorizar:</span><select id="sim-auto-goal">' +
                 '<option value="huecos"' + (ui.autoGoal === "huecos" ? " selected" : "") + '>Menos huecos</option>' +
@@ -1056,8 +1086,11 @@
                 [4, 5, 6, 7].map(function (n) { return '<option value="' + n + '"' + (ui.autoTarget === n ? " selected" : "") + ">" + n + " materias</option>"; }).join("") +
               "</select></label>" +
               '<label class="sim-check-inline"><input type="checkbox" id="sim-auto-keep"' + (ui.autoKeepCurrent ? " checked" : "") + "><span>Respetar elegidas</span></label>" +
-              '<button type="button" class="btn btn-primary btn-sm" data-act="run-auto">' + ICO.spark + " Generar</button>" +
+              '<button type="button" class="btn btn-primary btn-sm" data-act="run-auto"' + (ui.autoBusy ? " disabled" : "") + ">" +
+                (ui.autoBusy ? '<span class="sim-auto-spin" aria-hidden="true"></span> Generando…' : ICO.spark + " Generar") +
+              "</button>" +
             "</div>" +
+            keepFullNote +
             resHtml +
           "</div>";
       }
@@ -1205,6 +1238,7 @@
     rootEl.innerHTML =
       renderPrintSheets(ctx, metricasTodos, globalData) +
       '<div class="sim-app no-print-sim-chrome">' +
+        noticeCardHtml +
         headerBar +
         bodyHtml +
       "</div>";
@@ -1218,6 +1252,26 @@
         if (selPos !== null && qEl.setSelectionRange) qEl.setSelectionRange(selPos, selPos);
       }
     }
+  };
+
+  var dispararAutoArmador = function (withToast, scrollPanel) {
+    if (!lastCtx) return;
+    clearTimeout(ui.autoTimer);
+    ui.autoBusy = true;
+    render();
+    if (scrollPanel) {
+      var panelEl = document.getElementById("sim-auto-panel");
+      if (panelEl && panelEl.scrollIntoView) panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    ui.autoTimer = setTimeout(function () {
+      ui.autoBusy = false;
+      ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx);
+      ui.autoRunCount++;
+      render();
+      if (withToast) {
+        mostrarToast(ui.autoResults.length ? ui.autoResults.length + " combinaciones generadas." : "Sin combinaciones con esos filtros.");
+      }
+    }, 220);
   };
 
   /* ---------- Eventos ---------- */
@@ -1251,14 +1305,17 @@
     }
     if (btn.dataset.act === "toggle-auto") {
       ui.autoOpen = !ui.autoOpen;
-      if (ui.autoOpen && !ui.autoResults && lastCtx) ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx);
-      render();
+      if (ui.autoOpen && lastCtx) {
+        dispararAutoArmador(false, true);
+      } else {
+        clearTimeout(ui.autoTimer);
+        ui.autoBusy = false;
+        render();
+      }
       return;
     }
     if (btn.dataset.act === "run-auto" && lastCtx) {
-      ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx);
-      render();
-      mostrarToast(ui.autoResults.length ? ui.autoResults.length + " combinaciones generadas." : "Sin combinaciones con esos filtros.");
+      dispararAutoArmador(true, false);
       return;
     }
     if (btn.dataset.applyAuto) {
@@ -1372,9 +1429,9 @@
     else if (t.id === "sim-turno") { ui.turno = t.value; render(); }
     else if (t.id === "sim-orden") { ui.orden = t.value; render(); }
     else if (t.id === "sim-no-conflict") { ui.ocultarEmpalmes = !!t.checked; render(); }
-    else if (t.id === "sim-auto-goal" && lastCtx) { ui.autoGoal = t.value; ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx); render(); }
-    else if (t.id === "sim-auto-target" && lastCtx) { ui.autoTarget = parseInt(t.value, 10) || 6; ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx); render(); }
-    else if (t.id === "sim-auto-keep" && lastCtx) { ui.autoKeepCurrent = !!t.checked; ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx); render(); }
+    else if (t.id === "sim-auto-goal" && lastCtx) { ui.autoGoal = t.value; dispararAutoArmador(false, false); }
+    else if (t.id === "sim-auto-target" && lastCtx) { ui.autoTarget = parseInt(t.value, 10) || 6; dispararAutoArmador(false, false); }
+    else if (t.id === "sim-auto-keep" && lastCtx) { ui.autoKeepCurrent = !!t.checked; dispararAutoArmador(false, false); }
   });
 
   S.subscribe(render);

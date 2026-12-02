@@ -250,9 +250,11 @@
     if (!sum.items.length) {
       return (
         '<section class="card cr-empty ms-setup-card">' +
-          "<h2>Configura tu semestre</h2>" +
-          "<p>Elige tu carrera y agrega las materias que cursas este ciclo.</p>" +
-          '<div class="ms-career-pick" style="width:100%;max-width:460px;margin:4px 0">' +
+          '<div class="ms-setup-head">' +
+            "<h2>Configura tu semestre</h2>" +
+            "<p>Elige tu carrera y agrega las materias que cursas en este ciclo para ver tu horario semanal.</p>" +
+          "</div>" +
+          '<div class="ms-career-pick ms-setup-career">' +
             '<label for="ms-career-sel">Carrera</label>' +
             '<select id="ms-career-sel" class="cr-select" aria-label="Seleccionar mi carrera">' +
               D.carreras.map(function (c) {
@@ -260,12 +262,25 @@
               }).join("") +
             "</select>" +
           "</div>" +
-          (nAprob > 0
-            ? '<p class="muted" style="font-size:.84rem">Aprobadas registradas: <strong>' + nAprob + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pctAprob + "%)</strong></p>"
-            : "") +
+          '<div class="ms-setup-status">' +
+            '<div class="ms-status-item' + (nAprob > 0 ? " is-done" : "") + '">' +
+              '<div class="ms-status-copy">' +
+                '<small>1 · Materias ya aprobadas (semestres anteriores)</small>' +
+                '<strong>' + (nAprob > 0 ? nAprob + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pctAprob + "%)" : "Sin materias aprobadas registradas") + "</strong>" +
+              "</div>" +
+              '<span class="tag ' + (nAprob > 0 ? "ok" : "mute") + '">' + (nAprob > 0 ? "Registradas" : "Pendiente") + "</span>" +
+            "</div>" +
+            '<div class="ms-status-item is-pending">' +
+              '<div class="ms-status-copy">' +
+                '<small>2 · Materias en curso (semestre actual)</small>' +
+                '<strong>0 materias agregadas</strong>' +
+              "</div>" +
+              '<span class="tag mute">Falta agregar</span>' +
+            "</div>" +
+          "</div>" +
           '<div class="row">' +
-            '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Agregar materias en curso</button>" +
-            '<button type="button" class="btn btn-sm" data-ms-tab="avance">Materias aprobadas' + (nAprob ? " (" + nAprob + ")" : "") + ICO.chevR + "</button>" +
+            '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Agregar materias de este semestre</button>" +
+            '<button type="button" class="btn btn-sm" data-ms-tab="avance">' + (nAprob ? "Editar ya aprobadas (" + nAprob + ")" : "Marcar ya aprobadas") + ICO.chevR + "</button>" +
           "</div>" +
         "</section>"
       );
@@ -334,32 +349,30 @@
     }).join("");
 
     return (
-      '<div class="ms-top-grid">' +
-        '<section class="card ms-today-card">' +
-          '<div class="sec-title" style="margin:0"><h2>' + esc(diaLabel) + "</h2></div>" +
-          todayHtml +
-        "</section>" +
-        '<section class="card ms-prog-card">' +
-          '<div class="ms-prog-top">' +
-            '<div class="sec-title" style="margin:0"><h2>Avance de créditos</h2><span class="tag ok">' + esc(career.siglas || career.corto) + "</span></div>" +
-            '<div class="ms-bar-track"><div class="ms-bar-fill" style="width:' + pctConSem + '%"></div></div>' +
-            '<div class="sim-kpis">' +
-              '<div class="sim-kpi"><small>Acreditados</small><strong>' + crAprob + " cr.</strong></div>" +
-              '<div class="sim-kpi"><small>Este semestre</small><strong>+' + crCursando + " cr.</strong></div>" +
-              '<div class="sim-kpi"><small>Al aprobar</small><strong>' + pctConSem + "%</strong></div>" +
-              '<div class="sim-kpi"><small>Plan total</small><strong>' + totalCrPlan + " cr.</strong></div>" +
-            "</div>" +
+      '<section class="card ms-prog-card">' +
+        '<div class="ms-prog-top">' +
+          '<div class="sec-title" style="margin:0"><h2>Avance de créditos</h2><span class="tag ok">' + esc(career.siglas || career.corto) + "</span></div>" +
+          '<div class="ms-bar-track"><div class="ms-bar-fill" style="width:' + pctConSem + '%"></div></div>' +
+          '<div class="sim-kpis">' +
+            '<div class="sim-kpi"><small>Acreditados</small><strong>' + crAprob + " cr.</strong></div>" +
+            '<div class="sim-kpi"><small>Este semestre</small><strong>+' + crCursando + " cr.</strong></div>" +
+            '<div class="sim-kpi"><small>Al aprobar</small><strong>' + pctConSem + "%</strong></div>" +
+            '<div class="sim-kpi"><small>Plan total</small><strong>' + totalCrPlan + " cr.</strong></div>" +
           "</div>" +
-          '<div class="ms-prog-foot">' +
-            '<div class="ms-prog-career">' +
-              '<small>Mi carrera</small>' +
-              '<strong>' + esc(career.nombre) + "</strong>" +
-              '<span class="muted">' + esc(st.miSemestrePeriodoLabel || O.periodo) + " · " + sum.items.length + " en curso · " + nAprob + " aprobadas (" + pctAprob + "%)</span>" +
-            "</div>" +
-            '<button type="button" class="btn btn-sm ms-cfg-btn" data-ms-tab="inscribir">' + ICO.edit + "Editar datos</button>" +
+        "</div>" +
+        '<div class="ms-prog-foot">' +
+          '<div class="ms-prog-career">' +
+            '<small>Mi carrera</small>' +
+            '<strong>' + esc(career.nombre) + "</strong>" +
+            '<span class="muted">' + esc(st.miSemestrePeriodoLabel || O.periodo) + " · " + sum.items.length + " en curso · " + nAprob + " aprobadas (" + pctAprob + "%)</span>" +
           "</div>" +
-        "</section>" +
-      "</div>" +
+          '<button type="button" class="btn btn-sm ms-cfg-btn" data-ms-tab="inscribir">' + ICO.edit + "Editar datos</button>" +
+        "</div>" +
+      "</section>" +
+      '<section class="card ms-today-card">' +
+        '<div class="sec-title" style="margin:0"><h2>' + esc(diaLabel) + "</h2></div>" +
+        todayHtml +
+      "</section>" +
       '<section class="card">' +
         '<div class="sec-title">' +
           '<h2>Horario semanal</h2>' +
@@ -456,12 +469,24 @@
       );
     }).join("") : '<p class="empty">No hay materias pendientes con esos filtros.</p>';
 
+    var addedStripHtml = sum.items.length
+      ? '<div class="ms-added-strip">' +
+          '<span class="ms-added-label">Ya agregadas este semestre (' + sum.items.length + '):</span>' +
+          '<div class="ms-added-chips">' +
+            sum.items.map(function (it) {
+              return '<span class="ms-added-chip"><span>' + esc(it.materia.nombre) + ' <em>(' + esc(it.grupo.g) + ')</em></span><button type="button" class="ms-added-rm" data-ms-remove="' + esc(it.clave) + '" title="Quitar ' + esc(it.materia.nombre) + '" aria-label="Quitar ' + esc(it.materia.nombre) + '">' + ICO.close + "</button></span>";
+            }).join("") +
+          "</div>" +
+        "</div>"
+      : '<p class="ms-inscribir-hint muted">Aún no has agregado materias para este semestre. Abre una materia y elige tu grupo.</p>';
+
     return (
       '<section class="card">' +
         '<div class="sec-title">' +
-          '<div><h2>Materias en curso</h2><p class="muted" style="font-size:.84rem">' + esc(career.nombre) + " · " + sum.items.length + " seleccionadas</p></div>" +
+          '<div><h2>Materias en curso (semestre actual)</h2><p class="muted" style="font-size:.84rem">' + esc(career.nombre) + " · Solo las materias que cursas ahorita (las ya aprobadas van en la pestaña «Ya aprobadas»)</p></div>" +
           '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="horario">Listo (' + sum.items.length + ")" + ICO.chevR + "</button>" +
         "</div>" +
+        addedStripHtml +
         '<div class="sim-filters" style="margin-bottom:14px">' +
           '<div class="sim-filter-row ms-filter-row">' +
             '<input type="search" id="ms-q" class="sim-input" placeholder="Buscar materia, clave o docente…" value="' + esc(ui.q) + '" aria-label="Buscar materia">' +
@@ -524,8 +549,8 @@
     return (
       '<section class="card sim-avance-bar">' +
         '<div class="sim-av-head">' +
-          '<div><h2>Materias aprobadas · ' + esc(career.corto || career.nombre) + "</h2>" +
-          '<p class="ed-sub"><strong>' + nAprob + "/" + matsC.length + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pct + "%)</strong></p></div>" +
+          '<div><h2>Materias ya aprobadas · ' + esc(career.corto || career.nombre) + "</h2>" +
+          '<p class="ed-sub">Semestres anteriores ya acreditados · <strong>' + nAprob + "/" + matsC.length + " materias · " + crAprob + "/" + totalCrPlan + " cr. (" + pct + "%)</strong></p></div>" +
           '<div class="sim-av-cta">' +
             '<button type="button" class="btn btn-primary btn-sm" data-ms-tab="horario">Listo' + ICO.chevR + "</button>" +
           "</div>" +
@@ -562,8 +587,8 @@
           '<div class="ms-edit-top">' +
             '<button type="button" class="btn btn-sm" data-ms-tab="horario">' + ICO.chevL + "Volver</button>" +
             '<div class="sim-steps ms-steps-2" role="tablist" aria-label="Configurar Mi semestre">' +
-              '<button type="button" role="tab" class="sim-tab' + (ui.tab === "inscribir" ? " on" : "") + '" aria-selected="' + (ui.tab === "inscribir") + '" data-ms-tab="inscribir"><span>En curso</span><small>' + sum.items.length + "</small></button>" +
-              '<button type="button" role="tab" class="sim-tab' + (ui.tab === "avance" ? " on" : "") + '" aria-selected="' + (ui.tab === "avance") + '" data-ms-tab="avance"><span>Aprobadas</span><small>' + nAprob + "</small></button>" +
+              '<button type="button" role="tab" class="sim-tab' + (ui.tab === "inscribir" ? " on" : "") + '" aria-selected="' + (ui.tab === "inscribir") + '" data-ms-tab="inscribir"><span>En curso (actual)</span><small>' + sum.items.length + "</small></button>" +
+              '<button type="button" role="tab" class="sim-tab' + (ui.tab === "avance" ? " on" : "") + '" aria-selected="' + (ui.tab === "avance") + '" data-ms-tab="avance"><span>Ya aprobadas</span><small>' + nAprob + "</small></button>" +
             "</div>" +
           "</div>" +
           '<div class="ms-career-pick">' +
