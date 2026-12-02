@@ -1084,8 +1084,6 @@
       var lista = globalData.lista;
       var segaListHtml = lista.map(function (p, idx) {
         var g = p.principal.grupo;
-        var doneKey = "global|" + p.clave;
-        var done = !!state.segaHechas[doneKey];
         var planesTags = p.apariciones.length > 1
           ? '<div class="sim-plan-tags">' + p.apariciones.map(function (a) { return '<span class="sim-plan-tag">' + esc(a.planNombre) + ": " + esc(a.grupo.g) + "</span>"; }).join("") + "</div>"
           : "";
@@ -1104,7 +1102,7 @@
           respaldoHtml = '<div class="sim-backup-row"><div class="sim-backup"><strong>Sin alternativa libre de empalmes:</strong> asegúrala primero en SEGA.</div></div>';
         }
         return (
-          '<article class="sim-prio-card ' + p.nivel + (done ? " done" : "") + '">' +
+          '<article class="sim-prio-card ' + p.nivel + '">' +
             '<div class="sim-prio-rank"><span class="sim-rank-num">' + (idx + 1) + '°</span><span class="sim-rank-score">' + p.score + ' pts</span><span class="sim-rank-lbl ' + p.nivel + '">' + esc(p.nivelLabel) + "</span></div>" +
             '<div class="sim-prio-main">' +
               '<div class="sim-prio-head"><h3>' + esc(p.materia.nombre) + '</h3><span class="sim-gcode nowrap">' + esc(p.clave) + " · " + esc(g.g) + "</span>" + ratingTag(g) + "</div>" +
@@ -1117,7 +1115,6 @@
             "</div>" +
             '<div class="sim-prio-side">' +
               '<button type="button" class="btn btn-primary btn-sm" data-copy="' + esc(g.g) + '">' + ICO.copy + esc(g.g) + "</button>" +
-              '<label class="sim-done-chk"><input type="checkbox" data-sega-done="' + esc(doneKey) + '"' + (done ? " checked" : "") + "><span>Inscrita</span></label>" +
             "</div>" +
           "</article>"
         );
@@ -1288,12 +1285,6 @@
     else if (t.id === "sim-auto-goal" && lastCtx) { ui.autoGoal = t.value; ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx); render(); }
     else if (t.id === "sim-auto-target" && lastCtx) { ui.autoTarget = parseInt(t.value, 10) || 6; ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx); render(); }
     else if (t.id === "sim-auto-keep" && lastCtx) { ui.autoKeepCurrent = !!t.checked; ui.autoResults = ejecutarAutoArmador(lastEvalMap, lastCtx); render(); }
-    else if (t.dataset && t.dataset.segaDone) {
-      if (t.checked) state.segaHechas[t.dataset.segaDone] = true;
-      else delete state.segaHechas[t.dataset.segaDone];
-      guardarEstado();
-      render();
-    }
   });
 
   S.subscribe(render);
