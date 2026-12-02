@@ -817,40 +817,31 @@
     var globalData = calcularPrioridadGlobal(ctx);
     lastGlobalData = globalData;
 
-    /* Banner superior sincronizado con Mi Semestre */
-    var syncBar =
-      '<div class="sim-cycle' + (O.esReferencia ? " is-ref" : "") + '">' +
-        '<div class="sim-cycle-l">' +
-          '<span class="sim-dot ' + (O.esReferencia ? "ref" : "live") + '" aria-hidden="true"></span>' +
-          "<p><strong>" + esc(ctx.career.corto || ctx.career.nombre) + "</strong> · Oferta base: <strong>" + esc(O.periodo) + "</strong> · Avance leído de Mi Semestre: <strong>" + avance.creditos + "/" + ctx.totalPlanCreditos + " cr. (" + avance.pct100 + "%)</strong>.</p>" +
-        "</div>" +
-        '<div class="sim-cycle-r">' +
-          '<a class="sim-text-link" href="mi-semestre.html?tab=avance">Editar en Mi Semestre' + ICO.chevR + "</a>" +
-          '<a class="sim-text-link" href="' + esc(O.fuentePdf) + '" target="_blank" rel="noopener noreferrer">PDF oferta' + ICO.ext + "</a>" +
-        "</div>" +
-      "</div>";
-
+    /* Una sola barra superior limpia (tabs + contexto Mi Semestre + ajustes) */
     var headerBar =
       '<section class="sim-top-bar card">' +
         '<div class="sim-steps" role="tablist" aria-label="Pasos del simulador">' +
           '<button type="button" role="tab" class="sim-tab' + (state.tab === "armar" ? " on" : "") + '" aria-selected="' + (state.tab === "armar") + '" data-tab="armar">' +
-            '<span class="sim-step-n">1</span><span>Armar horarios</span><small>' + elegiblesCount + "</small>" +
+            '<span>Armar horarios</span><small>' + elegiblesCount + "</small>" +
           "</button>" +
           '<button type="button" role="tab" class="sim-tab' + (state.tab === "prioridad" ? " on" : "") + (!okPaso2 ? " locked" : "") + '" aria-selected="' + (state.tab === "prioridad") + '"' + (!okPaso2 ? ' disabled title="Primero arma al menos un horario"' : "") + ' data-tab="prioridad">' +
-            '<span class="sim-step-n">2</span><span>Prioridad SEGA</span>' +
-            (okPaso2 ? "<small>" + globalData.lista.length + "</small>" : '<small class="sim-lock">Bloqueado</small>') +
+            '<span>Prioridad SEGA</span>' +
+            (okPaso2 ? "<small>" + globalData.lista.length + "</small>" : '<small class="sim-lock">—</small>') +
           "</button>" +
         "</div>" +
         '<div class="sim-rules-inline">' +
+          '<a class="sim-ctx-pill" href="mi-semestre.html?tab=avance" title="Editar carrera y aprobadas en Mi Semestre">' +
+            "<strong>" + esc(ctx.career.siglas || ctx.career.corto) + "</strong> · " + avance.creditos + "/" + ctx.totalPlanCreditos + " cr." +
+          "</a>" +
           (nEnCurso > 0
-            ? '<label class="sim-check-inline" title="Considera las materias que estás llevando ahorita en Mi Semestre como aprobadas para simular tu próxima inscripción">' +
+            ? '<label class="sim-check-inline" title="Contar tus materias en curso de Mi Semestre como aprobadas">' +
                 '<input type="checkbox" id="sim-count-cur"' + (state.simContarEnCurso ? " checked" : "") + ">" +
-                "<span>Contar mis " + nEnCurso + " en curso</span>" +
+                "<span>Contar " + nEnCurso + " en curso</span>" +
               "</label>"
             : "") +
           '<label class="sim-check-inline">' +
             '<input type="checkbox" id="sim-flex"' + (state.ignorarSeriacion ? " checked" : "") + ">" +
-            "<span>Ignorar seriación</span>" +
+            "<span>Sin seriación</span>" +
           "</label>" +
         "</div>" +
       "</section>";
@@ -900,38 +891,39 @@
         initProf = "";
       }
 
-      var bankHtml =
-        '<section class="sim-bank-wrap card" aria-label="Banco de 3 horarios de simulación">' +
-          '<div class="sim-bank">' +
+      /* Selector compacto de Plan A / B / C integrado arriba del horario */
+      var planPillsHtml =
+        '<div class="sim-plan-bar">' +
+          '<div class="sim-plan-pills" role="group" aria-label="Planes guardados">' +
             state.planes.map(function (pl, idx) {
               var m = metricasTodos[idx];
               var isOn = idx === state.planActivo;
-              return (
-                '<div class="sim-slot' + (isOn ? " active" : "") + '" data-pick-plan="' + idx + '" role="button" tabindex="0">' +
-                  '<div class="sim-slot-top">' +
-                    '<span class="sim-slot-dot" aria-hidden="true"></span>' +
-                    "<strong>" + esc(pl.nombre) + "</strong>" +
-                    '<button type="button" class="sim-icon-mini" data-rename-plan="' + idx + '" title="Renombrar" aria-label="Renombrar ' + esc(pl.nombre) + '">' + ICO.edit + "</button>" +
-                  "</div>" +
-                  '<div class="sim-slot-meta">' +
-                    (m.materias ? "<span>" + m.materias + " mat. · " + m.creditos + " cr.</span>" : '<span class="mute">Sin materias aún</span>') +
-                  "</div>" +
-                "</div>"
-              );
+              return '<button type="button" class="sim-ppill' + (isOn ? " on" : "") + '" data-pick-plan="' + idx + '" aria-pressed="' + isOn + '">' +
+                esc(pl.nombre) + (m.materias ? " <small>" + m.materias + "</small>" : "") +
+              "</button>";
             }).join("") +
+            '<button type="button" class="ico-btn-ghost sim-ico-sm" data-rename-plan="' + state.planActivo + '" title="Renombrar ' + esc(plan.nombre) + '" aria-label="Renombrar plan">' + ICO.edit + "</button>" +
           "</div>" +
-          '<div class="sim-bank-foot">' +
-            '<span class="sim-cache-note">Simulando en <strong>' + esc(plan.nombre) + "</strong> (independiente de Mi Semestre)</span>" +
-            (met.materias
-              ? '<div class="sim-bank-tools">' +
-                  '<button type="button" class="sim-mini-link" data-apply-to-ms="' + state.planActivo + '">Pasar a Mi Semestre</button>' +
-                  '<button type="button" class="sim-mini-link" data-clone-from="' + state.planActivo + '" data-clone-to="' + otros[0] + '">Copiar a ' + esc(state.planes[otros[0]].nombre) + "</button>" +
-                  '<button type="button" class="sim-mini-link" data-clone-from="' + state.planActivo + '" data-clone-to="' + otros[1] + '">Copiar a ' + esc(state.planes[otros[1]].nombre) + "</button>" +
-                  '<button type="button" class="sim-mini-link danger" data-clear-plan="' + state.planActivo + '">Vaciar</button>' +
-                "</div>"
-              : "") +
+          '<div class="sim-board-actions">' +
+            renderTopeSelect("sim-max-cr-2") +
+            '<button type="button" class="btn btn-sm" data-act="toggle-auto" title="Auto-armar horario">' + ICO.spark + " Auto</button>" +
+            '<button type="button" class="ico-btn-ghost" data-act="print"' + (!met.items.length ? " disabled" : "") + ' title="Imprimir / Guardar PDF" aria-label="Imprimir horario">' + ICO.print + "</button>" +
+            '<button type="button" class="ico-btn-ghost" data-export-ics="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + ' title="Exportar a calendario (.ics)" aria-label="Exportar a calendario">' + ICO.download + "</button>" +
+            '<button type="button" class="ico-btn-ghost" data-wa-plan="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + ' title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + ICO.share + "</button>" +
           "</div>" +
-        "</section>";
+        "</div>";
+
+      var planToolsRow = met.materias
+        ? '<div class="sim-plan-subbar">' +
+            '<span class="muted">' + esc(O.periodo) + " · " + met.materias + " mat. · " + met.creditos + (state.maxCreditos > 0 ? "/" + state.maxCreditos : "") + " cr. · " + esc(met.rango) + " · " + met.huecosHoras + " h huecos</span>" +
+            '<div class="sim-bank-tools">' +
+              '<button type="button" class="sim-mini-link" data-apply-to-ms="' + state.planActivo + '">Pasar a Mi Semestre</button>' +
+              '<button type="button" class="sim-mini-link" data-clone-from="' + state.planActivo + '" data-clone-to="' + otros[0] + '">→ ' + esc(state.planes[otros[0]].nombre) + "</button>" +
+              '<button type="button" class="sim-mini-link" data-clone-from="' + state.planActivo + '" data-clone-to="' + otros[1] + '">→ ' + esc(state.planes[otros[1]].nombre) + "</button>" +
+              '<button type="button" class="sim-mini-link danger" data-clear-plan="' + state.planActivo + '">Vaciar</button>' +
+            "</div>" +
+          "</div>"
+        : '<div class="sim-plan-subbar"><span class="muted">Oferta base: ' + esc(O.periodo) + ' · <a class="sim-text-link" href="' + esc(O.fuentePdf) + '" target="_blank" rel="noopener noreferrer">PDF oficial' + ICO.ext + "</a></span></div>";
 
       var catHtml = disponibles.length ? disponibles.map(function (entry) {
         var m = entry.m;
@@ -1051,7 +1043,6 @@
       var overCr = state.maxCreditos > 0 && met.creditos > state.maxCreditos;
 
       bodyHtml =
-        bankHtml +
         '<div class="sim-workspace">' +
           '<section class="card sim-catalog">' +
             '<div class="sim-cat-head"><h3>Materias disponibles (' + disponibles.length + ')</h3><a class="sim-mini-link" href="mi-semestre.html?tab=avance">Editar avance</a></div>' +
@@ -1079,24 +1070,9 @@
           "</section>" +
           '<section class="sim-board">' +
             '<div class="card sim-board-card">' +
-              '<div class="sim-board-head">' +
-                "<div><h2>" + esc(plan.nombre) + '</h2><p class="ed-sub">' + esc(ctx.career.siglas || ctx.career.corto) + " · " + esc(O.periodo) + "</p></div>" +
-                '<div class="sim-board-actions">' +
-                  renderTopeSelect("sim-max-cr-2") +
-                  '<button type="button" class="btn btn-sm" data-act="toggle-auto">' + ICO.spark + " Auto-armar</button>" +
-                  '<button type="button" class="btn btn-sm" data-act="print"' + (!met.items.length ? " disabled" : "") + ">" + ICO.print + "Imprimir</button>" +
-                  '<button type="button" class="btn btn-sm" data-export-ics="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + ">" + ICO.download + "Calendario</button>" +
-                  '<button type="button" class="btn btn-sm" data-wa-plan="' + state.planActivo + '"' + (!met.items.length ? " disabled" : "") + ">" + ICO.share + "WhatsApp</button>" +
-                  '<button type="button" class="btn btn-primary btn-sm" data-tab="prioridad"' + (!okPaso2 ? " disabled" : "") + ">Prioridad SEGA" + ICO.chevR + "</button>" +
-                "</div>" +
-              "</div>" +
+              planPillsHtml +
+              planToolsRow +
               autoPanelHtml +
-              '<div class="sim-kpis">' +
-                '<div class="sim-kpi"><small>Materias</small><strong>' + met.materias + "</strong></div>" +
-                '<div class="sim-kpi' + (overCr ? " warn" : "") + '"><small>Créditos</small><strong>' + met.creditos + (state.maxCreditos > 0 ? "/" + state.maxCreditos : "") + "</strong></div>" +
-                '<div class="sim-kpi"><small>Rango</small><strong>' + esc(met.rango) + "</strong></div>" +
-                '<div class="sim-kpi"><small>Huecos/sem</small><strong>' + met.huecosHoras + " h</strong></div>" +
-              "</div>" +
               (overCr ? '<div class="sim-inline-warn">Superaste tu tope de ' + state.maxCreditos + " créditos.</div>" : "") +
               renderCalendarGrid(met, false) +
               selTableHtml +
@@ -1110,20 +1086,22 @@
         var g = p.principal.grupo;
         var doneKey = "global|" + p.clave;
         var done = !!state.segaHechas[doneKey];
-        var planesTags = p.apariciones.map(function (a) { return '<span class="sim-plan-tag">' + esc(a.planNombre) + ": " + esc(a.grupo.g) + "</span>"; }).join("");
+        var planesTags = p.apariciones.length > 1
+          ? '<div class="sim-plan-tags">' + p.apariciones.map(function (a) { return '<span class="sim-plan-tag">' + esc(a.planNombre) + ": " + esc(a.grupo.g) + "</span>"; }).join("") + "</div>"
+          : "";
         var respaldoHtml = "";
         if (p.respaldosPlanes.length) {
-          var firstAlt = p.respaldosPlanes[0].grupo;
           respaldoHtml =
             '<div class="sim-backup-row"><div class="sim-backup"><strong>Respaldo:</strong> ' +
-              p.respaldosPlanes.map(function (r) { return "<span><b>" + esc(r.grupo.g) + "</b> · " + esc(shortProf(r.grupo.p)) + " <em>(" + esc(r.planNombre) + ")</em></span>"; }).join(" · ") +
-            '</div><button type="button" class="btn btn-sm" data-copy="' + esc(firstAlt.g) + '">' + ICO.copy + "Copiar " + esc(firstAlt.g) + "</button></div>";
+              p.respaldosPlanes.map(function (r) {
+                return '<button type="button" class="sim-copy-pill" data-copy="' + esc(r.grupo.g) + '" title="Copiar clave de respaldo">' + esc(r.grupo.g) + "</button> · " + esc(shortProf(r.grupo.p)) + " <em>(" + esc(r.planNombre) + ")</em>";
+              }).join(" · ") +
+            "</div></div>";
         } else if (p.respaldoAuto) {
           respaldoHtml =
-            '<div class="sim-backup-row"><div class="sim-backup"><strong>Plan B sugerido sin empalme:</strong> Grupo <b>' + esc(p.respaldoAuto.g) + "</b> · " + esc(shortProf(p.respaldoAuto.p)) + " · " + esc(resumenHorarioGrupo(p.respaldoAuto)) +
-            '</div><button type="button" class="btn btn-sm" data-copy="' + esc(p.respaldoAuto.g) + '">' + ICO.copy + "Copiar " + esc(p.respaldoAuto.g) + "</button></div>";
+            '<div class="sim-backup-row"><div class="sim-backup"><strong>Plan B:</strong> <button type="button" class="sim-copy-pill" data-copy="' + esc(p.respaldoAuto.g) + '" title="Copiar clave de respaldo">' + esc(p.respaldoAuto.g) + "</button> · " + esc(shortProf(p.respaldoAuto.p)) + " · " + esc(resumenHorarioGrupo(p.respaldoAuto)) + "</div></div>";
         } else {
-          respaldoHtml = '<div class="sim-backup-row"><div class="sim-backup"><strong>0 alternativas sin empalme:</strong> asegúrala en los primeros segundos de SEGA.</div></div>';
+          respaldoHtml = '<div class="sim-backup-row"><div class="sim-backup"><strong>Sin alternativa libre de empalmes:</strong> asegúrala primero en SEGA.</div></div>';
         }
         return (
           '<article class="sim-prio-card ' + p.nivel + (done ? " done" : "") + '">' +
@@ -1131,14 +1109,14 @@
             '<div class="sim-prio-main">' +
               '<div class="sim-prio-head"><h3>' + esc(p.materia.nombre) + '</h3><span class="sim-gcode nowrap">' + esc(p.clave) + " · " + esc(g.g) + "</span>" + ratingTag(g) + "</div>" +
               '<p class="sim-prio-prof"><strong>' + esc(g.p) + "</strong> · " + esc(resumenHorarioGrupo(g)) + "</p>" +
-              '<div class="sim-plan-tags">' + planesTags + "</div>" +
-              '<div class="sim-why-box"><small>Por qué ir por esta materia en este orden</small><ul class="sim-why-list">' +
+              planesTags +
+              '<div class="sim-why-box"><ul class="sim-why-list">' +
                 p.explicaciones.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
               "</ul></div>" +
               respaldoHtml +
             "</div>" +
             '<div class="sim-prio-side">' +
-              '<button type="button" class="btn btn-primary btn-sm" data-copy="' + esc(g.g) + '">' + ICO.copy + "Copiar " + esc(g.g) + "</button>" +
+              '<button type="button" class="btn btn-primary btn-sm" data-copy="' + esc(g.g) + '">' + ICO.copy + esc(g.g) + "</button>" +
               '<label class="sim-done-chk"><input type="checkbox" data-sega-done="' + esc(doneKey) + '"' + (done ? " checked" : "") + "><span>Inscrita</span></label>" +
             "</div>" +
           "</article>"
@@ -1148,18 +1126,17 @@
       bodyHtml =
         '<section class="card sim-prio-sec">' +
           '<div class="sim-prio-header">' +
-            '<div class="sim-prio-top"><h2>Recomendación global para SEGA</h2><p class="ed-sub">Orden consolidado de tus planes guardados (' + lista.length + ' materias) en ' + esc(ctx.career.corto || ctx.career.nombre) + ".</p></div>" +
+            '<div class="sim-prio-top"><h2>Prioridad SEGA</h2><p class="ed-sub">' + lista.length + " materias · " + esc(ctx.career.corto || ctx.career.nombre) + ".</p></div>" +
             '<div class="sim-global-actions">' +
-              '<button type="button" class="chip' + (state.segaCompacto ? " on" : "") + '" data-act="toggle-compact" aria-pressed="' + (!!state.segaCompacto) + '">Vista compacta SEGA</button>' +
-              '<button type="button" class="btn btn-primary btn-sm" data-act="print">' + ICO.print + "Imprimir / PDF</button>" +
-              '<button type="button" class="btn btn-sm" data-act="wa-sega">' + ICO.share + "Compartir por WhatsApp</button>" +
+              '<button type="button" class="chip' + (state.segaCompacto ? " on" : "") + '" data-act="toggle-compact" aria-pressed="' + (!!state.segaCompacto) + '">Compacto</button>' +
+              '<button type="button" class="ico-btn-ghost" data-act="print" title="Imprimir / Guardar PDF" aria-label="Imprimir">' + ICO.print + "</button>" +
+              '<button type="button" class="ico-btn-ghost" data-act="wa-sega" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + ICO.share + "</button>" +
             "</div>" +
           "</div>" +
           '<div class="sim-prio-list' + (state.segaCompacto ? " compact" : "") + '">' + segaListHtml + "</div>" +
         "</section>" +
         '<div class="sim-step-footer">' +
-          '<button type="button" class="btn btn-sm" data-tab="armar">' + ICO.chevL + "Volver a editar horarios</button>" +
-          '<span class="sim-step-hint">¿Ya quedaste inscrito? Puedes pasar tu plan definitivo a Mi Semestre con un clic.</span>' +
+          '<button type="button" class="btn btn-sm" data-tab="armar">' + ICO.chevL + "Volver a horarios</button>" +
           '<button type="button" class="btn btn-primary btn-sm" data-apply-to-ms="' + state.planActivo + '">Pasar ' + esc(state.planes[state.planActivo].nombre) + " a Mi Semestre</button>" +
         "</div>";
     }
@@ -1170,7 +1147,6 @@
     rootEl.innerHTML =
       renderPrintSheets(ctx, metricasTodos, globalData) +
       '<div class="sim-app no-print-sim-chrome">' +
-        syncBar +
         headerBar +
         bodyHtml +
       "</div>";

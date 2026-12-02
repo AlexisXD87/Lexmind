@@ -246,8 +246,8 @@
         '<section class="cal-avisos" aria-label="Avisos principales de periodos próximos">' +
           '<div class="cal-avisos-head">' +
             '<div><h2>Avisos principales · Periodos que se vienen</h2><p class="muted">Fechas clave en curso y próximas ventanas importantes de la UACH.</p></div>' +
-            '<div class="row" style="margin-top:0">' +
-              '<button type="button" class="btn btn-sm" id="cal-wa-avisos">' + (ICO.share || "") + "Compartir en WhatsApp</button>" +
+            '<div class="cal-ico-actions">' +
+              '<button type="button" class="ico-btn-ghost" id="cal-wa-avisos" title="Compartir avisos por WhatsApp" aria-label="Compartir avisos por WhatsApp">' + (ICO.share || "") + "</button>" +
             "</div>" +
           "</div>" +
           '<div class="cal-avisos-grid">' +
@@ -297,14 +297,6 @@
           '<i class="cg-leg-dot cat-' + esc(cat.id) + '"></i>' + esc(cat.nombre) +
         "</button>";
       }).join("");
-
-    var quickMonthsHtml = MONTHS_RANGE.map(function (item) {
-      var active = item.y === ui.year && item.m === ui.month;
-      var hasEv = eventsInMonth(item.y, item.m, filtered).length > 0;
-      return '<button type="button" class="cg-mpill' + (active ? " on" : "") + (hasEv ? " has-ev" : "") + '" data-cal-ym="' + item.y + "-" + item.m + '" aria-pressed="' + active + '">' +
-        MESES_CORTO[item.m].toUpperCase() + " <small>" + String(item.y).slice(2) + "</small>" +
-      "</button>";
-    }).join("");
 
     /* Panel lateral / inferior del día seleccionado o hitos del mes visible */
     var sideDetailHtml = "";
@@ -388,13 +380,12 @@
               '<button type="button" class="ico-btn-ghost" id="cal-next" aria-label="Mes siguiente">' + ICO.chevR + "</button>" +
               '<button type="button" class="btn btn-sm" id="cal-today">Hoy</button>' +
             "</div>" +
-            '<div class="row" style="margin-top:0">' +
-              '<button type="button" class="btn btn-sm" id="cal-print">Imprimir / PDF</button>' +
-              '<button type="button" class="btn btn-primary btn-sm" id="cal-export-all">' + ICO.download + "Exportar a calendario</button>" +
+            '<div class="cal-ico-actions">' +
+              '<button type="button" class="ico-btn-ghost" id="cal-print" title="Imprimir / Guardar PDF" aria-label="Imprimir calendario">' + (ICO.print || "") + "</button>" +
+              '<button type="button" class="ico-btn-ghost" id="cal-export-all" title="Exportar a calendario (.ics)" aria-label="Exportar a calendario">' + ICO.download + "</button>" +
               '<a class="btn btn-sm" href="' + esc(C.segaUrl) + '" target="_blank" rel="noopener noreferrer">SEGA' + ICO.ext + "</a>" +
             "</div>" +
           "</div>" +
-          '<div class="cg-months-bar" role="group" aria-label="Meses del ciclo escolar">' + quickMonthsHtml + "</div>" +
           '<div class="chips cal-cat-chips" role="group" aria-label="Filtrar por categoría">' + catChips + "</div>" +
           '<div class="cg-workspace">' +
             '<div class="cg-board">' + buildMonthGridHtml(ui.year, ui.month, filtered, true) + "</div>" +

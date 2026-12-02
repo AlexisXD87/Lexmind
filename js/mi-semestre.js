@@ -347,11 +347,11 @@
       '<section class="card">' +
         '<div class="sec-title">' +
           '<h2>Mi horario semanal</h2>' +
-          '<div class="row" style="margin-top:0">' +
-            '<button type="button" class="btn btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Editar materias</button>" +
-            '<button type="button" class="btn btn-sm" id="ms-print">' + ICO.print + "Imprimir / PDF</button>" +
-            '<button type="button" class="btn btn-sm" id="ms-ics">' + ICO.download + "Exportar a calendario</button>" +
-            '<button type="button" class="btn btn-primary btn-sm" id="ms-wa">' + ICO.share + "WhatsApp</button>" +
+          '<div class="cal-ico-actions">' +
+            '<button type="button" class="btn btn-sm" data-ms-tab="inscribir">' + ICO.plus + "Editar</button>" +
+            '<button type="button" class="ico-btn-ghost" id="ms-print" title="Imprimir / Guardar PDF" aria-label="Imprimir horario">' + ICO.print + "</button>" +
+            '<button type="button" class="ico-btn-ghost" id="ms-ics" title="Exportar a calendario (.ics)" aria-label="Exportar a calendario">' + ICO.download + "</button>" +
+            '<button type="button" class="ico-btn-ghost" id="ms-wa" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + ICO.share + "</button>" +
           "</div>" +
         "</div>" +
         renderWeekGrid(sum.items, false) +

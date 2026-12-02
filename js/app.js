@@ -450,21 +450,21 @@
   };
   if (page === "acerca") cab = { t: "Acerca de", s: "Información del proyecto, aviso legal y contacto", chip: "", acc: "" };
   if (page === "materia") {
-    if (!cur) cab = { t: "Materias", s: "Árbol curricular de las 6 licenciaturas · FCA UACH Plan 2024", chip: plural(D.materias.length, "materia única", "materias únicas"), acc: "" };
+    if (!cur) cab = { t: "Materias", s: "6 licenciaturas · FCA UACH Plan 2024", chip: plural(D.materias.length, "materia", "materias"), acc: "" };
     else if (curG) {
       var srcG = cur.ruta + curG.carpeta + "/index.html";
       cab = {
         t: curG.nombre,
-        s: cur.nombre + " · " + semLabel(cur.semestre),
-        crumb: '<a href="materia.html">Materias</a>' + ICO.chevR + '<a href="' + urlMateria(cur) + '">' + esc(cur.nombre) + "</a>" + ICO.chevR + "<span>" + esc(curG.nombre) + "</span>",
+        s: "",
+        crumb: '<a href="materia.html">Materias</a>' + ICO.chevR + '<a href="' + urlMateria(cur) + '">' + esc(cur.nombre) + "</a>",
         acc: '<a class="btn btn-primary btn-sm" href="' + srcG + '" target="_blank" rel="noopener noreferrer">Nueva pestaña' + ICO.ext + "</a>"
       };
     } else {
       var siglasList = cur.carreras.map(function (cc) { return cc.siglas; }).filter(Boolean).join(", ");
       cab = {
         t: cur.nombre,
-        s: cur.clave + " · " + cur.creditos + " créditos" + (siglasList ? " · " + siglasList : ""),
-        crumb: '<a href="materia.html">Materias</a>' + ICO.chevR + "<span>" + esc(cur.nombre) + "</span>",
+        s: cur.clave + " · " + cur.creditos + " cr." + (siglasList ? " · " + siglasList : ""),
+        crumb: '<a href="materia.html">Materias</a>',
         chip: cur.guias.length ? plural(cur.guias.length, "guía", "guías") : ""
       };
     }
@@ -472,10 +472,10 @@
   if (page === "programa") {
     if (cur) {
       cab = {
-        t: "Información completa",
-        s: cur.nombre + " · " + cur.clave + " · " + semLabel(cur.semestre),
-        crumb: '<a href="materia.html">Materias</a>' + ICO.chevR + '<a href="' + urlMateria(cur) + '">' + esc(cur.nombre) + "</a>" + ICO.chevR + "<span>Programa</span>",
-        acc: cur.programaUrl ? '<a class="btn btn-primary btn-sm" href="' + esc(cur.programaUrl) + '" target="_blank" rel="noopener noreferrer">PDF oficial (UACH)' + ICO.ext + "</a>" : ""
+        t: cur.nombre,
+        s: cur.clave + " · Carta descriptiva completa",
+        crumb: '<a href="materia.html">Materias</a>' + ICO.chevR + '<a href="' + urlMateria(cur) + '">Ficha</a>',
+        acc: cur.programaUrl ? '<a class="btn btn-primary btn-sm" href="' + esc(cur.programaUrl) + '" target="_blank" rel="noopener noreferrer">PDF oficial' + ICO.ext + "</a>" : ""
       };
     } else {
       cab = { t: "Información completa", s: "Carta descriptiva detallada · FCA UACH", chip: "", acc: "" };
@@ -1203,7 +1203,7 @@
           '<select id="career-select" class="cr-select" aria-label="Seleccionar carrera">' +
             D.carreras.map(function (c) {
               return '<option value="' + esc(c.id) + '"' + (c.id === selC.id ? " selected" : "") + ">" +
-                esc(c.nombre) + " (" + c.materias + " mat. · " + c.creditos + " cr.)" +
+                esc(c.nombre) +
               "</option>";
             }).join("") +
           "</select>" +
@@ -1350,7 +1350,7 @@
           if (!countCareer) return "";
           var openCareer = filtrando || todoAbierto || selTreeCareer !== "todas" || c.id === activeCidTree;
           return '<details class="mt-node mt-career"' + (openCareer ? " open" : "") + ">" +
-            "<summary>" + ICO.chevD + '<span class="mt-sum-t">' + esc(c.nombre) + '</span><span class="tag ok">' + esc(c.siglas) + " · " + countCareer + "</span></summary>" +
+            "<summary>" + ICO.chevD + '<span class="mt-sum-t">' + esc(c.nombre) + "</span></summary>" +
             '<div class="mt-branch">' + semsHtml + "</div>" +
           "</details>";
         }).join("");
