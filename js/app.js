@@ -19,6 +19,8 @@
   var ICO = {
     chevR: '<svg class="lx-ico lx-ico-chev-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
     chevL: '<svg class="lx-ico lx-ico-chev-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+    arrowL: '<svg class="lx-ico lx-ico-arrow-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+    panelLeft: '<svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>',
     chevD: '<svg class="lx-ico lx-ico-chev-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     ext: '<svg class="lx-ico lx-ico-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>',
     info: '<svg class="lx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
@@ -196,8 +198,11 @@
   var cur = porClave(params.get("id")) || porSlug(params.get("m"));
   var curG = cur && cur.guias.filter(function (g) { return g.carpeta === params.get("g"); })[0];
   if (page === "materia" && curG) {
-    document.documentElement.classList.add("is-guide");
-    document.body.classList.add("is-guide");
+    document.documentElement.classList.add("is-guide", "side-collapsed");
+    document.body.classList.add("is-guide", "side-collapsed");
+  } else {
+    document.documentElement.classList.remove("is-guide", "side-collapsed");
+    document.body.classList.remove("is-guide", "side-collapsed");
   }
 
   /* ---------- Tema claro / oscuro + Contrato Host↔Iframe ---------- */
@@ -259,7 +264,7 @@
   var det = function (id, abierto, titulo, cuerpo, cls, forzado) {
     var open = forzado ? true : (id in saved ? saved[id] : abierto);
     return '<details data-id="' + id + '"' + (cls ? ' class="' + cls + '"' : "") + (open ? " open" : "") +
-      "><summary><span>" + titulo + "</span>" + ICO.chevD + '</summary><div class="lv">' + cuerpo + "</div></details>";
+      '><summary title="' + titulo + '"><span>' + titulo + "</span>" + ICO.chevD + '</summary><div class="lv">' + cuerpo + "</div></details>";
   };
   var arbol = function () {
     var movil = window.matchMedia("(max-width:860px)").matches;
@@ -272,7 +277,7 @@
         var cuerpo = (s.materias || []).map(function (row) {
           var m = D.materiasByClave[row[0]];
           if (!m) return "";
-          return '<a class="' + (m.guias.length ? "" : "off") + (cur && m.clave === cur.clave ? " on" : "") + '" href="' + urlMateria(m) + '">' + esc(m.nombre) + "</a>";
+          return '<a class="' + (m.guias.length ? "" : "off") + (cur && m.clave === cur.clave ? " on" : "") + '" href="' + urlMateria(m) + '" title="' + esc(m.nombre) + '">' + esc(m.nombre) + "</a>";
         }).join("");
         var semHasCur = !!(cur && s.materias.some(function (row) { return row[0] === cur.clave; }));
         return det("s-" + c.id + "-" + s.n, false, semLabel(s.n), cuerpo, "", semHasCur);
@@ -456,7 +461,8 @@
       cab = {
         t: curG.nombre,
         s: "",
-        crumb: '<a href="materia.html">Materias</a>' + ICO.chevR + '<a href="' + urlMateria(cur) + '">' + esc(cur.nombre) + "</a>",
+        crumb: "",
+        backLink: '<a class="top-back-link" href="' + urlMateria(cur) + '" title="Volver a ' + esc(cur.nombre) + '">' + ICO.arrowL + "<span>" + esc(cur.nombre) + "</span></a>",
         acc: '<a class="btn btn-primary btn-sm" href="' + srcG + '" target="_blank" rel="noopener noreferrer">Nueva pestaña' + ICO.ext + "</a>"
       };
     } else {
@@ -503,12 +509,18 @@
       ? '<a class="top-ghost-back" href="' + esc(fromMeta.href) + '">' + ICO.chevL + "<span>Volver a " + esc(fromMeta.label) + "</span></a>"
       : "";
 
+    var guideSideBtnHtml = (page === "materia" && curG)
+      ? '<button type="button" class="icon-btn guide-side-btn" id="guide-side-toggle" aria-controls="side" aria-expanded="false" aria-label="Mostrar menú lateral" title="Mostrar menú lateral">' + ICO.panelLeft + "</button>"
+      : "";
+
     var top = document.createElement("header");
     top.className = "top";
     top.innerHTML =
       '<div class="top-l">' +
+        guideSideBtnHtml +
         contextualBackHtml +
         '<div class="top-t">' +
+          (cab.backLink || "") +
           (cab.crumb ? '<nav class="top-crumb" aria-label="Ruta de navegación">' + cab.crumb + "</nav>" : "") +
           "<h1>" + esc(cab.t) + "</h1>" +
           (cab.s ? "<p>" + esc(cab.s) + "</p>" : "") +
@@ -529,6 +541,18 @@
       var mh = mob.offsetParent ? mob.getBoundingClientRect().height : 0;
       if (h > 0) root.style.setProperty("--topbar-height", Math.round(h + mh) + "px");
     };
+    var gSideBtn = $("#guide-side-toggle");
+    if (gSideBtn) {
+      gSideBtn.addEventListener("click", function () {
+        var collapsed = document.body.classList.toggle("side-collapsed");
+        document.documentElement.classList.toggle("side-collapsed", collapsed);
+        var label = collapsed ? "Mostrar menú lateral" : "Ocultar menú lateral";
+        gSideBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        gSideBtn.setAttribute("aria-label", label);
+        gSideBtn.setAttribute("title", label);
+        syncTopH();
+      });
+    }
     syncTopH();
     window.addEventListener("resize", syncTopH);
   }
