@@ -50,7 +50,7 @@
   --top-bg:rgba(11,15,25,.88);color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 html{scroll-padding-top:calc(var(--topH) + 12px)}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -60,7 +60,7 @@ h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.2}
 ul,ol{padding-left:1.15em}
 b{font-weight:650}
-.wrap{max-width:800px;margin:0 auto;padding:20px 20px 72px}
+.wrap{max-width:none;margin:0;padding:20px 20px 72px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--primary);color:#fff;padding:8px 12px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
@@ -71,7 +71,7 @@ b{font-weight:650}
 
 /* ---------- Barra superior ---------- */
 .top{position:sticky;top:0;z-index:50;background:var(--top-bg);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
-.top-in{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 16px;min-height:52px}
+.top-in{padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 16px;min-height:52px}
 .top-title{min-width:0;font-weight:700;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-r{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .tabs{display:flex;align-self:stretch;justify-content:center;gap:2px;min-width:0}
@@ -86,7 +86,7 @@ b{font-weight:650}
   .top-title{grid-area:l}.top-r{grid-area:r;padding:6px 0 2px}.tabs{grid-area:t;justify-content:space-between}
 }
 @media (max-width:640px){
-  .top-in{padding:0 12px}
+  .top-in{padding:0 12px;column-gap:8px}
   .t-x{display:none}
   .tabs{overflow-x:auto;gap:0}
   .tabs button{min-height:40px;padding:0 2px;font-size:11.5px;letter-spacing:-.01em}
@@ -165,21 +165,29 @@ kbd{font-family:var(--mono);font-size:11px;padding:1px 6px;border:1px solid var(
 .sec-h.sm{font-size:15px;margin:18px 0 8px}
 
 /* ---------- Portada ---------- */
+.home-top{display:flex;align-items:center;gap:24px;margin-bottom:22px}
 .home-h h1{font-size:clamp(22px,3.6vw,28px);font-weight:800}
-.prog{margin:14px 0 16px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-muted)}
-.cta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.prog{margin:6px 0 12px;font-size:13px;color:var(--text-muted)}
+.cta{display:flex;flex-wrap:wrap;gap:8px}
+.ring{--p:0;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) calc(var(--p)*1%),var(--border) 0)}
+.ring>span{width:82px;height:82px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
 .sheet{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden}
-.brow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 16px;position:relative}
-.brow+.brow{border-top:1px solid var(--border)}
-.brow:hover{background:var(--surface-2)}
-.brow .bnum{grid-row:1/3;align-self:start}
-.brow h3{font-size:15px;font-weight:700}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.brow{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:16px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto auto;gap:10px;align-items:center}
+.brow:hover{border-color:var(--text-muted)}
+.brow h3{grid-column:1/-1;font-size:15.5px;font-weight:700;align-self:start}
+.brow .bar,.brow .bmeta{grid-column:1/-1}
+.brow .bnum{justify-self:end}
+.bicon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--text);flex:none}
+.bicon svg{width:24px;height:24px}
+.blk-h .bicon{width:34px;height:34px;border-radius:9px}.blk-h .bicon svg{width:19px;height:19px}
+@media (max-width:560px){.home-top{gap:14px;align-items:flex-start}.ring{width:68px;height:68px}.ring>span{width:54px;height:54px;font-size:14px}}
 .bmeta{font-size:12px;color:var(--text-muted);font-family:var(--mono);white-space:nowrap}
+@media (max-width:560px){.brow{grid-template-columns:auto 1fr;grid-template-rows:none;gap:8px 12px;padding:14px}.brow h3{grid-column:2;grid-row:1;align-self:center}.brow>.bnum{display:none}.home-top{flex-wrap:wrap}.home-top>div{flex:1 1 200px}}
 .bnum{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;color:var(--text-muted);font-family:var(--mono);font-weight:700;font-size:12.5px;white-space:nowrap}
 .bopen{border:0;background:transparent;padding:0;text-align:left;font:inherit;font-weight:700;color:inherit}
 .bopen::after{content:"";position:absolute;inset:0}
-.bpills{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px;position:relative;z-index:2;margin-left:-8px;justify-self:start}
-@media (max-width:480px){.brow{grid-template-columns:auto 1fr}.bmeta{grid-column:2}.brow .bnum{grid-row:1/4}.bpills{grid-column:2}}
+.bpills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px;position:relative;z-index:2;margin-left:-8px;justify-self:start}
 .foot-act{margin-top:20px;display:flex;justify-content:flex-end}
 .confirm{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--text-muted)}
 
@@ -377,7 +385,121 @@ mark.fill{background:transparent;color:var(--text);font-weight:700;border-bottom
 .given{color:var(--danger-text);text-decoration:line-through}.arrow{color:var(--text-muted)}.right{color:var(--success-text);font-weight:700}
 .selfmark{display:flex;gap:8px;margin-top:8px}
 .selfmark .btn[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
-@media (max-width:640px){.wrap{padding:14px 14px 72px}.blk-break li{grid-template-columns:1fr 70px}.blk-break .bar{grid-column:1/-1;order:3}}
+@media (max-width:640px){.wrap{padding:14px 20px 72px}.blk-break li{grid-template-columns:1fr 70px}.blk-break .bar{grid-column:1/-1;order:3}}
+/* ---------- Respuestas ---------- */
+.cita{margin:6px 0;padding:2px 0 2px 12px;border-left:3px solid var(--border);font-size:16px;font-weight:500;font-style:italic;line-height:1.5}
+.face .cita{font-size:19px}
+.q-b{flex:1;min-width:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choice{min-height:38px;padding:6px 14px;border:1px solid var(--border);background:var(--surface);border-radius:10px;font-size:13.5px;font-weight:600;text-align:left}
+.choice:hover{border-color:var(--text-muted)}
+.choice[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.paper{display:flex;align-items:flex-end;gap:12px;margin-top:8px}
+.ansline{flex:1;height:26px;border-bottom:1px dashed var(--text-muted);opacity:.5}
+.keybox{margin-top:8px;padding-top:4px;border-top:1px solid var(--border)}
+.keybox .selfmark .btn[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.exam-end{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}
+.exam-end .info{font-size:13px;color:var(--text-muted)}
+/* ---------- Diagramas: base vertical (móvil y tablet) ---------- */
+.dgm{--line:#94A3B8;margin-top:18px;font-size:13px;line-height:1.45}
+[data-theme="dark"] .dgm{--line:#64748B}
+.dg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.dg>li{position:relative;min-width:0}
+.nd{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);overflow-wrap:break-word}
+.nd>b{display:block;font-weight:700;font-size:13.5px}
+.dg p{margin-top:5px;color:var(--text-muted)}
+.dg p b{color:var(--text)}
+.dg.pair .nd>b+b{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.dg-vs .nd>b{padding-bottom:7px;border-bottom:1px solid var(--border)}
+.dg-vs .nd ul{list-style:none;padding:0}
+.dg-vs .nd ul li{padding:6px 0;border-bottom:1px solid var(--border)}
+.dg-vs .nd ul li:last-child{border-bottom:0;padding-bottom:0}
+.dg-root span{display:inline-block;padding:8px 18px;border-radius:99px;background:var(--text);color:var(--surface);font-weight:700;font-size:13px}
+/* secuencia: círculos numerados unidos por flechas */
+.dg-flow{gap:20px}
+.dg-flow>li{padding-left:42px}
+.dg-flow>li>i{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--text);color:var(--surface);font-style:normal;font-weight:700;font-size:12.5px}
+.dg-flow>li:not(:last-child)::before{content:"";position:absolute;left:13px;top:36px;bottom:-12px;width:2px;background:var(--line)}
+.dg-flow>li:not(:last-child)::after{content:"";position:absolute;left:9px;bottom:-12px;border:5px solid transparent;border-bottom:0;border-top:7px solid var(--line)}
+/* árbol: tronco y ramas */
+.dg-tree,.dg-cards,.dg-vs{padding:12px 0 0 34px}
+.dg-root{padding-left:0}
+.dg-cards>li::before,.dg-vs>li::before{content:"";position:absolute;left:-20px;top:-12px;bottom:0;width:2px;background:var(--line)}
+.dg-cards>li:last-child::before,.dg-vs>li:last-child::before{bottom:auto;height:34px}
+.dg-cards>li::after,.dg-vs>li::after{content:"";position:absolute;left:-20px;top:21px;width:20px;height:2px;background:var(--line)}
+/* ---------- Diagramas: horizontales en escritorio y al imprimir ---------- */
+@media print, screen and (min-width:960px){
+  .dg{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0}
+  .dg-flow>li{padding:40px 7px 0;display:flex;flex-direction:column}
+  .dg-flow>li>i{left:calc(50% - 14px);top:0;z-index:1}
+  .dg-flow>li:not(:last-child)::before{left:calc(50% + 18px);top:13px;bottom:auto;width:calc(100% - 36px);height:2px}
+  .dg-flow>li:not(:last-child)::after{left:auto;right:calc(-50% + 16px);bottom:auto;top:9px;border:5px solid transparent;border-right:0;border-left:7px solid var(--line)}
+  .dg-flow .nd{flex:1;text-align:center}
+  .dg-root{text-align:center;position:relative;padding-bottom:18px}
+  .dg-root::after{content:"";position:absolute;left:calc(50% - 1px);bottom:0;height:18px;width:2px;background:var(--line)}
+  .dg-cards,.dg-vs{padding:0}
+  .dg-cards>li,.dg-vs>li{padding:20px 6px 0;display:flex;flex-direction:column}
+  .dg-cards>li::before,.dg-cards>li:last-child::before,.dg-vs>li::before,.dg-vs>li:last-child::before{left:0;right:0;top:0;bottom:auto;width:auto;height:2px}
+  .dg-cards>li:first-child::before,.dg-vs>li:first-child::before{left:50%}
+  .dg-cards>li:last-child::before,.dg-vs>li:last-child::before{right:50%}
+  .dg-cards>li::after,.dg-vs>li::after{left:calc(50% - 1px);top:0;width:2px;height:20px}
+  .dg-cards .nd,.dg-vs .nd{flex:1;text-align:center}
+}
+.notes{list-style:none;margin:12px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--border);display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--text-muted)}
+.notes b{color:var(--text)}
+@media screen and (max-width:959px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-flow.one>li+li::before{display:none}}
+@media screen and (max-width:560px){.dg{grid-template-columns:minmax(0,1fr);gap:8px}.dg>li{padding:12px}.dg-flow>li{padding-left:48px}.dg-flow>li>i{position:absolute;left:12px;top:11px}}
+/* ---------- Escritorio ---------- */
+.lam-tag .bicon{width:32px;height:32px;border-radius:9px}.lam-tag .bicon svg{width:18px;height:18px}
+.lam-names{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tagc{border-radius:12px;padding:12px 14px;color:var(--text);font-weight:600}
+.tagc i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--text-muted)}
+@media screen and (min-width:960px){
+  .qs-cl{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+}
+/* ---------- Láminas: marco de tamaño fijo; si una lámina no cabe, se desplaza por dentro ---------- */
+#lam-stage.car .lam{height:clamp(380px,calc(100vh - var(--topH) - 160px),720px);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#lam-stage.car .lam>*{flex-shrink:0}
+@media screen and (max-width:640px){#lam-stage.car .lam{height:clamp(360px,calc(100dvh - var(--topH) - 200px),720px)}}
+/* ---------- Hamburguesa del Mapa y subrayado ---------- */
+.subbar .subbar-r1{flex-wrap:nowrap;gap:10px}
+.subbar .search{flex:0 1 320px}
+.burger{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.burger[aria-expanded="true"]{border-color:var(--primary);color:var(--primary)}
+.menu{position:absolute;left:0;top:calc(100% - 4px);width:min(360px,100%);max-height:calc(100vh - var(--topH) - 80px);overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md)}
+.menu-i{display:flex;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:13.5px}
+.menu-i i{flex:none;width:20px;font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--text-muted)}
+.menu-i:hover{background:var(--accent-soft)}
+.menu-i[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary);font-weight:650}
+.menu .switch{display:flex;margin-top:6px;padding:8px 10px 4px;border-top:1px solid var(--border)}
+#m-body.under .ent b{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:3px}
+.plain{margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media screen and (max-width:640px){.subbar .subbar-r1{flex-wrap:wrap;row-gap:8px}.subbar .search{flex:1 1 calc(100% - 46px);min-width:0}#m-active{order:2}#m-active:empty{display:none}.subbar .counter{order:3}}
+/* ---------- Jerarquía del Mapa: tema > subtema > contenido ---------- */
+#m-body .blk{margin:0 0 56px}
+#m-body .blk-h{gap:12px;margin:8px 0 16px;padding-bottom:12px;border-bottom:3px solid var(--text)}
+#m-body .blk-h h2{font-size:28px;font-weight:800;line-height:1.2}
+#m-body .blk-h .bnum{font-size:18px}
+#m-body .ent{padding:32px 24px 34px}
+#m-body .sheet>*+*{border-top:2px solid var(--border)}
+#m-body .ent-h{margin-bottom:14px}
+#m-body .ent h3{font-size:20px;font-weight:750;line-height:1.3;padding-left:12px;border-left:4px solid var(--text)}
+#m-body .ent .c{font-size:15px;line-height:1.7}
+#m-body .ent .c b{font-weight:650}
+#m-body .dgm{margin-top:24px}
+#m-body .notes,#m-body .plain{margin-top:20px}
+#m-body .tblwrap{padding-top:22px}
+#m-body .tblwrap figcaption,#m-body .ojo>b{font-size:16px;font-weight:750}
+#m-body .tblwrap figcaption{padding:0 24px 14px}
+#m-body .ojo{padding:26px 24px}
+@media screen and (max-width:640px){#m-body .blk{margin-bottom:40px}#m-body .blk-h h2{font-size:22px}#m-body .ent{padding:24px 16px 26px}#m-body .ent h3{font-size:17.5px}}
+/* Láminas: mismo orden de lectura */
+.lam h2{margin-bottom:4px}
+.lam .lam-idea{font-size:16px}
+.lam .dgm,.lam .notes,.lam .plain{margin-top:10px}
+#themeSeg{flex:none;flex-wrap:nowrap}
+#themeSeg button{padding:0 7px;display:inline-flex;align-items:center}
+#themeSeg svg{width:16px;height:16px}
 #printSheet{display:none}
 @media print{
   .top,.subbar,.exambar,.row-btns{display:none!important}body{background:#fff;color:#000}
@@ -390,8 +512,10 @@ mark.fill{background:transparent;color:var(--text);font-weight:700;border-bottom
   #printSheet .ent,#printSheet .ojo,#printSheet tr{break-inside:avoid}
   #printSheet .sheet{overflow:visible}
   #printSheet .ent{padding:9px 12px}
-  #printSheet .ent .c{font-size:12.5px}#printSheet .ent .more,#printSheet .tbl{font-size:11.5px}
-  @page{margin:14mm}
+  #printSheet .ent .c{font-size:12.5px}#printSheet .notes,#printSheet .tbl{font-size:11px}
+  body.printing,#printSheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printSheet .dgm{margin-top:10px;font-size:10px}#printSheet .nd{padding:6px}#printSheet .nd>b{font-size:10.5px}#printSheet .dgm{break-inside:avoid}
+  @page{size:landscape;margin:10mm}
 }
 
 
@@ -441,7 +565,10 @@ mark.fill{background:transparent;color:var(--text);font-weight:700;border-bottom
         <button type="button" data-scope="prio" aria-pressed="false" title="Núcleo esencial">Esencial</button>
         <button type="button" data-scope="total" aria-pressed="true" title="Temario completo">Completo</button>
       </div>
-      <button type="button" class="icon-btn" id="themeBtn" hidden></button>
+      <div class="seg seg-sm" id="themeSeg" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="light" aria-label="Modo claro" title="Modo claro"></button>
+        <button type="button" data-theme-set="dark" aria-label="Modo oscuro" title="Modo oscuro"></button>
+      </div>
     </div>
   </div>
 </header>
@@ -460,7 +587,7 @@ const D={"BLOQUES":[{"id":"naturaleza","n":1,"t":"Naturaleza y dimensiones del c
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(«.+?»)\*/g,'<em>$1</em>');
 const stripMd=s=>String(s).replace(/\*\*/g,'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wsample=(arr,n,wf)=>arr.map(x=>({x,k:Math.pow(Math.random(),1/Math.max(.01,wf(x)))})).sort((a,b)=>b.k-a.k).slice(0,n).map(o=>o.x);
@@ -483,11 +610,24 @@ const ICON={
   left:svg('<path d="M15 6l-6 6 6 6"/>'),
   right:svg('<path d="M9 6l6 6-6 6"/>'),
   down:svg('<path d="M6 9l6 6 6-6"/>'),
+  menu:svg('<path d="M4 6h16M4 12h16M4 18h16"/>'),
   search:svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
   help:svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'),
   flip:svg('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'),
   retry:svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')
 };
+
+const BICON={
+  naturaleza:svg('<path d="M3 8h8M8 5l3 3-3 3M21 16h-8M16 13l-3 3 3 3"/>'),
+  causas:svg('<path d="M12 3v8M12 11l-6 8M12 11l6 8M12 11v9"/>'),
+  resolucion:svg('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+  negociacion:svg('<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/>'),
+  capacitacion:svg('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>'),
+  carrera:svg('<path d="M3 20h5v-5h5v-5h5V5h3"/>'),
+  cambio:svg('<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>')
+};
+const bicon=id=>`<span class="bicon">${BICON[id]||''}</span>`;
+const ring=(pct,label)=>`<span class="ring" role="img" aria-label="${label}: ${pct}%" style="--p:${pct}"><span>${pct}%</span></span>`;
 
 /* ===== Persistencia local (una sola clave con namespace por materia) ===== */
 const KEY='lexmind_guide_habilidades-gerenciales-p1_v2';
@@ -508,10 +648,7 @@ const setPref=(k,v)=>{ST.prefs[k]=v;save()};
 const isEmbedded=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 let THEME=document.documentElement.getAttribute('data-theme')||'light';
 function paintThemeBtn(){
-  const b=$('#themeBtn');if(!b)return;
-  b.innerHTML=THEME==='dark'?ICON.sun:ICON.moon;
-  b.setAttribute('aria-label',THEME==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro');
-  b.title=THEME==='dark'?'Modo claro':'Modo oscuro';
+  $$('#themeSeg button').forEach(b=>{const t=b.dataset.themeSet;b.innerHTML=t==='dark'?ICON.moon:ICON.sun;b.setAttribute('aria-pressed',String(THEME===t))});
 }
 function applyTheme(t){THEME=t;document.documentElement.setAttribute('data-theme',t);paintThemeBtn()}
 window.addEventListener('storage',e=>{
@@ -699,21 +836,25 @@ function renderPortada(){
     const s=blockStats(b.id);
     const nc=B.filter(c=>c.blk===b.id&&inScope(c.p)).length;
     return `<article class="brow">
-      <span class="bnum">${pad2(b.n)}</span><h3><button type="button" class="bopen" data-go="mapa" data-blk="${b.id}">${esc(b.t)}</button></h3>
+      ${bicon(b.id)}<span class="bnum">${pad2(b.n)}</span>
+      <h3><button type="button" class="bopen" data-go="mapa" data-blk="${b.id}">${esc(b.t)}</button></h3>
+      <span class="bar" role="img" aria-label="Dominio: ${s.pct}%"><i style="width:${s.pct}%"></i></span>
       <span class="bmeta" title="${s.total} reactivos">${nc} ${nc===1?'concepto':'conceptos'} · ${s.pct}%</span>
       <div class="bpills"><button type="button" class="pill" data-go="laminas" data-blk="${b.id}">Láminas</button><button type="button" class="pill" data-go="tarjetas" data-blk="${b.id}">Tarjetas</button><button type="button" class="pill" data-go="practica" data-blk="${b.id}">Práctica</button></div>
     </article>`;
   }).join('');
   const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
   root.innerHTML=`
-    <header class="home-h"><h1>Conflictos, negociación y capacitación</h1></header>
-    <div class="prog" aria-label="Tu progreso">
-      <span>${all.pct}% dominado · ${all.ok} de ${all.total} tarjetas · ${plural(sess,'autoevaluación','autoevaluaciones')} · ${plural(prac,'práctica','prácticas')}</span>
-      <span class="bar"><i style="width:${all.pct}%"></i></span>
+    <div class="home-top">
+      ${ring(all.pct,'Dominio general')}
+      <div>
+        <header class="home-h"><h1>Conflictos, negociación y capacitación</h1></header>
+        <p class="prog" aria-label="Tu progreso">${all.ok} de ${all.total} tarjetas dominadas · ${plural(sess,'autoevaluación','autoevaluaciones')} · ${plural(prac,'práctica','prácticas')}</p>
+        <div class="cta">${cta}<button type="button" class="btn" id="quickEval">Autoevaluación rápida</button><button type="button" class="btn" id="pdfBtn">PDF visual</button></div>
+      </div>
     </div>
-    <div class="cta">${cta}<button type="button" class="btn" id="quickEval">Autoevaluación rápida</button><button type="button" class="btn" id="pdfBtn">PDF visual</button></div>
     <h2 class="sr">Bloques del temario</h2>
-    <section class="sheet">${rows}</section>
+    <section class="bgrid">${rows}</section>
     <div class="foot-act"><span id="resetBox"><button type="button" class="btn ghost sm" id="resetBtn">Reiniciar progreso</button></span></div>`;
 }
 /* Hoja imprimible con todos los conceptos del alcance actual (se guarda como PDF desde el diálogo de impresión) */
@@ -764,6 +905,54 @@ function famHTML(f,withTitle){
 }
 const keyPoint=c=>[...String(c).matchAll(/\*\*(.+?)\*\*/g)].map(x=>x[1].replace(/[.:;,]+$/,'')).slice(0,3).join(' · ');
 
+/* ===== Esquemas: cada concepto muestra sus datos UNA sola vez =====
+   t: flow = secuencia · cards = clasificación · vs = contraste
+   n: [término, descripción]; si la descripción es un número, se toma del punto (pts) con ese índice
+   used: puntos ya representados en el esquema; los demás salen como nota. <b> permite taparlos en el Mapa */
+const DG={
+ 'Manejo de conflictos':{t:'flow',n:[['Identificar'],['Analizar'],['Solucionar']],used:[0]},
+ 'Cinco niveles o tipos de conflicto':{t:'cards',root:'Tipos de conflicto',n:[['Intrapersonal',0],['Interpersonal',1],['Intragrupal',2],['Intergrupal',3],['Organizacional',4]]},
+ 'Conflicto funcional vs. disfuncional':{t:'vs',root:'Efectos del conflicto',n:[['Funcional',['Permite expresar opiniones','Estimula la creatividad','Favorece el pensamiento crítico','Enseña desde otras perspectivas']],['Disfuncional',['Estrés','Frustración','Menor productividad','Deterioro del ambiente laboral']]],used:[0,1]},
+ 'Cinco dimensiones del conflicto (I-V-C-E-E)':{t:'cards',root:'Dimensiones del conflicto',n:[['Intereses',0],['Valores',1],['Comunicación',2],['Emocional',3],['Estructural',4]]},
+ 'Cuatro raíces del conflicto':{t:'cards',root:'Raíces del conflicto',n:[['Mala comunicación',0],['Diferencias de intereses',1],['Falta de recursos',2],['Diferencias personales',3]]},
+ 'Percepción del conflicto':{t:'cards',root:'Una observación directa de supervisión (ejemplo)',n:[['Un colaborador','La interpreta como retroalimentación útil.'],['Otro','La vive como un ataque personal.']],used:[0]},
+ 'Cinco factores que moldean la percepción':{t:'cards',root:'Percepción',n:[['Experiencias','Experiencias personales anteriores.'],['Emociones','Emociones y estado de ánimo del momento.'],['Creencias','Creencias y valores propios.'],['Expectativas','Expectativas sobre la intención de los demás.'],['Interpretación','Interpretación de palabras, gestos y comportamientos.']],used:[0,1,2,3,4]},
+ 'Inteligencia emocional y sus cuatro competencias':{t:'flow',n:[['Autoconocimiento','Me conozco.'],['Autocontrol','Me regulo.'],['Empatía','Comprendo al otro.'],['Habilidades sociales','Interactúo con eficacia.']],used:[1]},
+ 'Siete recomendaciones para manejar conflictos (E-A-P-I-F-O-B)':{t:'flow',n:[['Controlar las emociones',0],['Crear una atmósfera adecuada',1],['Reconocer percepciones',2],['Concentrarse en los intereses',3],['Mirar hacia el futuro',4],['Generar opciones',5],['Buscar acuerdos de beneficio mutuo',6]]},
+ 'Ocho barreras para resolver conflictos':{t:'cards',root:'8 barreras en 4 pares lógicos',pair:true,n:[['Mala comunicación','Falta de información'],['Falta de empatía','Emociones negativas'],['Actitud defensiva','Prejuicios'],['Intereses personales rígidos','Falta de negociación']],used:[0]},
+ 'El conflicto como oportunidad de mejora':{t:'flow',n:[['Mejorar'],['Aprender'],['Innovar'],['Fortalecer'],['Alcanzar objetivos']]},
+ 'Concepto y elementos de la negociación (C-I-O-A-R)':{t:'cards',root:'Negociación',n:[['Comunicación'],['Intereses'],['Opciones'],['Acuerdos'],['Relación']]},
+ 'Capacitación vs. desarrollo':{t:'flow',n:[['Capacitación','Sienta las bases.'],['Desarrollo','Las perfecciona a largo plazo.']]},
+ 'Importancia estratégica (A-C-R) y detección de necesidades (DNC)':{t:'cards',root:'Capacitar impulsa',n:[['Adaptabilidad','Ante cambios.'],['Competitividad','Por calidad superior.'],['Retención de talento','Al demostrar compromiso con el personal.']]},
+ 'Cinco tipos de capacitación (I-T-B-A-L)':{t:'flow',n:[['De inducción',0],['Técnica',1],['En habilidades blandas',2],['De actualización',3],['Para puestos de liderazgo',4]]},
+ 'Seis métodos y técnicas de capacitación (P-L-T-S-R-A)':{t:'cards',root:'Métodos de capacitación',n:[['Cursos presenciales','Asistencia física al aula.'],['Cursos en línea','Formación flexible a distancia.'],['Talleres',1],['Simulaciones',2],['Role playing',3],['Aprendizaje en el puesto',4]],used:[0]},
+ 'Desarrollo profesional (C-P-D-P): planes de carrera vs. sucesión':{t:'vs',root:'Desarrollo profesional',n:[['Planes de carrera','Diseñan la ruta estratégica para que un colaborador crezca profesionalmente.'],['Sucesión','Prepara relevos con potencial para cubrir puestos clave ante retiros, ascensos o bajas.']]},
+ 'Evaluación de la capacitación (3 niveles y 7 indicadores)':{t:'flow',n:[['Antes y después',0],['Siete indicadores (P-E-V-Q-T-A-D)',1],['Retorno de inversión (ROI)',2]]},
+ 'Cinco aplicaciones tecnológicas en la capacitación':{t:'cards',root:'Tecnología en la capacitación',n:[['Plataformas LMS'],['Cursos virtuales'],['Inteligencia artificial'],['Realidad virtual'],['Microaprendizaje']]},
+ 'Habilidades blandas y desarrollo de líderes':{t:'cards',root:'Habilidades blandas',n:[['Comunicación'],['Trabajo en equipo'],['Liderazgo'],['Resolución de conflictos'],['Inteligencia emocional']]},
+ 'Coaching vs. mentoring':{t:'vs',root:'Formas de acompañamiento',n:[['Coaching','Preguntas y reflexión para que la persona descubra sus propias soluciones.'],['Mentoring','Alguien de mayor trayectoria orienta y aconseja desde su experiencia.']]},
+ 'Adaptación al cambio (4 ejes) y retención del talento':{t:'cards',root:'Adaptación al cambio',n:[['Nuevas tecnologías'],['Cambios organizacionales'],['Nuevos procesos de trabajo'],['Adaptación humana']]},
+ 'Diseño de un programa de capacitación en 6 pasos (D-D-E-S-I-E)':{t:'flow',n:[['Detectar necesidades'],['Definir objetivos'],['Elegir contenidos'],['Seleccionar métodos'],['Implementar'],['Evaluar resultados']]}
+};
+/* Texto de un punto sin su numeración ni el término inicial en negrita (ya es el título de la casilla) */
+const ptBody=t=>{const x=String(t).replace(/^\d+\.\s*/,'').replace(/^\*\*.+?\*\*\s*/,'').replace(/^:\s*/,'');return cap(x)};
+function diagHTML(it){
+  const d=DG[it.t],pts=it.pts||[];
+  if(!d)return pts.length?`<ul class="plain">${pts.map(p=>`<li>${md(p)}</li>`).join('')}</ul>`:'';
+  const used=new Set(d.used||[]);
+  const body=v=>{
+    if(v===undefined)return '';
+    if(typeof v==='number'){used.add(v);return `<p>${md(ptBody(pts[v]))}</p>`}
+    if(Array.isArray(v))return `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    return d.pair?`<b>${esc(v)}</b>`:`<p>${esc(v)}</p>`;
+  };
+  const flow=d.t==='flow';
+  const cells=d.n.map(([t,v],i)=>`<li>${flow?`<i aria-hidden="true">${i+1}</i>`:''}<div class="nd"><b>${esc(t)}</b>${body(v)}</div></li>`).join('');
+  const rest=pts.filter((_,i)=>!used.has(i));
+  return `<div class="dgm">${flow?'':`<div class="dg-root"><span>${esc(d.root)}</span></div>`}<ol class="dg dg-${d.t}${d.pair?' pair':''}" style="--cols:${d.n.length}">${cells}</ol></div>
+    ${rest.length?`<ul class="notes">${rest.map(p=>`<li>${md(p)}</li>`).join('')}</ul>`:''}`;
+}
+
 /* ===== Láminas (reemplazo nativo de presentaciones) ===== */
 const LM={blk:'all',view:pref('lamView','car'),idx:pref('lamIdx',0)};
 function buildLaminas(){
@@ -786,15 +975,15 @@ function buildLaminas(){
 }
 const lamList=()=>buildLaminas().filter(s=>LM.blk==='all'||s.blk===LM.blk);
 function lamHTML(s){
-  const tag=`<span class="lam-tag"><i>${pad2(s.n)}</i>${esc(blkName(s.blk))}</span>`;
+  const tag=`<span class="lam-tag">${bicon(s.blk)}<i>${pad2(s.n)}</i>${esc(blkName(s.blk))}</span>`;
   let h='';
   if(s.kind==='inicio'){
-    h=`<h2>${esc(s.b.t)}</h2><p class="lam-idea">${esc(s.b.intro||'')}</p><div class="lam-names">${s.names.map(n=>`<span class="tagc">${esc(n)}</span>`).join('')}</div>`;
+    h=`<h2>${esc(s.b.t)}</h2><p class="lam-idea">${esc(s.b.intro||'')}</p><ol class="lam-names">${s.names.map((n,i)=>`<li class="tagc"><i>${pad2(i+1)}</i>${esc(n)}</li>`).join('')}</ol>`;
   }else if(s.kind==='concepto'){
     const it=s.it,key=keyPoint(it.c);
     h=`<h2>${esc(it.t)}${it.comp?' <span class="badge sm warn">Profundización</span>':''}</h2><p class="lam-idea">${md(it.c)}</p>
-      ${it.pts?`<ul class="lam-list">${it.pts.map(p=>`<li>${md(p)}</li>`).join('')}</ul>`:''}
-      ${key?`<div class="lam-key"><b>Punto clave</b><span>${esc(key)}</span></div>`:''}`;
+      ${diagHTML(it)}
+      ${key&&!DG[it.t]?`<div class="lam-key"><b>Punto clave</b><span>${esc(key)}</span></div>`:''}`;
   }else if(s.kind==='tabla'){
     h=`<h2>${esc(s.t.cap)}</h2>${tablaHTML(s.t).replace(/<figcaption>.*?<\/figcaption>/,'')}`;
   }else if(s.kind==='ojo'){
@@ -827,7 +1016,9 @@ function paintLaminas(){
   if(LM.view==='car'){
     const s=list[LM.idx];
     cnt.textContent=`Lámina ${LM.idx+1} / ${n}`;
+    stage.className='car';
     stage.innerHTML=lamHTML(s);
+    $('.lam',stage).tabIndex=0;
     nav.hidden=false;
     nav.innerHTML=`<button type="button" class="btn" id="lam-prev" ${LM.idx===0?'disabled':''}>${ICON.left}<span>Anterior</span></button>
       <span class="bar grow" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${LM.idx+1}"><i style="width:${(LM.idx+1)/n*100}%"></i></span>
@@ -835,6 +1026,7 @@ function paintLaminas(){
     setPref('lamIdx',LM.blk==='all'?LM.idx:pref('lamIdx',0));
   }else{
     cnt.textContent=`${n} láminas`;
+    stage.className='';
     stage.innerHTML=`<div class="lam-flow">${list.map(lamHTML).join('')}</div>`;
     nav.hidden=true;nav.innerHTML='';
   }
@@ -858,18 +1050,22 @@ $('#view-laminas').addEventListener('change',e=>{
 });
 
 /* ===== Mapa de conceptos ===== */
-const M={blk:'all',q:'',cover:false,open:new Set()};
+const M={blk:'all',q:'',under:false,menu:false};
 function renderMapa(){
   M.blk=normBlk(M.blk);
   $('#view-mapa').innerHTML=`
     <h1 class="sr">Mapa de conceptos</h1>
     <div class="subbar" id="m-bar">
       <div class="subbar-r1">
+        <button type="button" class="burger" id="m-burger" aria-expanded="false" aria-controls="m-menu" aria-label="Bloques y opciones">${ICON.menu}</button>
         <label class="search">${ICON.search}<input type="search" id="m-q" placeholder="Buscar concepto…" aria-label="Buscar concepto" autocomplete="off" value="${esc(M.q)}"></label>
-        <label class="switch"><input type="checkbox" id="m-cover" ${M.cover?'checked':''}><span class="sw"></span><span>Tapar definiciones</span></label>
+        <span id="m-active"></span>
         <span class="counter" id="m-count" aria-live="polite"></span>
       </div>
-      <div class="subbar-r2"><div class="chips-d">${blockChips(M.blk,'data-mb')}</div><div class="sel-m">${blockSelect('m-sel',M.blk)}</div></div>
+      <div class="menu" id="m-menu" hidden>
+        <div role="group" aria-label="Bloques">${[{id:'all',n:0,t:'Todos los bloques'},...visBlocks()].map(b=>`<button type="button" class="menu-i" data-mb="${b.id}" aria-pressed="${M.blk===b.id}">${b.n?`<i>${pad2(b.n)}</i>`:'<i></i>'}${esc(b.t)}</button>`).join('')}</div>
+        <label class="switch"><input type="checkbox" id="m-under" ${M.under?'checked':''}><span class="sw"></span><span>Subrayar claves</span></label>
+      </div>
     </div>
     <div id="m-body"></div>`;
   paintMapa();
@@ -888,15 +1084,11 @@ function blockHTML(b,q,forPrint){
   }else{
     const items=(b.items||[]).filter(it=>inScope(it.p)&&(!q||mapaMatch(it,q)));
     n=items.length;
-    inner=items.map(it=>{
-      const key=b.id+'|'+it.t,more=!!it.pts,open=forPrint||M.open.has(key);
-      return `<article class="ent${more&&!forPrint?' has-more':''}" data-key="${esc(key)}">
-        <div class="ent-h"><h3>${esc(it.t)}${it.comp?'<span class="badge sm warn">Profundización</span>':''}</h3>
-        ${more&&!forPrint?`<button type="button" class="chev" aria-expanded="${open}" aria-label="Más detalles de ${esc(it.t)}">${ICON.down}</button>`:''}</div>
+    inner=items.map(it=>`<article class="ent">
+        <div class="ent-h"><h3>${esc(it.t)}${it.comp?'<span class="badge sm warn">Profundización</span>':''}</h3></div>
         <p class="c">${md(it.c)}</p>
-        ${more?`<ul class="more"${open?'':' hidden'}>${it.pts.map(p=>`<li>${md(p)}</li>`).join('')}</ul>`:''}
-      </article>`;
-    }).join('');
+        ${diagHTML(it)}
+      </article>`).join('');
     if(n&&!q){
       if(b.tabla&&(SCOPE==='total'||b.tabla.p))inner+=tablaHTML(b.tabla);
       if(b.ojo)inner+=`<aside class="ojo"><b>Para no confundir</b><ul>${b.ojo.map(p=>`<li>${md(p)}</li>`).join('')}</ul></aside>`;
@@ -905,7 +1097,7 @@ function blockHTML(b,q,forPrint){
   if(!n)return '';
   const bar=forPrint?'':`<div class="practice-bar"><span>Practicar:</span><button type="button" class="pill" data-go="tarjetas" data-blk="${b.id}">Tarjetas</button><button type="button" class="pill" data-go="practica" data-blk="${b.id}">Práctica</button><button type="button" class="pill" data-go="autoeval" data-blk="${b.id}">Autoevaluación</button></div>`;
   return `<section class="blk" data-n="${n}"${forPrint?'':` id="mb-${b.id}"`}>
-    <header class="blk-h"><span class="bnum">${pad2(bn)}</span><h2>${esc(b.t)}</h2></header>
+    <header class="blk-h">${bicon(b.id)}<span class="bnum">${pad2(bn)}</span><h2>${esc(b.t)}</h2></header>
     <div class="sheet">${inner}${bar}</div>
   </section>`;
 }
@@ -914,36 +1106,32 @@ function paintMapa(){
   const html=MAPA.filter(b=>(M.blk==='all'||b.id===M.blk)&&blkHasMapa(b)).map(b=>blockHTML(b,q,false)).join('');
   const body=$('#m-body');
   body.innerHTML=html||'<p class="empty">No hay conceptos que coincidan con la búsqueda.</p>';
-  if(M.cover)$$('.ent .c b, .ent .more b',body).forEach(x=>{x.className='hid';x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label','Palabra tapada. Mostrar')});
+  body.classList.toggle('under',M.under);
+  const cur=BLK[M.blk];
+  $('#m-active').innerHTML=M.blk!=='all'&&cur?`<button type="button" class="chip on" data-mb="all" aria-label="Quitar filtro de bloque">${pad2(cur.n)} ${esc(cur.short)} ✕</button>`:'';
   const n=sum($$('.blk',body).map(x=>+x.dataset.n));
   $('#m-count').textContent=(q||M.blk!=='all')&&n?`${n} ${n===1?'resultado':'resultados'}`:'';
-}
-function toggleEnt(ent){
-  const list=$('.more',ent),btn=$('.chev',ent);if(!list)return;
-  const open=list.hidden;list.hidden=!open;btn.setAttribute('aria-expanded',String(open));
-  if(open)M.open.add(ent.dataset.key);else M.open.delete(ent.dataset.key);
 }
 RENDER.mapa=renderMapa;
 GOTO.mapa=blk=>{M.blk=normBlk(blk);M.q='';DIRTY.mapa=true};
 const mapaView=$('#view-mapa');
 mapaView.addEventListener('input',e=>{if(e.target.id==='m-q'){M.q=e.target.value;paintMapa()}});
 mapaView.addEventListener('change',e=>{
-  if(e.target.id==='m-cover'){M.cover=e.target.checked;paintMapa()}
-  else if(e.target.id==='m-sel'){M.blk=e.target.value;paintMapa();window.scrollTo(0,0)}
+  if(e.target.id==='m-under'){M.under=e.target.checked;$('#m-body').classList.toggle('under',M.under)}
 });
+function mapaMenu(open){
+  const m=$('#m-menu');if(!m)return;
+  M.menu=open;m.hidden=!open;$('#m-burger').setAttribute('aria-expanded',String(open));
+}
 mapaView.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');
   if(g){goTo(g.dataset.go,g.dataset.blk);return}
+  if(e.target.closest('#m-burger')){mapaMenu($('#m-menu').hidden);return}
   const c=e.target.closest('[data-mb]');
-  if(c){M.blk=c.dataset.mb;$$('[data-mb]',mapaView).forEach(x=>x.setAttribute('aria-pressed',String(x===c)));$('#m-sel').value=M.blk;paintMapa();return}
-  const h=e.target.closest('b.hid');
-  if(h){h.classList.remove('hid');['tabindex','role','aria-label'].forEach(a=>h.removeAttribute(a));return}
-  const ent=e.target.closest('.ent.has-more');
-  if(ent&&!String(window.getSelection()))toggleEnt(ent);
+  if(c){M.blk=c.dataset.mb;$$('.menu-i',mapaView).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mb===M.blk)));mapaMenu(false);paintMapa();window.scrollTo(0,0)}
 });
-mapaView.addEventListener('keydown',e=>{
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches('b.hid')){e.preventDefault();e.target.click()}
-});
+document.addEventListener('click',e=>{if(TAB==='mapa'&&e.target.isConnected&&!e.target.closest('#m-menu,#m-burger'))mapaMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TAB==='mapa'&&$('#m-menu')&&!$('#m-menu').hidden){mapaMenu(false);$('#m-burger').focus()}});
 
 /* ===== Tarjetas (flashcards con seguimiento de dominio) ===== */
 const F={opts:Object.assign({kind:'lagunas',nivel:'normal',blk:'all',pend:false,falladas:false,azar:false,auto:true},pref('fopts',{})),
@@ -994,8 +1182,8 @@ function buildDeck(){
 function faceFront(x){
   const h=hardOn();
   if(x.kind==='L')return `<span class="fc-kind">Completa la frase</span><p class="stmt">${withBlank(h?hardText(x):x.t,'<span class="blank"></span>')}</p>`;
-  if(x.kind==='M')return `<span class="fc-kind">Enumera</span><p class="stmt">Menciona ${esc(x.q.q)}.</p>${h?'':`<p class="hint">Se piden ${x.q.pide}.</p>`}`;
-  return `<span class="fc-kind">Clasifica</span><p class="muted">${h?'¿A qué clase pertenece?':esc(x.q.fam.preg)}</p><p class="big">«${esc(x.q.item.n)}»</p>`;
+  if(x.kind==='M')return `<span class="fc-kind">Enumera</span><p class="stmt">Menciona ${esc(x.q.q)}.</p>`;
+  return `<span class="fc-kind">Clasifica</span><p class="muted">${h?'¿A qué clase pertenece?':esc(x.q.fam.preg)}</p><blockquote class="cita">«${esc(x.q.item.n)}»</blockquote>`;
 }
 function faceBack(x){
   if(x.kind==='L')return `<span class="fc-kind">Respuesta</span><p class="big">${esc(x.c.name)}</p><p class="sentence">${withBlank(x.t,`<mark class="fill">${esc(x.c.name)}</mark>`)}</p>`;
@@ -1308,11 +1496,11 @@ function paintPractice(){
       <div class="opts" role="group" aria-label="Opciones">${q.opts.map((o,k)=>`<button type="button" class="opt${q.done?(o===q.c?' good':o===q.pick?' bad':''):''}" data-qo="${k}" ${q.done?'disabled':''}><span class="rb"></span>${esc(o.name)}</button>`).join('')}</div>
       <div class="fb-box">${q.fb}</div>${q.done?nextBtn():''}</div>`;
   }else if(q.type==='clasificar'){
-    h=`${prHead(`<span class="badge sm">${esc(blkName(q.q.blk))}</span>`)}<div class="q-card"><span class="fc-kind">Clasifica</span><p class="muted">${esc(q.q.fam.preg)}</p><p class="big">«${esc(q.q.item.n)}»</p>
+    h=`${prHead(`<span class="badge sm">${esc(blkName(q.q.blk))}</span>`)}<div class="q-card"><span class="fc-kind">Clasifica</span><p class="muted">${esc(q.q.fam.preg)}</p><blockquote class="cita">«${esc(q.q.item.n)}»</blockquote>
       <div class="opts" role="group" aria-label="Opciones">${q.opts.map((c,k)=>`<button type="button" class="opt${q.done?(c===q.q.cls?' good':c===q.pick?' bad':''):''}" data-qo="${k}" ${q.done?'disabled':''}><span class="rb"></span>${esc(c.n)}</button>`).join('')}</div>
       <div class="fb-box">${q.fb}</div>${q.done?nextBtn():''}</div>`;
   }else if(q.type==='mencionar'){
-    h=`${prHead(`<span class="badge sm">${esc(blkName(q.q.blk))}</span>`)}<div class="q-card"><span class="fc-kind">Enumera</span><p class="stmt">Menciona ${esc(q.q.q)}.</p><p class="hint">Se piden ${q.q.pide}.</p>
+    h=`${prHead(`<span class="badge sm">${esc(blkName(q.q.blk))}</span>`)}<div class="q-card"><span class="fc-kind">Enumera</span><p class="stmt">Menciona ${esc(q.q.q)}.</p>
       <textarea class="ta" id="pr-ta" rows="4" placeholder="Un concepto por renglón" aria-label="Respuesta" spellcheck="false" ${q.done?'disabled':''}>${esc(q.txt)}</textarea>
       ${q.done?'':'<div class="row-btns"><button type="button" class="btn primary" id="pr-check">Verificar</button></div>'}
       <div class="fb-box">${q.fb}</div>${q.done?nextBtn():''}</div>`;
@@ -1596,7 +1784,7 @@ function pickExam(){
 function startSession(){
   const ex=pickExam();
   if(!ex.items.length&&!ex.cl.length)return false;
-  S.exam=ex;S.res=null;S.sc=null;S.confirm=false;S.filtro='todas';S.stage='exam';
+  S.exam=ex;S.res=null;S.sc={};S.confirm=false;S.filtro='todas';S.stage='exam';
   return true;
 }
 function quickEval(){
@@ -1661,46 +1849,76 @@ function renderCfg(root){
 const answeredQ=st=>st.txt.trim().length>0;
 const answeredAll=()=>S.exam.items.filter(i=>i.ans.trim()).length+S.exam.cl.filter(answeredQ).length;
 const totalQ=()=>S.exam.items.length+S.exam.cl.length;
+/* Hoja impresa: línea de respuesta, clave por reactivo y autocalificación al momento */
+function paperHTML(id,r){
+  const v=S.sc[id];
+  return `<div class="paper"><span class="ansline" aria-hidden="true"></span><button type="button" class="btn sm ghost" data-key="${id}" aria-expanded="${!!v}">${v?'Ocultar clave':'Mostrar clave'}</button></div>
+    <div class="keybox" id="key-${id}"${v?'':' hidden'}>${keyHTML(r)}<div class="selfmark" role="group" aria-label="Autocorrección"><button type="button" class="btn sm" data-sc="${id}" data-v="ok" aria-pressed="${v==='ok'}">La acerté</button><button type="button" class="btn sm" data-sc="${id}" data-v="bad" aria-pressed="${v==='bad'}">La fallé</button></div></div>`;
+}
 function qHTML(st,i,paper){
   const q=st.q;let body='';
   if(q.kind==='lista'){
-    body=`<p class="prompt">Menciona ${esc(q.q)}.</p><p class="hint">Se piden ${q.pide}.</p>`+
-      (paper?'':`<textarea class="ta" id="ct-${i}" data-ct="${i}" rows="4" placeholder="Un concepto por renglón" aria-label="Respuesta ${i+1}" autocomplete="off" spellcheck="false">${esc(st.txt)}</textarea>`);
+    body=`<p class="prompt">Menciona ${esc(q.q)}.</p>`+
+      (paper?'':`<textarea class="ta" id="ct-${i}" data-ct="${i}" rows="3" placeholder="Un concepto por renglón" aria-label="Respuesta ${i+1}" autocomplete="off" spellcheck="false">${esc(st.txt)}</textarea>`);
   }else{
-    body=`<p class="prompt">${esc(q.fam.preg)}</p><p class="big">«${esc(q.item.n)}»</p>`+
-      (paper?'':`<input class="ans wide" type="text" id="ct-${i}" data-ct="${i}" placeholder="Escribe la clase" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.txt)}">`);
+    body=`<p class="prompt">${esc(q.fam.preg)}</p><blockquote class="cita">«${esc(q.item.n)}»</blockquote>`;
+    if(!paper)body+=S.exam.nivel==='normal'
+      ?`<div class="choices" role="group" aria-label="Respuesta ${i+1}">${q.fam.clases.map(c=>`<button type="button" class="choice" data-pick="${i}" data-val="${esc(c.n)}" aria-pressed="${st.txt===c.n}">${esc(c.n)}</button>`).join('')}</div>`
+      :`<input class="ans wide" type="text" id="ct-${i}" data-ct="${i}" placeholder="Escribe la clase" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.txt)}">`;
   }
-  return `<li class="q" id="c-${i}"><span class="num">${i+1}.</span><div>${body}</div></li>`;
+  if(paper)body+=paperHTML('C'+i,{part:'C',stt:st});
+  return `<li class="q" id="c-${i}"><span class="num">${i+1}.</span><div class="q-b">${body}</div></li>`;
 }
 function renderExam(root){
   const E=S.exam,paper=E.paper;
   const hasL=E.items.length>0,hasC=E.cl.length>0,panel=hasL&&E.list.length>0;
   const qsL=E.items.map((it,i)=>{
     const blank=paper?`<span class="paper-blank">${i+1}</span>`:`<input class="ans" id="a-${i}" data-i="${i}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Laguna ${i+1}" value="${esc(it.ans)}"><button class="clr" type="button" data-clr="${i}" aria-label="Borrar respuesta ${i+1}" ${it.ans?'':'hidden'}>×</button>`;
-    return `<li class="q${i===E.active?' active':''}" id="q-${i}"><span class="num">${i+1}.</span><p class="stmt">${withBlank(it.t,blank)}</p></li>`;
+    return `<li class="q${!paper&&i===E.active?' active':''}" id="q-${i}"><span class="num">${i+1}.</span><div class="q-b"><p class="stmt">${withBlank(it.t,blank)}</p>${paper?paperHTML('L'+i,{part:'L',it}):''}</div></li>`;
   }).join('');
   const listPanel=panel?`<aside class="listpanel" id="listpanel" aria-label="Lista de conceptos"><h3>Lista de conceptos</h3><p>${E.list.length} conceptos para ${E.items.length} frases.</p><div class="chips">${E.list.map(c=>`<button type="button" class="chip" data-c="${c.id}"${paper?' tabindex="-1"':''}>${esc(c.name)}</button>`).join('')}</div></aside>`:'';
   const partL=hasL?`<section class="part"><h3>Parte I · Completar frases <small>${E.items.length} reactivos</small></h3>
     <div class="examgrid${panel?'':' solo'}">${listPanel}<ol class="qs">${qsL}</ol></div></section>`:'';
   const partC=hasC?`<section class="part"><h3>Parte ${hasL?'II':'I'} · Clasificación <small>${E.cl.length} reactivos</small></h3>
-    <ol class="qs" style="max-width:820px">${E.cl.map((st,i)=>qHTML(st,i,paper)).join('')}</ol></section>`:'';
+    <ol class="qs qs-cl">${E.cl.map((st,i)=>qHTML(st,i,paper)).join('')}</ol></section>`:'';
   root.innerHTML=`<div class="exambar"><span class="timer" id="timer" role="timer">--:--</span><span class="info" id="prog"></span><div class="acts" id="acts"></div></div>
-    ${partL}${partC}${panel&&!paper?'<button class="btn primary sheetbtn" type="button" id="sheetbtn">Conceptos</button>':''}`;
+    ${partL}${partC}<div class="exam-end" id="acts-end"></div>${panel&&!paper?'<button class="btn primary sheetbtn" type="button" id="sheetbtn">Conceptos</button>':''}`;
+  const toKey=()=>{clearInterval(S.timer);S.stage='self';renderAuto();window.scrollTo(0,0)};
   const refresh=()=>{
-    if(paper)$('#prog').textContent=`${totalQ()} reactivos`;
-    else $('#prog').textContent=`${answeredAll()} de ${totalQ()} contestadas`;
+    const marked=Object.values(S.sc).filter(Boolean).length;
+    $('#prog').textContent=paper?(marked?`${marked} de ${totalQ()} calificadas`:`${totalQ()} reactivos`):`${answeredAll()} de ${totalQ()} contestadas`;
     if(!paper){
       const used=new Set(E.items.map(i=>norm(i.ans)));
       $$('.chip[data-c]',root).forEach(ch=>ch.classList.toggle('used',used.has(norm(byId[ch.dataset.c].name))));
     }
     const left=totalQ()-answeredAll();
-    $('#acts').innerHTML=paper?'<button class="btn sm primary" type="button" id="fin-paper">Revisar con la clave</button>'
-      :S.confirm?`<span class="info">${left?`Quedan ${left} sin contestar. `:''}¿Entregar?</span><button class="btn sm primary" type="button" id="fin-yes">Entregar</button><button class="btn sm ghost" type="button" id="fin-no">Seguir</button>`
-      :'<button class="btn sm" type="button" id="fin">Terminar sesión</button>';
-    const y=$('#fin-yes'),n=$('#fin-no'),f=$('#fin'),p=$('#fin-paper');
-    if(y)y.onclick=()=>finish('entregado');if(n)n.onclick=()=>{S.confirm=false;refresh()};if(f)f.onclick=()=>{S.confirm=true;refresh()};
-    if(p)p.onclick=()=>{clearInterval(S.timer);S.sc={};S.stage='self';renderAuto();window.scrollTo(0,0)};
+    const html=paper?`<button class="btn sm primary" type="button" data-fin="paper">${marked===totalQ()?'Ver resultado':'Revisar con la clave'}</button>`
+      :S.confirm?`<span class="info">${left?`Quedan ${left} sin contestar. `:''}¿Entregar?</span><button class="btn sm primary" type="button" data-fin="yes">Entregar</button><button class="btn sm ghost" type="button" data-fin="no">Seguir</button>`
+      :'<button class="btn sm primary" type="button" data-fin="ask">Terminar sesión</button>';
+    ['#acts','#acts-end'].forEach(sel=>{
+      const box=$(sel);box.innerHTML=html;
+      $$('[data-fin]',box).forEach(btn=>btn.onclick=()=>{
+        const k=btn.dataset.fin;
+        if(k==='yes')finish('entregado');
+        else if(k==='paper'){if(marked===totalQ()){clearInterval(S.timer);finishPaper()}else toKey()}
+        else{S.confirm=k==='ask';refresh()}
+      });
+    });
   };
+  if(paper){
+    $$('[data-key]',root).forEach(btn=>btn.onclick=()=>{
+      const box=$('#key-'+btn.dataset.key);box.hidden=!box.hidden;
+      btn.textContent=box.hidden?'Mostrar clave':'Ocultar clave';btn.setAttribute('aria-expanded',String(!box.hidden));
+    });
+    /* el estado de aria-pressed lo actualiza el manejador general de autocorrección */
+    $$('[data-sc]',root).forEach(btn=>btn.addEventListener('click',()=>setTimeout(refresh)));
+  }else{
+    $$('[data-pick]',root).forEach(btn=>btn.onclick=()=>{
+      const st=E.cl[+btn.dataset.pick];st.txt=st.txt===btn.dataset.val?'':btn.dataset.val;
+      $$(`[data-pick="${btn.dataset.pick}"]`,root).forEach(x=>x.setAttribute('aria-pressed',String(st.txt===x.dataset.val)));
+      refresh();
+    });
+  }
   const setActive=i=>{E.active=i;$$('.q[id^=q-]',root).forEach((q,k)=>q.classList.toggle('active',k===i))};
   if(!paper){
     $$('input.ans[data-i]',root).forEach(inp=>{
@@ -1721,7 +1939,7 @@ function renderExam(root){
   }
   const tick=()=>{
     const t=$('#timer');if(!t)return;
-    if(E.dur>0){const left=E.start+E.dur-Date.now();t.textContent=fmtTime(left);t.className='timer'+(left<=60000?' crit':left<=300000?' warn':'');if(left<=0)(paper?(()=>{clearInterval(S.timer);S.sc={};S.stage='self';renderAuto()}):()=>finish('tiempo'))()}
+    if(E.dur>0){const left=E.start+E.dur-Date.now();t.textContent=fmtTime(left);t.className='timer'+(left<=60000?' crit':left<=300000?' warn':'');if(left<=0)(paper?toKey:()=>finish('tiempo'))()}
     else{t.textContent=fmtTime(Date.now()-E.start);t.className='timer'}
   };
   refresh();tick();S.timer=setInterval(tick,500);if(AC.beep)BEEP.start();
@@ -1895,11 +2113,10 @@ $('#tabs').addEventListener('keydown',e=>{
   showTab(TABS[n][0],{scroll:false});$('#tab-'+TABS[n][0]).focus();
 });
 
-const tb=$('#themeBtn');
-tb.hidden=isEmbedded;
-tb.addEventListener('click',()=>{
-  const t=THEME==='dark'?'light':'dark';applyTheme(t);
-  try{localStorage.setItem('lexmind-theme',t)}catch(e){}
+$('#themeSeg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-theme-set]');if(!b)return;
+  applyTheme(b.dataset.themeSet);
+  try{localStorage.setItem('lexmind-theme',b.dataset.themeSet)}catch(e){}
 });
 paintThemeBtn();
 
