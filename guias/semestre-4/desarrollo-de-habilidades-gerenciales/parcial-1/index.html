@@ -449,6 +449,23 @@ mark.fill{background:transparent;color:var(--text);font-weight:700;border-bottom
 .notes b{color:var(--text)}
 @media screen and (max-width:959px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-flow.one>li+li::before{display:none}}
 @media screen and (max-width:560px){.dg{grid-template-columns:minmax(0,1fr);gap:8px}.dg>li{padding:12px}.dg-flow>li{padding-left:48px}.dg-flow>li>i{position:absolute;left:12px;top:11px}}
+/* ---------- Diagramas dinámicos: ciclo, lista, escala y tabla integrada ---------- */
+.dg-cycle{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;list-style:none;margin:0;padding:16px;border:1.5px dashed var(--line);border-radius:16px;background:var(--surface-2)}
+.dg-cycle-hub{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:6px 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:12.5px}
+.dg-cycle-hub svg{width:15px;height:15px;flex:none}
+.dg-cycle>li{position:relative;display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-sm)}
+.dg-cycle>li>i{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-style:normal;font-weight:700;font-size:12px;font-family:var(--mono)}
+.dg-cycle>li .nd{border:0;padding:0;background:transparent;min-width:0;flex:1}
+.dg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.dg-list>li{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:11px;border:1px solid var(--border);border-left:3.5px solid var(--primary);background:var(--surface)}
+.dg-list>li>i{flex:none;font-family:var(--mono);font-style:normal;font-size:11.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:2px 7px;border-radius:6px;margin-top:1px}
+.dg-list>li .nd{border:0;padding:0;background:transparent;min-width:0;flex:1}
+.dg-scale{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dg-scale>li{display:flex;align-items:stretch;gap:10px;margin-left:calc(var(--step,0) * 14px)}
+.dg-scale>li>i{flex:none;width:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-style:normal;font-weight:700;font-size:12px;font-family:var(--mono)}
+.dg-scale>li .nd{flex:1;border-color:var(--border);background:var(--surface)}
+@media screen and (max-width:640px){.dg-scale>li{margin-left:0}.dg-cycle{padding:12px}}
+.dgm .tblwrap{margin:0}
 /* ---------- Escritorio ---------- */
 .lam-tag .bicon{width:32px;height:32px;border-radius:9px}.lam-tag .bicon svg{width:18px;height:18px}
 .lam-names{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -906,32 +923,32 @@ function famHTML(f,withTitle){
 const keyPoint=c=>[...String(c).matchAll(/\*\*(.+?)\*\*/g)].map(x=>x[1].replace(/[.:;,]+$/,'')).slice(0,3).join(' · ');
 
 /* ===== Esquemas: cada concepto muestra sus datos UNA sola vez =====
-   t: flow = secuencia · cards = clasificación · vs = contraste
+   t: flow = secuencia · cards = clasificación · vs = contraste · cycle = ciclo continuo · list = lista dinámica · scale = escala progresiva · table = matriz/tabla
    n: [término, descripción]; si la descripción es un número, se toma del punto (pts) con ese índice
    used: puntos ya representados en el esquema; los demás salen como nota. <b> permite taparlos en el Mapa */
 const DG={
  'Manejo de conflictos':{t:'flow',n:[['Identificar'],['Analizar'],['Solucionar']],used:[0]},
- 'Cinco niveles o tipos de conflicto':{t:'cards',root:'Tipos de conflicto',n:[['Intrapersonal',0],['Interpersonal',1],['Intragrupal',2],['Intergrupal',3],['Organizacional',4]]},
- 'Conflicto funcional vs. disfuncional':{t:'vs',root:'Efectos del conflicto',n:[['Funcional',['Permite expresar opiniones','Estimula la creatividad','Favorece el pensamiento crítico','Enseña desde otras perspectivas']],['Disfuncional',['Estrés','Frustración','Menor productividad','Deterioro del ambiente laboral']]],used:[0,1]},
- 'Cinco dimensiones del conflicto (I-V-C-E-E)':{t:'cards',root:'Dimensiones del conflicto',n:[['Intereses',0],['Valores',1],['Comunicación',2],['Emocional',3],['Estructural',4]]},
+ 'Cinco niveles o tipos de conflicto':{t:'scale',root:'Escala de alcance del conflicto',n:[['Intrapersonal',0],['Interpersonal',1],['Intragrupal',2],['Intergrupal',3],['Organizacional',4]]},
+ 'Conflicto funcional vs. disfuncional':{t:'table',root:'Comparativa: efectos del conflicto',cols:['Conflicto funcional','Conflicto disfuncional'],n:[['Permite expresar opiniones','Estrés'],['Estimula la creatividad','Frustración'],['Favorece el pensamiento crítico','Menor productividad'],['Enseña desde otras perspectivas','Deterioro del ambiente laboral']],used:[0,1]},
+ 'Cinco dimensiones del conflicto (I-V-C-E-E)':{t:'list',root:'Dimensiones del conflicto',n:[['Intereses',0],['Valores',1],['Comunicación',2],['Emocional',3],['Estructural',4]]},
  'Cuatro raíces del conflicto':{t:'cards',root:'Raíces del conflicto',n:[['Mala comunicación',0],['Diferencias de intereses',1],['Falta de recursos',2],['Diferencias personales',3]]},
- 'Percepción del conflicto':{t:'cards',root:'Una observación directa de supervisión (ejemplo)',n:[['Un colaborador','La interpreta como retroalimentación útil.'],['Otro','La vive como un ataque personal.']],used:[0]},
- 'Cinco factores que moldean la percepción':{t:'cards',root:'Percepción',n:[['Experiencias','Experiencias personales anteriores.'],['Emociones','Emociones y estado de ánimo del momento.'],['Creencias','Creencias y valores propios.'],['Expectativas','Expectativas sobre la intención de los demás.'],['Interpretación','Interpretación de palabras, gestos y comportamientos.']],used:[0,1,2,3,4]},
- 'Inteligencia emocional y sus cuatro competencias':{t:'flow',n:[['Autoconocimiento','Me conozco.'],['Autocontrol','Me regulo.'],['Empatía','Comprendo al otro.'],['Habilidades sociales','Interactúo con eficacia.']],used:[1]},
- 'Siete recomendaciones para manejar conflictos (E-A-P-I-F-O-B)':{t:'flow',n:[['Controlar las emociones',0],['Crear una atmósfera adecuada',1],['Reconocer percepciones',2],['Concentrarse en los intereses',3],['Mirar hacia el futuro',4],['Generar opciones',5],['Buscar acuerdos de beneficio mutuo',6]]},
- 'Ocho barreras para resolver conflictos':{t:'cards',root:'8 barreras en 4 pares lógicos',pair:true,n:[['Mala comunicación','Falta de información'],['Falta de empatía','Emociones negativas'],['Actitud defensiva','Prejuicios'],['Intereses personales rígidos','Falta de negociación']],used:[0]},
- 'El conflicto como oportunidad de mejora':{t:'flow',n:[['Mejorar'],['Aprender'],['Innovar'],['Fortalecer'],['Alcanzar objetivos']]},
+ 'Percepción del conflicto':{t:'vs',root:'Una observación directa de supervisión (ejemplo)',n:[['Un colaborador','La interpreta como retroalimentación útil.'],['Otro','La vive como un ataque personal.']],used:[0]},
+ 'Cinco factores que moldean la percepción':{t:'cycle',root:'Ciclo perceptual',n:[['Experiencias','Experiencias personales anteriores.'],['Emociones','Emociones y estado de ánimo del momento.'],['Creencias','Creencias y valores propios.'],['Expectativas','Expectativas sobre la intención de los demás.'],['Interpretación','Interpretación de palabras, gestos y comportamientos.']],used:[0,1,2,3,4]},
+ 'Inteligencia emocional y sus cuatro competencias':{t:'cycle',root:'Ciclo de inteligencia emocional',n:[['Autoconocimiento','Me conozco.'],['Autocontrol','Me regulo.'],['Empatía','Comprendo al otro.'],['Habilidades sociales','Interactúo con eficacia.']],used:[1]},
+ 'Siete recomendaciones para manejar conflictos (E-A-P-I-F-O-B)':{t:'list',root:'Guía práctica en 7 puntos',n:[['Controlar las emociones',0],['Crear una atmósfera adecuada',1],['Reconocer percepciones',2],['Concentrarse en los intereses',3],['Mirar hacia el futuro',4],['Generar opciones',5],['Buscar acuerdos de beneficio mutuo',6]]},
+ 'Ocho barreras para resolver conflictos':{t:'table',root:'8 barreras agrupadas en 4 pares lógicos',cols:['Barrera comunicativa / personal','Barrera emocional / de postura'],n:[['Mala comunicación','Falta de información'],['Falta de empatía','Emociones negativas'],['Actitud defensiva','Prejuicios'],['Intereses personales rígidos','Falta de negociación']],used:[0]},
+ 'El conflicto como oportunidad de mejora':{t:'cycle',root:'Espiral de mejora continua',n:[['Mejorar'],['Aprender'],['Innovar'],['Fortalecer'],['Alcanzar objetivos']]},
  'Concepto y elementos de la negociación (C-I-O-A-R)':{t:'cards',root:'Negociación',n:[['Comunicación'],['Intereses'],['Opciones'],['Acuerdos'],['Relación']]},
- 'Capacitación vs. desarrollo':{t:'flow',n:[['Capacitación','Sienta las bases.'],['Desarrollo','Las perfecciona a largo plazo.']]},
+ 'Capacitación vs. desarrollo':{t:'vs',root:'Horizonte formativo',n:[['Capacitación','Sienta las bases para el desempeño actual.'],['Desarrollo','Las perfecciona a largo plazo para roles futuros.']]},
  'Importancia estratégica (A-C-R) y detección de necesidades (DNC)':{t:'cards',root:'Capacitar impulsa',n:[['Adaptabilidad','Ante cambios.'],['Competitividad','Por calidad superior.'],['Retención de talento','Al demostrar compromiso con el personal.']]},
- 'Cinco tipos de capacitación (I-T-B-A-L)':{t:'flow',n:[['De inducción',0],['Técnica',1],['En habilidades blandas',2],['De actualización',3],['Para puestos de liderazgo',4]]},
- 'Seis métodos y técnicas de capacitación (P-L-T-S-R-A)':{t:'cards',root:'Métodos de capacitación',n:[['Cursos presenciales','Asistencia física al aula.'],['Cursos en línea','Formación flexible a distancia.'],['Talleres',1],['Simulaciones',2],['Role playing',3],['Aprendizaje en el puesto',4]],used:[0]},
- 'Desarrollo profesional (C-P-D-P): planes de carrera vs. sucesión':{t:'vs',root:'Desarrollo profesional',n:[['Planes de carrera','Diseñan la ruta estratégica para que un colaborador crezca profesionalmente.'],['Sucesión','Prepara relevos con potencial para cubrir puestos clave ante retiros, ascensos o bajas.']]},
+ 'Cinco tipos de capacitación (I-T-B-A-L)':{t:'scale',root:'Ruta progresiva de capacitación',n:[['De inducción',0],['Técnica',1],['En habilidades blandas',2],['De actualización',3],['Para puestos de liderazgo',4]]},
+ 'Seis métodos y técnicas de capacitación (P-L-T-S-R-A)':{t:'list',root:'Métodos de capacitación',n:[['Cursos presenciales','Asistencia física al aula.'],['Cursos en línea','Formación flexible a distancia.'],['Talleres',1],['Simulaciones',2],['Role playing',3],['Aprendizaje en el puesto',4]],used:[0]},
+ 'Desarrollo profesional (C-P-D-P): planes de carrera vs. sucesión':{t:'table',root:'Comparativa de desarrollo profesional',cols:['Enfoque','Definición operativa'],n:[['Planes de carrera','Diseñan la ruta estratégica para que un colaborador crezca profesionalmente.'],['Sucesión','Prepara relevos con potencial para cubrir puestos clave ante retiros, ascensos o bajas.']]},
  'Evaluación de la capacitación (3 niveles y 7 indicadores)':{t:'flow',n:[['Antes y después',0],['Siete indicadores (P-E-V-Q-T-A-D)',1],['Retorno de inversión (ROI)',2]]},
- 'Cinco aplicaciones tecnológicas en la capacitación':{t:'cards',root:'Tecnología en la capacitación',n:[['Plataformas LMS'],['Cursos virtuales'],['Inteligencia artificial'],['Realidad virtual'],['Microaprendizaje']]},
+ 'Cinco aplicaciones tecnológicas en la capacitación':{t:'list',root:'Ecosistema tecnológico de aprendizaje',n:[['Plataformas LMS'],['Cursos virtuales'],['Inteligencia artificial'],['Realidad virtual'],['Microaprendizaje']]},
  'Habilidades blandas y desarrollo de líderes':{t:'cards',root:'Habilidades blandas',n:[['Comunicación'],['Trabajo en equipo'],['Liderazgo'],['Resolución de conflictos'],['Inteligencia emocional']]},
- 'Coaching vs. mentoring':{t:'vs',root:'Formas de acompañamiento',n:[['Coaching','Preguntas y reflexión para que la persona descubra sus propias soluciones.'],['Mentoring','Alguien de mayor trayectoria orienta y aconseja desde su experiencia.']]},
- 'Adaptación al cambio (4 ejes) y retención del talento':{t:'cards',root:'Adaptación al cambio',n:[['Nuevas tecnologías'],['Cambios organizacionales'],['Nuevos procesos de trabajo'],['Adaptación humana']]},
+ 'Coaching vs. mentoring':{t:'table',root:'Comparativa de acompañamiento',cols:['Modalidad','Dinámica principal'],n:[['Coaching','Preguntas y reflexión para que la persona descubra sus propias soluciones.'],['Mentoring','Alguien de mayor trayectoria orienta y aconseja desde su experiencia.']]},
+ 'Adaptación al cambio (4 ejes) y retención del talento':{t:'cycle',root:'Ciclo de adaptación al cambio',n:[['Nuevas tecnologías'],['Cambios organizacionales'],['Nuevos procesos de trabajo'],['Adaptación humana']]},
  'Diseño de un programa de capacitación en 6 pasos (D-D-E-S-I-E)':{t:'flow',n:[['Detectar necesidades'],['Definir objetivos'],['Elegir contenidos'],['Seleccionar métodos'],['Implementar'],['Evaluar resultados']]}
 };
 /* Texto de un punto sin su numeración ni el término inicial en negrita (ya es el título de la casilla) */
@@ -946,10 +963,28 @@ function diagHTML(it){
     if(Array.isArray(v))return `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     return d.pair?`<b>${esc(v)}</b>`:`<p>${esc(v)}</p>`;
   };
-  const flow=d.t==='flow';
-  const cells=d.n.map(([t,v],i)=>`<li>${flow?`<i aria-hidden="true">${i+1}</i>`:''}<div class="nd"><b>${esc(t)}</b>${body(v)}</div></li>`).join('');
+  let html='';
+  if(d.t==='table'){
+    const cols=d.cols||['Concepto','Detalle'];
+    const rows=d.n.map(([a,b])=>`<tr><td data-label="${esc(cols[0])}"><b>${esc(a)}</b></td><td data-label="${esc(cols[1])}">${typeof b==='number'?(()=>{used.add(b);return md(ptBody(pts[b]))})():esc(b||'')}</td></tr>`).join('');
+    html=`<figure class="tblwrap">${d.root?`<figcaption>${esc(d.root)}</figcaption>`:''}<table class="tbl"><thead><tr>${cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></figure>`;
+  }else if(d.t==='cycle'){
+    const hubIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
+    const cells=d.n.map(([t,v],i)=>`<li><i aria-hidden="true">${i+1}</i><div class="nd"><b>${esc(t)}</b>${body(v)}</div></li>`).join('');
+    html=`${d.root?`<div class="dg-cycle-hub">${hubIcon}<span>${esc(d.root)}</span></div>`:''}<ol class="dg-cycle">${cells}</ol>`;
+  }else if(d.t==='list'){
+    const cells=d.n.map(([t,v],i)=>`<li><i aria-hidden="true">${pad2(i+1)}</i><div class="nd"><b>${esc(t)}</b>${body(v)}</div></li>`).join('');
+    html=`${d.root?`<div class="dg-root"><span>${esc(d.root)}</span></div>`:''}<ol class="dg-list">${cells}</ol>`;
+  }else if(d.t==='scale'){
+    const cells=d.n.map(([t,v],i)=>`<li style="--step:${i}"><i aria-hidden="true">N${i+1}</i><div class="nd"><b>${esc(t)}</b>${body(v)}</div></li>`).join('');
+    html=`${d.root?`<div class="dg-root"><span>${esc(d.root)}</span></div>`:''}<ol class="dg-scale">${cells}</ol>`;
+  }else{
+    const flow=d.t==='flow';
+    const cells=d.n.map(([t,v],i)=>`<li>${flow?`<i aria-hidden="true">${i+1}</i>`:''}<div class="nd"><b>${esc(t)}</b>${body(v)}</div></li>`).join('');
+    html=`${flow?'':`<div class="dg-root"><span>${esc(d.root)}</span></div>`}<ol class="dg dg-${d.t}${d.pair?' pair':''}" style="--cols:${d.n.length}">${cells}</ol>`;
+  }
   const rest=pts.filter((_,i)=>!used.has(i));
-  return `<div class="dgm">${flow?'':`<div class="dg-root"><span>${esc(d.root)}</span></div>`}<ol class="dg dg-${d.t}${d.pair?' pair':''}" style="--cols:${d.n.length}">${cells}</ol></div>
+  return `<div class="dgm">${html}</div>
     ${rest.length?`<ul class="notes">${rest.map(p=>`<li>${md(p)}</li>`).join('')}</ul>`:''}`;
 }
 

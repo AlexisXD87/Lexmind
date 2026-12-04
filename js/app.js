@@ -198,8 +198,8 @@
   var cur = porClave(params.get("id")) || porSlug(params.get("m"));
   var curG = cur && cur.guias.filter(function (g) { return g.carpeta === params.get("g"); })[0];
   if (page === "materia" && curG) {
-    document.documentElement.classList.add("is-guide", "side-collapsed");
-    document.body.classList.add("is-guide", "side-collapsed");
+    document.documentElement.classList.add("is-guide");
+    document.body.classList.add("is-guide");
   } else {
     document.documentElement.classList.remove("is-guide", "side-collapsed");
     document.body.classList.remove("is-guide", "side-collapsed");
@@ -510,7 +510,7 @@
       : "";
 
     var guideSideBtnHtml = (page === "materia" && curG)
-      ? '<button type="button" class="icon-btn guide-side-btn" id="guide-side-toggle" aria-controls="side" aria-expanded="false" aria-label="Mostrar menú lateral" title="Mostrar menú lateral">' + ICO.panelLeft + "</button>"
+      ? '<button type="button" class="icon-btn guide-side-btn" id="guide-side-toggle" aria-controls="side" aria-expanded="true" aria-label="Ocultar menú lateral" title="Ocultar menú lateral">' + ICO.panelLeft + "</button>"
       : "";
 
     var top = document.createElement("header");
